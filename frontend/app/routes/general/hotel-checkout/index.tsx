@@ -10,7 +10,7 @@ import PaymentOptions from '~/components/payment/payment-options'
 import VoucherInput, { type VoucherPreview } from '~/components/payment/voucher-input'
 import { PAYMENT_METHODS } from '~/components/payment/enums'
 import { createResponse, NewApis } from '~/services/new-apis'
-import { formatMoney, HotelMealLabels, hotelPageLink, humanizeSlug, plural } from '~/routes/general/hotel-search/hotel-utils'
+import { formatMoney, hotelPageLink, humanizeSlug, mealLabel, plural } from '~/routes/general/hotel-search/hotel-utils'
 import type { hotelPrebookProps, hotelProps } from '~/routes/general/hotel-page/types'
 import { privatePage } from '~/services/seo'
 import { ButtonSpinner } from '~/components/general/NavigationProgress'
@@ -291,7 +291,7 @@ export default function HotelCheckout() {
                             <div className="text-zinc-700">{plural(nights, 'night')} · {plural(data.guests.length, 'room')} · {plural(totalGuests, 'guest')}</div>
                             <div className="space-y-1.5">
                                 <div className="flex items-start gap-2 font-semibold text-zinc-900"><MdBed className="shrink-0 mt-0.5 size-4" />{rate.room_name}</div>
-                                <div className={`flex items-center gap-2 ${rate.meal.category !== 'no_meal' ? 'text-green-700' : 'text-zinc-700'}`}><MdRestaurant className="shrink-0 size-4" />{HotelMealLabels[rate.meal.category]?.label}</div>
+                                <div className={`flex items-center gap-2 ${rate.meal.category !== 'no_meal' ? 'text-green-700' : 'text-zinc-700'}`}><MdRestaurant className="shrink-0 size-4" />{mealLabel(rate.meal)}</div>
                                 <div className={`flex items-start gap-2 ${freeUntil ? 'text-green-700' : 'text-zinc-700'}`}>
                                     {freeUntil ? <MdEventAvailable className="shrink-0 mt-0.5 size-4" /> : <MdEventBusy className="shrink-0 mt-0.5 size-4" />}
                                     <span>{freeUntil ? `Free cancellation until ${dayjs(freeUntil).format('D MMM YYYY, h:mm A')}` : 'Non-refundable: a cancellation fee applies'}</span>

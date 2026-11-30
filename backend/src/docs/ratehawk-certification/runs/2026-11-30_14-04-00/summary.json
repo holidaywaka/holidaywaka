@@ -1,0 +1,960 @@
+[
+  {
+    "id": "children",
+    "title": "Booking with children",
+    "requirement": "All partners: child age logic (HID 10004834, residency Monaco, 1 room, 2 adults + children aged 0 and 17).",
+    "started_at": "2026-11-30T13:04:00.425Z",
+    "steps": [
+      {
+        "at": "2026-11-30T13:04:02.106Z",
+        "step": "hotelpage",
+        "summary": "18 rates",
+        "hid": 10004834,
+        "residency": "mc",
+        "guests": [
+          {
+            "adults": 2,
+            "children": [
+              0,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "at": "2026-11-30T13:04:02.751Z",
+        "step": "prebook",
+        "summary": "price unchanged (358 -> 358 USD)",
+        "book_hash": "p-5fcbd8ba-42d2-40d3-b0fa-4683c029801b",
+        "price_changed": false,
+        "original_amount": 358,
+        "amount": 358
+      },
+      {
+        "at": "2026-11-30T13:04:02.876Z",
+        "step": "checkout",
+        "summary": "HW-Z3GEXGQG",
+        "booking_id": "9d9e6bd6-b19c-4c44-a0c6-05d53f24bd3e"
+      },
+      {
+        "at": "2026-11-30T13:04:02.886Z",
+        "step": "payment confirmed",
+        "summary": "transaction marked PAID"
+      },
+      {
+        "at": "2026-11-30T13:05:35.083Z",
+        "step": "booking finished",
+        "summary": "confirmed (ok)",
+        "status": "confirmed",
+        "etg_status": "ok",
+        "partner_order_id": "0d951869-5656-46f1-982d-38d38ae3166b",
+        "etg_order_id": 100119327,
+        "failure_reason": null
+      },
+      {
+        "at": "2026-11-30T13:05:35.286Z",
+        "step": "order info",
+        "summary": "attempt 1: order_not_synced"
+      },
+      {
+        "at": "2026-11-30T13:05:50.857Z",
+        "step": "order info",
+        "summary": "retrieved (ETG status completed, HCN pending)"
+      },
+      {
+        "at": "2026-11-30T13:05:51.967Z",
+        "step": "cancel",
+        "summary": "cancelled",
+        "cancellation": {
+          "reason": "Certification test clean-up",
+          "penalty": 0,
+          "refund": 358,
+          "currency": "USD",
+          "amount_sell": {
+            "amount": 358,
+            "currency": "USD"
+          }
+        }
+      }
+    ],
+    "outcome": {
+      "status": "confirmed",
+      "etg_status": "ok",
+      "partner_order_id": "0d951869-5656-46f1-982d-38d38ae3166b",
+      "partner_order_ids": [
+        "0d951869-5656-46f1-982d-38d38ae3166b"
+      ],
+      "etg_order_id": 100119327,
+      "price_changed": false,
+      "booking_reference": "HW-Z3GEXGQG",
+      "guests_sent": [
+        {
+          "guests": [
+            {
+              "first_name": "John",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Mary",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Tom",
+              "last_name": "Smith",
+              "is_child": true,
+              "age": 0
+            },
+            {
+              "first_name": "Anna",
+              "last_name": "Smith",
+              "is_child": true,
+              "age": 17
+            }
+          ]
+        }
+      ],
+      "cancel_error": null,
+      "cancellation": {
+        "reason": "Certification test clean-up",
+        "penalty": 0,
+        "refund": 358,
+        "currency": "USD",
+        "amount_sell": {
+          "amount": 358,
+          "currency": "USD"
+        }
+      }
+    },
+    "expected": {
+      "status": "confirmed"
+    },
+    "informational": false,
+    "passed": true,
+    "finished_at": "2026-11-30T13:05:51.968Z"
+  },
+  {
+    "id": "multiroom",
+    "title": "Multiroom with mixed adults and children",
+    "requirement": "Multiroom partners: room 1 = 2 adults + child 3; room 2 = 2 adults + children 1, 5, 17 (HID 10004834).",
+    "started_at": "2026-11-30T13:05:51.973Z",
+    "steps": [
+      {
+        "at": "2026-11-30T13:05:52.321Z",
+        "step": "hotelpage",
+        "summary": "18 rates",
+        "hid": 10004834,
+        "residency": "ng",
+        "guests": [
+          {
+            "adults": 2,
+            "children": [
+              3
+            ]
+          },
+          {
+            "adults": 2,
+            "children": [
+              1,
+              5,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "at": "2026-11-30T13:05:52.529Z",
+        "step": "prebook",
+        "summary": "price unchanged (712 -> 712 USD)",
+        "book_hash": "p-346ca0ca-e342-49c5-b499-23fd9c9a5824",
+        "price_changed": false,
+        "original_amount": 712,
+        "amount": 712
+      },
+      {
+        "at": "2026-11-30T13:05:52.596Z",
+        "step": "checkout",
+        "summary": "HW-MLIFOTFW",
+        "booking_id": "45088dce-b793-4339-806c-11403bbdc3cb"
+      },
+      {
+        "at": "2026-11-30T13:05:52.604Z",
+        "step": "payment confirmed",
+        "summary": "transaction marked PAID"
+      },
+      {
+        "at": "2026-11-30T13:07:23.594Z",
+        "step": "booking finished",
+        "summary": "confirmed (ok)",
+        "status": "confirmed",
+        "etg_status": "ok",
+        "partner_order_id": "ecbdc10a-94d1-4386-a702-07d1287a1622",
+        "etg_order_id": 100119329,
+        "failure_reason": null
+      },
+      {
+        "at": "2026-11-30T13:07:24.067Z",
+        "step": "order info",
+        "summary": "attempt 1: order_not_synced"
+      },
+      {
+        "at": "2026-11-30T13:07:39.447Z",
+        "step": "order info",
+        "summary": "retrieved (ETG status completed, HCN pending)"
+      },
+      {
+        "at": "2026-11-30T13:07:40.950Z",
+        "step": "cancel",
+        "summary": "cancelled",
+        "cancellation": {
+          "reason": "Certification test clean-up",
+          "penalty": 0,
+          "refund": 712,
+          "currency": "USD",
+          "amount_sell": {
+            "amount": 712,
+            "currency": "USD"
+          }
+        }
+      }
+    ],
+    "outcome": {
+      "status": "confirmed",
+      "etg_status": "ok",
+      "partner_order_id": "ecbdc10a-94d1-4386-a702-07d1287a1622",
+      "partner_order_ids": [
+        "ecbdc10a-94d1-4386-a702-07d1287a1622"
+      ],
+      "etg_order_id": 100119329,
+      "price_changed": false,
+      "booking_reference": "HW-MLIFOTFW",
+      "guests_sent": [
+        {
+          "guests": [
+            {
+              "first_name": "John",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Mary",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Tom",
+              "last_name": "Smith",
+              "is_child": true,
+              "age": 3
+            }
+          ]
+        },
+        {
+          "guests": [
+            {
+              "first_name": "Peter",
+              "last_name": "Brown",
+              "is_child": false
+            },
+            {
+              "first_name": "Grace",
+              "last_name": "Brown",
+              "is_child": false
+            },
+            {
+              "first_name": "Anna",
+              "last_name": "Smith",
+              "is_child": true,
+              "age": 1
+            },
+            {
+              "first_name": "Leo",
+              "last_name": "Brown",
+              "is_child": true,
+              "age": 5
+            },
+            {
+              "first_name": "Mia",
+              "last_name": "Brown",
+              "is_child": true,
+              "age": 17
+            }
+          ]
+        }
+      ],
+      "cancel_error": null,
+      "cancellation": {
+        "reason": "Certification test clean-up",
+        "penalty": 0,
+        "refund": 712,
+        "currency": "USD",
+        "amount_sell": {
+          "amount": 712,
+          "currency": "USD"
+        }
+      }
+    },
+    "expected": {
+      "status": "confirmed"
+    },
+    "informational": false,
+    "passed": true,
+    "finished_at": "2026-11-30T13:07:40.950Z"
+  },
+  {
+    "id": "uzbekistan",
+    "title": "Booking with Uzbekistan guest citizenship",
+    "requirement": "All partners: residency sent correctly in search (HID 10004834, residency uz, 1 room, 2 adults).",
+    "started_at": "2026-11-30T13:07:40.953Z",
+    "steps": [
+      {
+        "at": "2026-11-30T13:07:41.234Z",
+        "step": "hotelpage",
+        "summary": "18 rates",
+        "hid": 10004834,
+        "residency": "uz",
+        "guests": [
+          {
+            "adults": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "at": "2026-11-30T13:07:41.427Z",
+        "step": "prebook",
+        "summary": "price unchanged (358 -> 358 USD)",
+        "book_hash": "p-fd5201de-a97e-44fb-b6aa-e3877409242f",
+        "price_changed": false,
+        "original_amount": 358,
+        "amount": 358
+      },
+      {
+        "at": "2026-11-30T13:07:41.471Z",
+        "step": "checkout",
+        "summary": "HW-FJBXYRAR",
+        "booking_id": "9d0c6ec1-766b-442e-85d1-051acdbfad26"
+      },
+      {
+        "at": "2026-11-30T13:07:41.478Z",
+        "step": "payment confirmed",
+        "summary": "transaction marked PAID"
+      },
+      {
+        "at": "2026-11-30T13:09:12.874Z",
+        "step": "booking finished",
+        "summary": "confirmed (ok)",
+        "status": "confirmed",
+        "etg_status": "ok",
+        "partner_order_id": "00a3767d-4d5d-448a-978e-13fb88790b18",
+        "etg_order_id": 100119331,
+        "failure_reason": null
+      },
+      {
+        "at": "2026-11-30T13:09:13.112Z",
+        "step": "order info",
+        "summary": "attempt 1: order_not_synced"
+      },
+      {
+        "at": "2026-11-30T13:09:28.486Z",
+        "step": "order info",
+        "summary": "retrieved (ETG status completed, HCN pending)"
+      },
+      {
+        "at": "2026-11-30T13:09:30.403Z",
+        "step": "cancel",
+        "summary": "cancelled",
+        "cancellation": {
+          "reason": "Certification test clean-up",
+          "penalty": 0,
+          "refund": 358,
+          "currency": "USD",
+          "amount_sell": {
+            "amount": 358,
+            "currency": "USD"
+          }
+        }
+      }
+    ],
+    "outcome": {
+      "status": "confirmed",
+      "etg_status": "ok",
+      "partner_order_id": "00a3767d-4d5d-448a-978e-13fb88790b18",
+      "partner_order_ids": [
+        "00a3767d-4d5d-448a-978e-13fb88790b18"
+      ],
+      "etg_order_id": 100119331,
+      "price_changed": false,
+      "booking_reference": "HW-FJBXYRAR",
+      "guests_sent": [
+        {
+          "guests": [
+            {
+              "first_name": "John",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Mary",
+              "last_name": "Smith",
+              "is_child": false
+            }
+          ]
+        }
+      ],
+      "cancel_error": null,
+      "cancellation": {
+        "reason": "Certification test clean-up",
+        "penalty": 0,
+        "refund": 358,
+        "currency": "USD",
+        "amount_sell": {
+          "amount": 358,
+          "currency": "USD"
+        }
+      }
+    },
+    "expected": {
+      "status": "confirmed"
+    },
+    "informational": false,
+    "passed": true,
+    "finished_at": "2026-11-30T13:09:30.403Z"
+  },
+  {
+    "id": "price-increase",
+    "title": "Rate price increase at prebook",
+    "requirement": "Partners allowing price changes: price_increase_percent and book_hash logic (HID 8819557, 10% increase). The guest is shown the new price before booking.",
+    "started_at": "2026-11-30T13:09:30.405Z",
+    "steps": [
+      {
+        "at": "2026-11-30T13:09:30.712Z",
+        "step": "hotelpage",
+        "summary": "12 rates",
+        "hid": 8819557,
+        "residency": "ng",
+        "guests": [
+          {
+            "adults": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "at": "2026-11-30T13:09:30.895Z",
+        "step": "prebook",
+        "summary": "price changed (250 -> 275 USD)",
+        "book_hash": "p-a28b1203-a4e9-44ae-a209-b549d0b17436",
+        "price_changed": true,
+        "original_amount": 250,
+        "amount": 275
+      },
+      {
+        "at": "2026-11-30T13:09:30.928Z",
+        "step": "checkout",
+        "summary": "HW-VQFZAVEN",
+        "booking_id": "ef6fec64-fc6a-41b7-adc0-6190b78e9087"
+      },
+      {
+        "at": "2026-11-30T13:09:30.932Z",
+        "step": "payment confirmed",
+        "summary": "transaction marked PAID"
+      },
+      {
+        "at": "2026-11-30T13:11:02.799Z",
+        "step": "booking finished",
+        "summary": "confirmed (ok)",
+        "status": "confirmed",
+        "etg_status": "ok",
+        "partner_order_id": "8b993aed-0fac-45c4-a8fc-c854f0e9a120",
+        "etg_order_id": 100119333,
+        "failure_reason": null
+      },
+      {
+        "at": "2026-11-30T13:11:03.055Z",
+        "step": "order info",
+        "summary": "attempt 1: order_not_synced"
+      },
+      {
+        "at": "2026-11-30T13:11:18.577Z",
+        "step": "order info",
+        "summary": "retrieved (ETG status completed, HCN pending)"
+      },
+      {
+        "at": "2026-11-30T13:11:19.530Z",
+        "step": "cancel",
+        "summary": "cancelled",
+        "cancellation": {
+          "reason": "Certification test clean-up",
+          "penalty": 0,
+          "refund": 275,
+          "currency": "USD",
+          "amount_sell": {
+            "amount": 275,
+            "currency": "USD"
+          }
+        }
+      }
+    ],
+    "outcome": {
+      "status": "confirmed",
+      "etg_status": "ok",
+      "partner_order_id": "8b993aed-0fac-45c4-a8fc-c854f0e9a120",
+      "partner_order_ids": [
+        "8b993aed-0fac-45c4-a8fc-c854f0e9a120"
+      ],
+      "etg_order_id": 100119333,
+      "price_changed": true,
+      "booking_reference": "HW-VQFZAVEN",
+      "guests_sent": [
+        {
+          "guests": [
+            {
+              "first_name": "John",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Mary",
+              "last_name": "Smith",
+              "is_child": false
+            }
+          ]
+        }
+      ],
+      "cancel_error": null,
+      "cancellation": {
+        "reason": "Certification test clean-up",
+        "penalty": 0,
+        "refund": 275,
+        "currency": "USD",
+        "amount_sell": {
+          "amount": 275,
+          "currency": "USD"
+        }
+      }
+    },
+    "expected": {
+      "status": "confirmed",
+      "priceChanged": true
+    },
+    "informational": false,
+    "passed": true,
+    "finished_at": "2026-11-30T13:11:19.530Z"
+  },
+  {
+    "id": "unknown-success",
+    "title": "Success after unknown error",
+    "requirement": "All partners: keep polling /booking/finish/status/ after `unknown` until `ok` (partner_order_id suffix unknown_success).",
+    "started_at": "2026-11-30T13:11:19.537Z",
+    "steps": [
+      {
+        "at": "2026-11-30T13:11:19.905Z",
+        "step": "hotelpage",
+        "summary": "18 rates",
+        "hid": 10004834,
+        "residency": "ng",
+        "guests": [
+          {
+            "adults": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "at": "2026-11-30T13:11:20.380Z",
+        "step": "prebook",
+        "summary": "price unchanged (358 -> 358 USD)",
+        "book_hash": "p-08fc3402-b546-4bf0-997b-e8cdb75d26b9",
+        "price_changed": false,
+        "original_amount": 358,
+        "amount": 358
+      },
+      {
+        "at": "2026-11-30T13:11:20.423Z",
+        "step": "checkout",
+        "summary": "HW-9UIE7SWQ",
+        "booking_id": "28ec322b-37f2-49c8-a0c6-43216382dc44"
+      },
+      {
+        "at": "2026-11-30T13:11:20.448Z",
+        "step": "payment confirmed",
+        "summary": "transaction marked PAID"
+      },
+      {
+        "at": "2026-11-30T13:12:11.551Z",
+        "step": "booking finished",
+        "summary": "confirmed (ok)",
+        "status": "confirmed",
+        "etg_status": "ok",
+        "partner_order_id": "8453cc99-70ce-4978-94f8-651dbc3ab26a-unknown_success",
+        "etg_order_id": 100119337,
+        "failure_reason": null
+      },
+      {
+        "at": "2026-11-30T13:12:11.773Z",
+        "step": "order info",
+        "summary": "attempt 1: order_not_synced"
+      },
+      {
+        "at": "2026-11-30T13:12:27.399Z",
+        "step": "order info",
+        "summary": "retrieved (ETG status completed, HCN pending)"
+      },
+      {
+        "at": "2026-11-30T13:12:28.401Z",
+        "step": "cancel",
+        "summary": "cancelled",
+        "cancellation": {
+          "reason": "Certification test clean-up",
+          "penalty": 0,
+          "refund": 358,
+          "currency": "USD",
+          "amount_sell": {
+            "amount": 358,
+            "currency": "USD"
+          }
+        }
+      }
+    ],
+    "outcome": {
+      "status": "confirmed",
+      "etg_status": "ok",
+      "partner_order_id": "8453cc99-70ce-4978-94f8-651dbc3ab26a-unknown_success",
+      "partner_order_ids": [
+        "8453cc99-70ce-4978-94f8-651dbc3ab26a-unknown_success"
+      ],
+      "etg_order_id": 100119337,
+      "price_changed": false,
+      "booking_reference": "HW-9UIE7SWQ",
+      "guests_sent": [
+        {
+          "guests": [
+            {
+              "first_name": "John",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Mary",
+              "last_name": "Smith",
+              "is_child": false
+            }
+          ]
+        }
+      ],
+      "cancel_error": null,
+      "cancellation": {
+        "reason": "Certification test clean-up",
+        "penalty": 0,
+        "refund": 358,
+        "currency": "USD",
+        "amount_sell": {
+          "amount": 358,
+          "currency": "USD"
+        }
+      }
+    },
+    "expected": {
+      "status": "confirmed"
+    },
+    "informational": false,
+    "passed": true,
+    "finished_at": "2026-11-30T13:12:28.402Z"
+  },
+  {
+    "id": "unknown-soldout",
+    "title": "Failed with soldout after unknown error",
+    "requirement": "All partners: keep polling until `soldout`, then mark the booking failed (suffix unknown_soldout).",
+    "started_at": "2026-11-30T13:12:28.407Z",
+    "steps": [
+      {
+        "at": "2026-11-30T13:12:29.274Z",
+        "step": "hotelpage",
+        "summary": "18 rates",
+        "hid": 10004834,
+        "residency": "ng",
+        "guests": [
+          {
+            "adults": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "at": "2026-11-30T13:12:29.622Z",
+        "step": "prebook",
+        "summary": "price unchanged (358 -> 358 USD)",
+        "book_hash": "p-ba8505c6-7db3-4c01-b1cd-6901cf706cd5",
+        "price_changed": false,
+        "original_amount": 358,
+        "amount": 358
+      },
+      {
+        "at": "2026-11-30T13:12:29.652Z",
+        "step": "checkout",
+        "summary": "HW-QTZZ1O0G",
+        "booking_id": "e86e5f8f-47ba-4173-9562-0eb64c75c51d"
+      },
+      {
+        "at": "2026-11-30T13:12:29.659Z",
+        "step": "payment confirmed",
+        "summary": "transaction marked PAID"
+      },
+      {
+        "at": "2026-11-30T13:13:21.207Z",
+        "step": "booking finished",
+        "summary": "failed (soldout)",
+        "status": "failed",
+        "etg_status": "soldout",
+        "partner_order_id": "dcf5897c-1b0d-4b8e-8104-05d5cf7e40ca-unknown_soldout",
+        "etg_order_id": 100119339,
+        "failure_reason": "The room sold out at the hotel before it could be confirmed"
+      }
+    ],
+    "outcome": {
+      "status": "failed",
+      "etg_status": "soldout",
+      "partner_order_id": "dcf5897c-1b0d-4b8e-8104-05d5cf7e40ca-unknown_soldout",
+      "partner_order_ids": [
+        "dcf5897c-1b0d-4b8e-8104-05d5cf7e40ca-unknown_soldout"
+      ],
+      "etg_order_id": 100119339,
+      "price_changed": false,
+      "booking_reference": "HW-QTZZ1O0G",
+      "guests_sent": [
+        {
+          "guests": [
+            {
+              "first_name": "John",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Mary",
+              "last_name": "Smith",
+              "is_child": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "status": "failed",
+      "etgStatus": "soldout"
+    },
+    "informational": false,
+    "passed": true,
+    "finished_at": "2026-11-30T13:13:21.207Z"
+  },
+  {
+    "id": "unknown-book-limit",
+    "title": "Failed with book_limit after unknown error",
+    "requirement": "All partners: identify `book_limit` and fail the booking (suffix unknown_book_limit).",
+    "started_at": "2026-11-30T13:13:21.209Z",
+    "steps": [
+      {
+        "at": "2026-11-30T13:13:21.432Z",
+        "step": "hotelpage",
+        "summary": "18 rates",
+        "hid": 10004834,
+        "residency": "ng",
+        "guests": [
+          {
+            "adults": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "at": "2026-11-30T13:13:21.600Z",
+        "step": "prebook",
+        "summary": "price unchanged (358 -> 358 USD)",
+        "book_hash": "p-c0eab420-6e7c-4e04-8d87-d0e4f911be70",
+        "price_changed": false,
+        "original_amount": 358,
+        "amount": 358
+      },
+      {
+        "at": "2026-11-30T13:13:21.656Z",
+        "step": "checkout",
+        "summary": "HW-HWOZY79B",
+        "booking_id": "27e51ce5-5a29-470a-a4f6-60d559ac4c40"
+      },
+      {
+        "at": "2026-11-30T13:13:21.665Z",
+        "step": "payment confirmed",
+        "summary": "transaction marked PAID"
+      },
+      {
+        "at": "2026-11-30T13:16:22.075Z",
+        "step": "booking finished",
+        "summary": "failed (book_limit)",
+        "status": "failed",
+        "etg_status": "book_limit",
+        "partner_order_id": "4f38a530-4043-44cb-8b5c-1675dd00619d-unknown_book_limit",
+        "etg_order_id": 100119341,
+        "failure_reason": "The hotel's booking cut-off was reached"
+      }
+    ],
+    "outcome": {
+      "status": "failed",
+      "etg_status": "book_limit",
+      "partner_order_id": "4f38a530-4043-44cb-8b5c-1675dd00619d-unknown_book_limit",
+      "partner_order_ids": [
+        "4f38a530-4043-44cb-8b5c-1675dd00619d-unknown_book_limit"
+      ],
+      "etg_order_id": 100119341,
+      "price_changed": false,
+      "booking_reference": "HW-HWOZY79B",
+      "guests_sent": [
+        {
+          "guests": [
+            {
+              "first_name": "John",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Mary",
+              "last_name": "Smith",
+              "is_child": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "status": "failed",
+      "etgStatus": "book_limit"
+    },
+    "informational": false,
+    "passed": true,
+    "finished_at": "2026-11-30T13:16:22.075Z"
+  },
+  {
+    "id": "cancel-not-cancellable",
+    "title": "Cancellation: order_not_cancellable",
+    "requirement": "Sandbox error reproduction (optional, not a certification case): booking created with suffix order_not_cancellable; cancellation should surface order_not_cancellable.",
+    "started_at": "2026-11-30T13:16:22.080Z",
+    "steps": [
+      {
+        "at": "2026-11-30T13:16:22.490Z",
+        "step": "hotelpage",
+        "summary": "18 rates",
+        "hid": 10004834,
+        "residency": "ng",
+        "guests": [
+          {
+            "adults": 2,
+            "children": []
+          }
+        ]
+      },
+      {
+        "at": "2026-11-30T13:16:22.660Z",
+        "step": "prebook",
+        "summary": "price unchanged (358 -> 358 USD)",
+        "book_hash": "p-9db38dd2-7844-41cc-bde7-1dc75ff668b9",
+        "price_changed": false,
+        "original_amount": 358,
+        "amount": 358
+      },
+      {
+        "at": "2026-11-30T13:16:22.686Z",
+        "step": "checkout",
+        "summary": "HW-UYW8FLYU",
+        "booking_id": "4681da49-9294-4584-bf8b-e695a30be5f2"
+      },
+      {
+        "at": "2026-11-30T13:16:22.690Z",
+        "step": "payment confirmed",
+        "summary": "transaction marked PAID"
+      },
+      {
+        "at": "2026-11-30T13:17:54.379Z",
+        "step": "booking finished",
+        "summary": "confirmed (ok)",
+        "status": "confirmed",
+        "etg_status": "ok",
+        "partner_order_id": "8b5db8e1-5202-4f26-8cd5-2c41f77d92e0-order_not_cancellable",
+        "etg_order_id": 100119347,
+        "failure_reason": null
+      },
+      {
+        "at": "2026-11-30T13:17:54.612Z",
+        "step": "order info",
+        "summary": "attempt 1: order_not_synced"
+      },
+      {
+        "at": "2026-11-30T13:18:10.317Z",
+        "step": "order info",
+        "summary": "retrieved (ETG status completed, HCN pending)"
+      },
+      {
+        "at": "2026-11-30T13:18:11.618Z",
+        "step": "cancel",
+        "summary": "attempt 1: order_not_cancellable"
+      }
+    ],
+    "outcome": {
+      "status": "confirmed",
+      "etg_status": "ok",
+      "partner_order_id": "8b5db8e1-5202-4f26-8cd5-2c41f77d92e0-order_not_cancellable",
+      "partner_order_ids": [
+        "8b5db8e1-5202-4f26-8cd5-2c41f77d92e0-order_not_cancellable"
+      ],
+      "etg_order_id": 100119347,
+      "price_changed": false,
+      "booking_reference": "HW-UYW8FLYU",
+      "guests_sent": [
+        {
+          "guests": [
+            {
+              "first_name": "John",
+              "last_name": "Smith",
+              "is_child": false
+            },
+            {
+              "first_name": "Mary",
+              "last_name": "Smith",
+              "is_child": false
+            }
+          ]
+        }
+      ],
+      "cancel_error": "order_not_cancellable"
+    },
+    "expected": {
+      "status": "confirmed",
+      "cancelError": "order_not_cancellable"
+    },
+    "informational": true,
+    "passed": true,
+    "finished_at": "2026-11-30T13:18:11.619Z"
+  },
+  {
+    "id": "cancel-not-found",
+    "title": "Cancellation: order_not_found",
+    "requirement": "Sandbox error reproduction: cancelling a nonexistent partner_order_id returns order_not_found.",
+    "started_at": "2026-11-30T13:18:11.622Z",
+    "steps": [
+      {
+        "at": "2026-11-30T13:18:11.803Z",
+        "step": "cancel nonexistent order",
+        "summary": "order_not_found",
+        "partner_order_id": "7c59004a-528d-4cfd-ac48-e736734ec2f7"
+      }
+    ],
+    "outcome": {
+      "cancel_error": "order_not_found"
+    },
+    "expected": {
+      "cancelError": "order_not_found"
+    },
+    "informational": false,
+    "passed": true,
+    "finished_at": "2026-11-30T13:18:11.803Z"
+  }
+]

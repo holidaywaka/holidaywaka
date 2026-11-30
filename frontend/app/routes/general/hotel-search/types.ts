@@ -63,6 +63,8 @@ export interface HotelRatePayment {
 
 export interface HotelRateMeal {
   value: string | null;
+  /** ETG's own meal name (translated meal_data.value) - what the guest is shown */
+  name?: string | null;
   category: HotelMealCategory;
   has_breakfast: boolean;
   no_child_meal: boolean;

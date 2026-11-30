@@ -38,6 +38,12 @@ export const HotelSortOptions: { value: HotelSort; label: string }[] = [
     { value: "stars_desc", label: "Star rating" },
 ];
 
+/** ETG's meal name for a rate; our grouped label is only a fallback (ETG forbids upgrading meals) */
+export function mealLabel(meal: { value: string | null; name?: string | null; category: HotelMealCategory }) {
+    if (meal.category === "no_meal") return "Room only";
+    return meal.name || humanizeSlug(meal.value) || HotelMealLabels[meal.category]?.label || "";
+}
+
 /** "has_airport_transfer" -> "Airport transfer" */
 export function humanizeSlug(value: string | null | undefined) {
     if (!value) return "";

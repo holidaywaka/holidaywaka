@@ -19,7 +19,7 @@ import { getHotelPricing, priceRate, priceSerpHotel, sellingAmount, SUPPLIER_CUR
 export const SEARCH_LANGUAGE = "en"
 // SERP results back pagination/filtering only; search_hash itself lives 38 minutes
 const SERP_CACHE_TTL = 10 * 60
-// ETG recommended rate lifetime; the guide allows keeping hotelpage rates up to 1 hour
+// How long a guest can take between viewing hotelpage rates and reserving one (prebook check only)
 const HOTELPAGE_CACHE_TTL = 30 * 60
 const REFERENCE_CACHE_TTL = 60 * 60
 // Upper bound the ETG search may spend server-side (max 100s), below our HTTP timeout
@@ -446,11 +446,13 @@ export async function searchHotelsByRegion({ regionId, params, viewerCountry, fi
 
 const hotelPageKey = (hid, params) => hashKey("hp", { hid, ...params })
 
-/** Net (supplier-priced) hotelpage rates, cached per hotel and stay */
+/**
+ * Net (supplier-priced) hotelpage rates, always fetched live: ETG prohibits caching hotelpage
+ * responses. The served rates are only remembered so prebook can check the guest picked a rate
+ * we actually showed for this hotel and stay - they are never served again.
+ */
 async function fetchHotelPage(hid, params) {
     const key = hotelPageKey(hid, params)
-    const cached = cache.get(key)
-    if (cached) return cached
 
     const exists = await db.Hotels.count({ where: { hid, contentStatus: HotelContentStatus.synced, deleted: false } })
     if (!exists) throw new HotelServiceError(404, "Hotel not found", "hotel_not_found")
@@ -478,12 +480,22 @@ async function fetchHotelPage(hid, params) {
     return result
 }
 
+/**
+ * ETG requires showing the meal as returned (`meal_data.value`, translated via hotel static data)
+ * and never upgrading it, so each rate carries ETG's own meal name next to our filter category.
+ */
+async function withMealName(rate) {
+    const { meals } = await getFilterReference()
+    const name = meals.find((item) => item.value === rate.meal.value)?.desc ?? rate.meal.value
+    return { ...rate, meal: { ...rate.meal, name } }
+}
+
 export async function getHotelRates(hid, params, viewerCountry) {
     const [hotelPage, pricing] = await Promise.all([fetchHotelPage(hid, params), getHotelPricing(viewerCountry)])
     return {
         ...hotelPage,
         search: { ...hotelPage.search, currency: pricing.currency },
-        rates: hotelPage.rates.map((rate) => priceRate(rate, pricing)),
+        rates: await Promise.all(hotelPage.rates.map((rate) => withMealName(priceRate(rate, pricing)))),
     }
 }
 
@@ -556,7 +568,7 @@ export async function prebookRate(hid, params, bookHash, viewerCountry) {
         db.Hotels.findByPk(hid, { attributes: ["name"] }),
         getHotelPricing(viewerCountry),
     ])
-    const pricedRate = priceRate({ ...rate, payment: netPayment }, pricing)
+    const pricedRate = await withMealName(priceRate({ ...rate, payment: netPayment }, pricing))
 
     const prebook = await db.HotelPrebooks.create({
         hid,

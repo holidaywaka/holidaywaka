@@ -10,7 +10,7 @@ import HotelImage from '~/components/hotels-components/hotel-image'
 import HotelPrebookModal from '~/routes/general/hotel-page/partials/hotel-prebook-modal'
 import { createResponse, NewApis } from '~/services/new-apis'
 import { roomAmenityIcons } from '~/routes/general/hotel-search/hotel-constants'
-import { formatMoney, HotelMealLabels, HotelPaymentLabels, humanizeSlug, plural, stayPayload } from '~/routes/general/hotel-search/hotel-utils'
+import { formatMoney, HotelMealLabels, HotelPaymentLabels, humanizeSlug, mealLabel, plural, stayPayload } from '~/routes/general/hotel-search/hotel-utils'
 import type { HotelFilterReference, HotelMealCategory, HotelRate, HotelStay } from '~/routes/general/hotel-search/types'
 import type { hotelPrebookProps, hotelProps, hotelRatesProps, hotelRoomGroupProps } from '~/routes/general/hotel-page/types'
 import { useViewerCountry } from '~/routes/general/hotel-search/use-viewer-country'
@@ -315,7 +315,7 @@ function RateRow({ rate, nights, striped, reference, onReserve, reserving }: Rat
 
             {cell('Meals', <div className={`flex items-start gap-1.5 ${hasMeal ? 'text-green-700' : 'text-zinc-700'}`}>
                 {hasMeal ? <MdRestaurant className="shrink-0 mt-0.5" /> : <MdNoMeals className="shrink-0 mt-0.5" />}
-                <span>{hasMeal ? HotelMealLabels[rate.meal.category]?.label : 'Meals are not included'}{rate.meal.no_child_meal && hasMeal ? <span className="block text-xs text-zinc-500">Children's meals not included</span> : null}</span>
+                <span>{hasMeal ? mealLabel(rate.meal) : 'Meals are not included'}{rate.meal.no_child_meal && hasMeal ? <span className="block text-xs text-zinc-500">Children's meals not included</span> : null}</span>
             </div>)}
 
             {cell('Cancellation', <div className={`flex items-start gap-1.5 ${free ? 'text-green-700' : 'text-zinc-700'}`}>

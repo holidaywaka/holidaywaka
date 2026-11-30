@@ -46,8 +46,8 @@ const SCENARIOS = [
     {
         id: "children",
         title: "Booking with children",
-        requirement: "All partners: child age logic (HID 10004834, 1 room, 2 adults + children aged 0 and 17).",
-        hid: 10004834, residency: "ng",
+        requirement: "All partners: child age logic (HID 10004834, residency Monaco, 1 room, 2 adults + children aged 0 and 17).",
+        hid: 10004834, residency: "mc",
         guests: [{ adults: 2, children: [0, 17] }],
         expect: { status: "confirmed" },
         cancelAfter: true,

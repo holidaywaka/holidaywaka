@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router'
 import Formbutton from '~/components/general/Formbutton'
 import { useIsNavigating } from '~/components/general/NavigationProgress'
 import { modalStyle } from '~/components/utils'
-import { formatMoney, HotelMealLabels, HotelPaymentLabels, humanizeSlug, plural, staySummaryText } from '~/routes/general/hotel-search/hotel-utils'
+import { formatMoney, HotelPaymentLabels, humanizeSlug, mealLabel, plural, staySummaryText } from '~/routes/general/hotel-search/hotel-utils'
 import type { HotelCancellationPolicy, HotelFilterReference, HotelRate } from '~/routes/general/hotel-search/types'
 import type { hotelPrebookProps, hotelProps } from '~/routes/general/hotel-page/types'
 
@@ -105,7 +105,7 @@ export default function HotelPrebookModal(props: props) {
                             </div>
                             <div>
                                 <div className="text-xs text-zinc-500">Meals</div>
-                                <div className="font-semibold">{HotelMealLabels[rate.meal.category]?.label}</div>
+                                <div className="font-semibold">{mealLabel(rate.meal)}</div>
                             </div>
                         </div>
 

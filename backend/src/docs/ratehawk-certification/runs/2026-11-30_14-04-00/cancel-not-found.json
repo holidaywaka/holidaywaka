@@ -1,0 +1,60 @@
+{
+  "id": "cancel-not-found",
+  "title": "Cancellation: order_not_found",
+  "requirement": "Sandbox error reproduction: cancelling a nonexistent partner_order_id returns order_not_found.",
+  "started_at": "2026-11-30T13:18:11.622Z",
+  "steps": [
+    {
+      "at": "2026-11-30T13:18:11.803Z",
+      "step": "cancel nonexistent order",
+      "summary": "order_not_found",
+      "partner_order_id": "7c59004a-528d-4cfd-ac48-e736734ec2f7"
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/cancel/",
+      "request": {
+        "partner_order_id": "7c59004a-528d-4cfd-ac48-e736734ec2f7"
+      },
+      "response": {
+        "data": null,
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/cancel",
+            "is_active": true,
+            "is_limited": true,
+            "remaining": 28,
+            "requests_number": 30,
+            "reset": "2026-11-30T13:19:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "7c59004a-528d-4cfd-ac48-e736734ec2f7"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "46a1325a202acfa5439c35c9f7a944bb",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T13:18:11.622802"
+        },
+        "status": "error",
+        "error": "order_not_found"
+      },
+      "httpStatus": 200,
+      "durationMs": 181,
+      "at": "2026-11-30T13:18:11.622Z"
+    }
+  ],
+  "outcome": {
+    "cancel_error": "order_not_found"
+  },
+  "expected": {
+    "cancelError": "order_not_found"
+  },
+  "informational": false,
+  "passed": true,
+  "finished_at": "2026-11-30T13:18:11.803Z"
+}

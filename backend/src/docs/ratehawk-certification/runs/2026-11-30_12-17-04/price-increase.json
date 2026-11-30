@@ -1,0 +1,4310 @@
+{
+  "id": "price-increase",
+  "title": "Rate price increase at prebook",
+  "requirement": "Partners allowing price changes: price_increase_percent and book_hash logic (HID 8819557, 10% increase). The guest is shown the new price before booking.",
+  "started_at": "2026-11-30T11:22:35.711Z",
+  "steps": [
+    {
+      "at": "2026-11-30T11:22:36.158Z",
+      "step": "hotelpage",
+      "summary": "12 rates",
+      "hid": 8819557,
+      "residency": "ng",
+      "guests": [
+        {
+          "adults": 2,
+          "children": []
+        }
+      ]
+    },
+    {
+      "at": "2026-11-30T11:22:36.345Z",
+      "step": "prebook",
+      "summary": "price changed (250 -> 275 USD)",
+      "book_hash": "p-3ec4f3f0-3da2-4ceb-bcbf-5a9f80698b13",
+      "price_changed": true,
+      "original_amount": 250,
+      "amount": 275
+    },
+    {
+      "at": "2026-11-30T11:22:36.407Z",
+      "step": "checkout",
+      "summary": "HW-F3MKYICT",
+      "booking_id": "bca0053a-6a5b-4170-994e-2381d4c0ce68"
+    },
+    {
+      "at": "2026-11-30T11:22:36.418Z",
+      "step": "payment confirmed",
+      "summary": "transaction marked PAID"
+    },
+    {
+      "at": "2026-11-30T11:24:09.215Z",
+      "step": "booking finished",
+      "summary": "confirmed (ok)",
+      "status": "confirmed",
+      "etg_status": "ok",
+      "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+      "etg_order_id": 100119265,
+      "failure_reason": null
+    },
+    {
+      "at": "2026-11-30T11:24:09.826Z",
+      "step": "order info",
+      "summary": "attempt 1: order_not_synced"
+    },
+    {
+      "at": "2026-11-30T11:24:25.515Z",
+      "step": "order info",
+      "summary": "retrieved (ETG status completed, HCN pending)"
+    },
+    {
+      "at": "2026-11-30T11:24:26.850Z",
+      "step": "cancel",
+      "summary": "cancelled",
+      "cancellation": {
+        "reason": "Certification test clean-up",
+        "penalty": 0,
+        "refund": 275,
+        "currency": "USD",
+        "amount_sell": {
+          "amount": 275,
+          "currency": "USD"
+        }
+      }
+    }
+  ],
+  "exchanges": [
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/search/hp/",
+      "request": {
+        "checkin": "2027-01-04",
+        "checkout": "2027-01-06",
+        "residency": "ng",
+        "language": "en",
+        "guests": [
+          {
+            "adults": 2,
+            "children": []
+          }
+        ],
+        "currency": "USD",
+        "timeout": 40,
+        "hid": 8819557
+      },
+      "response": {
+        "data": {
+          "hotels": [
+            {
+              "id": "rosa_bell_motel_los_angeles",
+              "hid": 8819557,
+              "rates": [
+                {
+                  "book_hash": "h-4a9a7ce5-bd16-42c8-84de-18e727570db1",
+                  "match_hash": "m-e0321feb-e796-5adc-bfba-8982fa78a410",
+                  "daily_prices": [
+                    "123.00",
+                    "123.00"
+                  ],
+                  "meal": "nomeal",
+                  "meal_data": {
+                    "value": "nomeal",
+                    "has_breakfast": false,
+                    "no_child_meal": true
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "246.00",
+                        "show_amount": "246.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "246.00",
+                            "amount_net": "246.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "246.00",
+                            "amount_net": "246.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": null,
+                              "amount_charge": "246.00",
+                              "amount_show": "246.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "273.33",
+                                  "amount_net": "246.00",
+                                  "amount_commission": "27.33"
+                                },
+                                "charge": {
+                                  "amount_gross": "273.33",
+                                  "amount_net": "246.00",
+                                  "amount_commission": "27.33"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": null
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 0,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "air-conditioning",
+                    "fridge",
+                    "heating",
+                    "microwave",
+                    "private-bathroom",
+                    "shower",
+                    "toiletries",
+                    "towels",
+                    "tv",
+                    "wi-fi"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": null,
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-7096b768-30ca-482e-a8f7-bc8cfa21b32c",
+                  "match_hash": "m-c97f39cf-3a15-537a-a26f-6388053808a6",
+                  "daily_prices": [
+                    "125.00",
+                    "125.00"
+                  ],
+                  "meal": "breakfast",
+                  "meal_data": {
+                    "value": "breakfast",
+                    "has_breakfast": true,
+                    "no_child_meal": false
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "250.00",
+                        "show_amount": "250.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "250.00",
+                            "amount_net": "250.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "250.00",
+                            "amount_net": "250.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": "2027-01-03T00:00:00",
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-03T00:00:00",
+                              "end_at": null,
+                              "amount_charge": "250.00",
+                              "amount_show": "250.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "277.78",
+                                  "amount_net": "250.00",
+                                  "amount_commission": "27.78"
+                                },
+                                "charge": {
+                                  "amount_gross": "277.78",
+                                  "amount_net": "250.00",
+                                  "amount_commission": "27.78"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-03T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 0,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_breakfast",
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "air-conditioning",
+                    "fridge",
+                    "heating",
+                    "microwave",
+                    "private-bathroom",
+                    "shower",
+                    "toiletries",
+                    "towels",
+                    "tv",
+                    "wi-fi"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": null,
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-cb7dd9c5-ed8b-415e-bccd-4b2a65740430",
+                  "match_hash": "m-b1e1c720-5cce-5dab-9e88-a164fa6bb8c7",
+                  "daily_prices": [
+                    "128.00",
+                    "128.00"
+                  ],
+                  "meal": "all-inclusive",
+                  "meal_data": {
+                    "value": "all-inclusive",
+                    "has_breakfast": true,
+                    "no_child_meal": false
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "256.00",
+                        "show_amount": "256.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "256.00",
+                            "amount_net": "256.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "256.00",
+                            "amount_net": "256.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": "2027-01-02T00:00:00",
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-02T00:00:00",
+                              "end_at": "2027-01-03T00:00:00",
+                              "amount_charge": "128.00",
+                              "amount_show": "128.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "142.22",
+                                  "amount_net": "128.00",
+                                  "amount_commission": "14.22"
+                                },
+                                "charge": {
+                                  "amount_gross": "142.22",
+                                  "amount_net": "128.00",
+                                  "amount_commission": "14.22"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-03T00:00:00",
+                              "end_at": null,
+                              "amount_charge": "256.00",
+                              "amount_show": "256.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "284.44",
+                                  "amount_net": "256.00",
+                                  "amount_commission": "28.44"
+                                },
+                                "charge": {
+                                  "amount_gross": "284.44",
+                                  "amount_net": "256.00",
+                                  "amount_commission": "28.44"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-02T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 0,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_breakfast",
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "air-conditioning",
+                    "fridge",
+                    "heating",
+                    "microwave",
+                    "private-bathroom",
+                    "shower",
+                    "toiletries",
+                    "towels",
+                    "tv",
+                    "wi-fi"
+                  ],
+                  "any_residency": false,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": null,
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-094ce693-2dca-49a4-b736-dbc44e8b4a52",
+                  "match_hash": "m-3f017eab-6611-5cdb-b92f-c831aecb880b",
+                  "daily_prices": [
+                    "159.00",
+                    "159.00"
+                  ],
+                  "meal": "nomeal",
+                  "meal_data": {
+                    "value": "nomeal",
+                    "has_breakfast": false,
+                    "no_child_meal": true
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "318.00",
+                        "show_amount": "318.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "318.00",
+                            "amount_net": "318.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "318.00",
+                            "amount_net": "318.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": null,
+                              "amount_charge": "318.00",
+                              "amount_show": "318.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "353.33",
+                                  "amount_net": "318.00",
+                                  "amount_commission": "35.33"
+                                },
+                                "charge": {
+                                  "amount_gross": "353.33",
+                                  "amount_net": "318.00",
+                                  "amount_commission": "35.33"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": null
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 3,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room (full double bed)",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "air-conditioning",
+                    "fridge",
+                    "heating",
+                    "microwave",
+                    "private-bathroom",
+                    "shower",
+                    "toiletries",
+                    "towels",
+                    "tv",
+                    "wi-fi"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": "full double bed",
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-fec51268-b973-495b-a679-f8f590e20929",
+                  "match_hash": "m-06b4c531-f952-5551-a3d1-f35506447268",
+                  "daily_prices": [
+                    "161.00",
+                    "161.00"
+                  ],
+                  "meal": "breakfast",
+                  "meal_data": {
+                    "value": "breakfast",
+                    "has_breakfast": true,
+                    "no_child_meal": false
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "322.00",
+                        "show_amount": "322.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "322.00",
+                            "amount_net": "322.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "322.00",
+                            "amount_net": "322.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": "2027-01-03T00:00:00",
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-03T00:00:00",
+                              "end_at": null,
+                              "amount_charge": "322.00",
+                              "amount_show": "322.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "357.78",
+                                  "amount_net": "322.00",
+                                  "amount_commission": "35.78"
+                                },
+                                "charge": {
+                                  "amount_gross": "357.78",
+                                  "amount_net": "322.00",
+                                  "amount_commission": "35.78"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-03T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 3,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room (full double bed)",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_breakfast",
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "air-conditioning",
+                    "fridge",
+                    "heating",
+                    "microwave",
+                    "private-bathroom",
+                    "shower",
+                    "toiletries",
+                    "towels",
+                    "tv",
+                    "wi-fi"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": "full double bed",
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-431d2ab6-9f60-48d7-8755-869dcfd92453",
+                  "match_hash": "m-6ff7289f-abbb-5e28-8bc2-33b4db3f0332",
+                  "daily_prices": [
+                    "164.00",
+                    "164.00"
+                  ],
+                  "meal": "all-inclusive",
+                  "meal_data": {
+                    "value": "all-inclusive",
+                    "has_breakfast": true,
+                    "no_child_meal": false
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "328.00",
+                        "show_amount": "328.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "328.00",
+                            "amount_net": "328.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "328.00",
+                            "amount_net": "328.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": "2027-01-02T00:00:00",
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-02T00:00:00",
+                              "end_at": "2027-01-03T00:00:00",
+                              "amount_charge": "164.00",
+                              "amount_show": "164.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "182.22",
+                                  "amount_net": "164.00",
+                                  "amount_commission": "18.22"
+                                },
+                                "charge": {
+                                  "amount_gross": "182.22",
+                                  "amount_net": "164.00",
+                                  "amount_commission": "18.22"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-03T00:00:00",
+                              "end_at": null,
+                              "amount_charge": "328.00",
+                              "amount_show": "328.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "364.44",
+                                  "amount_net": "328.00",
+                                  "amount_commission": "36.44"
+                                },
+                                "charge": {
+                                  "amount_gross": "364.44",
+                                  "amount_net": "328.00",
+                                  "amount_commission": "36.44"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-02T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 3,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room (full double bed)",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_breakfast",
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "air-conditioning",
+                    "fridge",
+                    "heating",
+                    "microwave",
+                    "private-bathroom",
+                    "shower",
+                    "toiletries",
+                    "towels",
+                    "tv",
+                    "wi-fi"
+                  ],
+                  "any_residency": false,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": "full double bed",
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-c07a3f46-2609-4b5c-8f18-c7e2c9751d49",
+                  "match_hash": "m-45ceda7d-512b-56e4-aee7-bf5e923ef7ca",
+                  "daily_prices": [
+                    "171.00",
+                    "171.00"
+                  ],
+                  "meal": "nomeal",
+                  "meal_data": {
+                    "value": "nomeal",
+                    "has_breakfast": false,
+                    "no_child_meal": true
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "342.00",
+                        "show_amount": "342.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "342.00",
+                            "amount_net": "342.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "342.00",
+                            "amount_net": "342.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": null,
+                              "amount_charge": "342.00",
+                              "amount_show": "342.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "380.00",
+                                  "amount_net": "342.00",
+                                  "amount_commission": "38.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "380.00",
+                                  "amount_net": "342.00",
+                                  "amount_commission": "38.00"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": null
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 4,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room (2 single beds)",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "private-bathroom"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": "2 single beds",
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-398547be-7739-4d6f-93a4-55887c05f155",
+                  "match_hash": "m-76622d1d-c57e-5457-b82a-a53550ceed91",
+                  "daily_prices": [
+                    "173.00",
+                    "173.00"
+                  ],
+                  "meal": "breakfast",
+                  "meal_data": {
+                    "value": "breakfast",
+                    "has_breakfast": true,
+                    "no_child_meal": false
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "346.00",
+                        "show_amount": "346.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "346.00",
+                            "amount_net": "346.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "346.00",
+                            "amount_net": "346.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": "2027-01-03T00:00:00",
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-03T00:00:00",
+                              "end_at": null,
+                              "amount_charge": "346.00",
+                              "amount_show": "346.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "384.44",
+                                  "amount_net": "346.00",
+                                  "amount_commission": "38.44"
+                                },
+                                "charge": {
+                                  "amount_gross": "384.44",
+                                  "amount_net": "346.00",
+                                  "amount_commission": "38.44"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-03T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 4,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room (2 single beds)",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_breakfast",
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "private-bathroom"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": "2 single beds",
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-8282be6f-f06b-4db7-bf91-b3410daa0cfd",
+                  "match_hash": "m-f282fb2e-dd1e-5a4e-822b-ff925f107d6d",
+                  "daily_prices": [
+                    "176.00",
+                    "176.00"
+                  ],
+                  "meal": "all-inclusive",
+                  "meal_data": {
+                    "value": "all-inclusive",
+                    "has_breakfast": true,
+                    "no_child_meal": false
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "352.00",
+                        "show_amount": "352.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "352.00",
+                            "amount_net": "352.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "352.00",
+                            "amount_net": "352.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": "2027-01-02T00:00:00",
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-02T00:00:00",
+                              "end_at": "2027-01-03T00:00:00",
+                              "amount_charge": "176.00",
+                              "amount_show": "176.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "195.56",
+                                  "amount_net": "176.00",
+                                  "amount_commission": "19.56"
+                                },
+                                "charge": {
+                                  "amount_gross": "195.56",
+                                  "amount_net": "176.00",
+                                  "amount_commission": "19.56"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-03T00:00:00",
+                              "end_at": null,
+                              "amount_charge": "352.00",
+                              "amount_show": "352.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "391.11",
+                                  "amount_net": "352.00",
+                                  "amount_commission": "39.11"
+                                },
+                                "charge": {
+                                  "amount_gross": "391.11",
+                                  "amount_net": "352.00",
+                                  "amount_commission": "39.11"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-02T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 4,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room (2 single beds)",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_breakfast",
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "private-bathroom"
+                  ],
+                  "any_residency": false,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": "2 single beds",
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-a8183f19-0fa2-410c-a124-d3303e0c0dad",
+                  "match_hash": "m-095cee60-6f70-50f0-8a1a-eadb9b9a96de",
+                  "daily_prices": [
+                    "180.00",
+                    "180.00"
+                  ],
+                  "meal": "nomeal",
+                  "meal_data": {
+                    "value": "nomeal",
+                    "has_breakfast": false,
+                    "no_child_meal": true
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "360.00",
+                        "show_amount": "360.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "360.00",
+                            "amount_net": "360.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "360.00",
+                            "amount_net": "360.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": "2027-01-03T00:00:00",
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-03T00:00:00",
+                              "end_at": null,
+                              "amount_charge": "360.00",
+                              "amount_show": "360.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "400.00",
+                                  "amount_net": "360.00",
+                                  "amount_commission": "40.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "400.00",
+                                  "amount_net": "360.00",
+                                  "amount_commission": "40.00"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-03T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 4,
+                    "quality": 0,
+                    "sex": 0,
+                    "bathroom": 1,
+                    "bedding": 1,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Junior Suite (smoking, bed type is subject to availability)",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "king-bed"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Junior Suite",
+                    "main_name": "Junior Suite",
+                    "bathroom": null,
+                    "bedding_type": null,
+                    "misc_room_type": "smoking, bed type is subject to availability",
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-28888b81-3681-45e8-a874-0a34f737cda5",
+                  "match_hash": "m-b8694ca5-fb5d-5dce-ae1e-3b19cec16596",
+                  "daily_prices": [
+                    "214.00",
+                    "214.00"
+                  ],
+                  "meal": "breakfast",
+                  "meal_data": {
+                    "value": "breakfast",
+                    "has_breakfast": true,
+                    "no_child_meal": false
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "428.00",
+                        "show_amount": "428.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "428.00",
+                            "amount_net": "428.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "428.00",
+                            "amount_net": "428.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": "2027-01-02T00:00:00",
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-02T00:00:00",
+                              "end_at": "2027-01-03T00:00:00",
+                              "amount_charge": "214.00",
+                              "amount_show": "214.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "237.78",
+                                  "amount_net": "214.00",
+                                  "amount_commission": "23.78"
+                                },
+                                "charge": {
+                                  "amount_gross": "237.78",
+                                  "amount_net": "214.00",
+                                  "amount_commission": "23.78"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-03T00:00:00",
+                              "end_at": null,
+                              "amount_charge": "428.00",
+                              "amount_show": "428.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "475.56",
+                                  "amount_net": "428.00",
+                                  "amount_commission": "47.56"
+                                },
+                                "charge": {
+                                  "amount_gross": "475.56",
+                                  "amount_net": "428.00",
+                                  "amount_commission": "47.56"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-02T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 4,
+                    "quality": 0,
+                    "sex": 0,
+                    "bathroom": 1,
+                    "bedding": 3,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Junior Suite (full double bed) (king size bed)",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_breakfast",
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "king-bed",
+                    "non-smoking"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Junior Suite",
+                    "main_name": "Junior Suite",
+                    "bathroom": null,
+                    "bedding_type": "full double bed",
+                    "misc_room_type": "king size bed",
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                },
+                {
+                  "book_hash": "h-ed23c422-bce3-4bcd-a125-afbce450edbe",
+                  "match_hash": "m-e69f3634-5ed3-5acf-92ea-9fb986419aa7",
+                  "daily_prices": [
+                    "227.00",
+                    "227.00"
+                  ],
+                  "meal": "breakfast",
+                  "meal_data": {
+                    "value": "breakfast",
+                    "has_breakfast": true,
+                    "no_child_meal": false
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "454.00",
+                        "show_amount": "454.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "454.00",
+                            "amount_net": "454.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "454.00",
+                            "amount_net": "454.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": null,
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-04T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 5,
+                    "quality": 0,
+                    "sex": 0,
+                    "bathroom": 1,
+                    "bedding": 1,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Junior Suite",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_breakfast",
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "king-bed",
+                    "non-smoking"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Junior Suite",
+                    "main_name": "Junior Suite",
+                    "bathroom": null,
+                    "bedding_type": null,
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                }
+              ],
+              "bar_price_data": null
+            }
+          ],
+          "total_hotels": 1
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/search/hp",
+            "is_active": true,
+            "is_limited": true,
+            "remaining": 9,
+            "requests_number": 10,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "checkin": "2027-01-04",
+            "checkout": "2027-01-06",
+            "residency": "ng",
+            "language": "en",
+            "guests": [
+              {
+                "adults": 2,
+                "children": []
+              }
+            ],
+            "currency": "USD",
+            "timeout": 40,
+            "hid": 8819557
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "2cd985c49acea0b632732d5c9ef23e58",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:35.739345"
+        },
+        "status": "ok",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 438,
+      "at": "2026-11-30T11:22:35.720Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/prebook/",
+      "request": {
+        "hash": "h-7096b768-30ca-482e-a8f7-bc8cfa21b32c",
+        "price_increase_percent": 10
+      },
+      "response": {
+        "data": {
+          "hotels": [
+            {
+              "id": "rosa_bell_motel_los_angeles",
+              "hid": 8819557,
+              "rates": [
+                {
+                  "book_hash": "p-3ec4f3f0-3da2-4ceb-bcbf-5a9f80698b13",
+                  "match_hash": "m-c97f39cf-3a15-537a-a26f-6388053808a6",
+                  "daily_prices": [
+                    "137.50",
+                    "137.50"
+                  ],
+                  "meal": "breakfast",
+                  "meal_data": {
+                    "value": "breakfast",
+                    "has_breakfast": true,
+                    "no_child_meal": false
+                  },
+                  "payment_options": {
+                    "payment_types": [
+                      {
+                        "amount": "275.00",
+                        "show_amount": "275.00",
+                        "currency_code": "USD",
+                        "show_currency_code": "USD",
+                        "by": null,
+                        "is_need_credit_card_data": false,
+                        "is_need_cvc": false,
+                        "type": "deposit",
+                        "vat_data": {
+                          "included": false,
+                          "applied": false,
+                          "amount": "0.00",
+                          "currency_code": "USD",
+                          "value": "0.00"
+                        },
+                        "tax_data": {},
+                        "perks": {},
+                        "commission_info": {
+                          "show": {
+                            "amount_gross": "275.00",
+                            "amount_net": "275.00",
+                            "amount_commission": "0.00"
+                          },
+                          "charge": {
+                            "amount_gross": "275.00",
+                            "amount_net": "275.00",
+                            "amount_commission": "0.00"
+                          }
+                        },
+                        "cancellation_penalties": {
+                          "policies": [
+                            {
+                              "start_at": null,
+                              "end_at": "2027-01-03T00:00:00",
+                              "amount_charge": "0.00",
+                              "amount_show": "0.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                },
+                                "charge": {
+                                  "amount_gross": "0.00",
+                                  "amount_net": "0.00",
+                                  "amount_commission": "0.00"
+                                }
+                              }
+                            },
+                            {
+                              "start_at": "2027-01-03T00:00:00",
+                              "end_at": null,
+                              "amount_charge": "275.00",
+                              "amount_show": "275.00",
+                              "commission_info": {
+                                "show": {
+                                  "amount_gross": "305.56",
+                                  "amount_net": "275.00",
+                                  "amount_commission": "30.56"
+                                },
+                                "charge": {
+                                  "amount_gross": "305.56",
+                                  "amount_net": "275.00",
+                                  "amount_commission": "30.56"
+                                }
+                              }
+                            }
+                          ],
+                          "free_cancellation_before": "2027-01-03T00:00:00"
+                        },
+                        "recommended_price": null
+                      }
+                    ]
+                  },
+                  "bar_rate_price_data": null,
+                  "rg_ext": {
+                    "class": 3,
+                    "quality": 2,
+                    "sex": 0,
+                    "bathroom": 2,
+                    "bedding": 0,
+                    "family": 0,
+                    "capacity": 2,
+                    "club": 0,
+                    "bedrooms": 0,
+                    "balcony": 0,
+                    "view": 0,
+                    "floor": 0
+                  },
+                  "room_name": "Standard Double room",
+                  "room_name_info": null,
+                  "serp_filters": [
+                    "has_breakfast",
+                    "has_bathroom"
+                  ],
+                  "sell_price_limits": null,
+                  "allotment": 2,
+                  "amenities_data": [
+                    "air-conditioning",
+                    "fridge",
+                    "heating",
+                    "microwave",
+                    "private-bathroom",
+                    "shower",
+                    "toiletries",
+                    "towels",
+                    "tv",
+                    "wi-fi"
+                  ],
+                  "any_residency": true,
+                  "deposit": null,
+                  "no_show": {
+                    "amount": "0.00",
+                    "currency_code": "USD",
+                    "from_time": "00:00:00"
+                  },
+                  "room_data_trans": {
+                    "main_room_type": "Standard Double room",
+                    "main_name": "Standard Double room",
+                    "bathroom": null,
+                    "bedding_type": null,
+                    "misc_room_type": null,
+                    "beds": []
+                  },
+                  "legal_info": null,
+                  "is_package": false
+                }
+              ],
+              "bar_price_data": null
+            }
+          ],
+          "total_hotels": 1,
+          "changes": {
+            "price_changed": true
+          }
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/prebook",
+            "is_active": true,
+            "is_limited": true,
+            "remaining": 29,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "hash": "h-7096b768-30ca-482e-a8f7-bc8cfa21b32c",
+            "price_increase_percent": 10
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "653a5f33962ebe05c2cdb4014247009b",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:36.179006"
+        },
+        "status": "ok",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 154,
+      "at": "2026-11-30T11:22:36.159Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/form/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+        "book_hash": "p-3ec4f3f0-3da2-4ceb-bcbf-5a9f80698b13",
+        "language": "en",
+        "user_ip": "127.0.0.1"
+      },
+      "response": {
+        "data": {
+          "order_id": 100119265,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "item_id": 100119265,
+          "payment_types": [
+            {
+              "amount": "275.00",
+              "currency_code": "USD",
+              "is_need_credit_card_data": false,
+              "is_need_cvc": false,
+              "type": "deposit",
+              "recommended_price": null
+            }
+          ],
+          "is_gender_specification_required": false,
+          "upsell_data": []
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/form",
+            "is_active": true,
+            "is_limited": true,
+            "remaining": 29,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+            "book_hash": "p-3ec4f3f0-3da2-4ceb-bcbf-5a9f80698b13",
+            "language": "en",
+            "user_ip": "127.0.0.1"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "8fd49e1616a255b0d48320a07b3bbbf4",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:36.462444"
+        },
+        "status": "ok",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 377,
+      "at": "2026-11-30T11:22:36.436Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/",
+      "request": {
+        "user": {
+          "email": "noreply@holidaywaka.com",
+          "phone": "+2348050743775",
+          "comment": "ETG certification: Rate price increase at prebook"
+        },
+        "supplier_data": {
+          "first_name_original": "John",
+          "last_name_original": "Smith",
+          "phone": "+2348050743775",
+          "email": "noreply@holidaywaka.com"
+        },
+        "partner": {
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "comment": "HW-F3MKYICT"
+        },
+        "language": "en",
+        "rooms": [
+          {
+            "guests": [
+              {
+                "first_name": "John",
+                "last_name": "Smith"
+              },
+              {
+                "first_name": "Mary",
+                "last_name": "Smith"
+              }
+            ]
+          }
+        ],
+        "payment_type": {
+          "type": "deposit",
+          "amount": "275.00",
+          "currency_code": "USD"
+        }
+      },
+      "response": {
+        "data": null,
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish",
+            "is_active": true,
+            "is_limited": true,
+            "remaining": 29,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "user": {
+              "email": "noreply@holidaywaka.com",
+              "phone": "+2348050743775",
+              "comment": "ETG certification: Rate price increase at prebook"
+            },
+            "supplier_data": {
+              "first_name_original": "John",
+              "last_name_original": "Smith",
+              "phone": "+2348050743775",
+              "email": "noreply@holidaywaka.com"
+            },
+            "partner": {
+              "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+              "comment": "HW-F3MKYICT"
+            },
+            "language": "en",
+            "rooms": [
+              {
+                "guests": [
+                  {
+                    "first_name": "John",
+                    "last_name": "Smith"
+                  },
+                  {
+                    "first_name": "Mary",
+                    "last_name": "Smith"
+                  }
+                ]
+              }
+            ],
+            "payment_type": {
+              "type": "deposit",
+              "amount": "275.00",
+              "currency_code": "USD"
+            }
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "3bf31430e24f504855ef1776100859f5",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:36.851294"
+        },
+        "status": "ok",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 316,
+      "at": "2026-11-30T11:22:36.828Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 0,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "76e4d146656f36ffff2892ac4de7ff7b",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:37.175793"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 545,
+      "at": "2026-11-30T11:22:37.157Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 3,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "e26107dc735718f355c8df2050e855bc",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:39.752310"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 310,
+      "at": "2026-11-30T11:22:39.733Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 5,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "0dfd3109f549492baf2ebeea7782f0a4",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:42.088202"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 299,
+      "at": "2026-11-30T11:22:42.066Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 8,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "d962101b5e4c34a1f65bac25771b0881",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:44.395459"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 326,
+      "at": "2026-11-30T11:22:44.377Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 10,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "6885a45d534ec27c5b29bdb938df6ce6",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:46.744986"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 278,
+      "at": "2026-11-30T11:22:46.724Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 12,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "b44127bbdce73dedfbcf9596ec881e97",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:49.034987"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 294,
+      "at": "2026-11-30T11:22:49.015Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 14,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "37f3068e146f36561442d085d2fe3c4d",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:51.353551"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 322,
+      "at": "2026-11-30T11:22:51.332Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 17,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "ac1f99457c171bc9d587d1c7910db5f6",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:53.694100"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 295,
+      "at": "2026-11-30T11:22:53.673Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 19,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "2fea5f155dfd5be505742e0b0022d97b",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:56.008293"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 396,
+      "at": "2026-11-30T11:22:55.985Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 22,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:23:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "9bf4ce839dcd35b97a08eae4ea25e2a9",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:22:58.427730"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 284,
+      "at": "2026-11-30T11:22:58.406Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 24,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "ccab5bf073f95b7f8b8f994933ab2b78",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:00.723864"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 408,
+      "at": "2026-11-30T11:23:00.703Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 26,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "405296c14a8f17b225e04506442f92fa",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:03.149987"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 294,
+      "at": "2026-11-30T11:23:03.132Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 29,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "c134efada742ac586ff38fe84b47f25d",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:05.467372"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 300,
+      "at": "2026-11-30T11:23:05.448Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 31,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "14feda719d66ab39f5843e141618612f",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:07.791229"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 374,
+      "at": "2026-11-30T11:23:07.764Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 33,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "7b1732004a12abe2cf81000e99d02b49",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:10.174965"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 302,
+      "at": "2026-11-30T11:23:10.155Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 37,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "d28eb5534fc41e7c870d43c781385080",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:12.499154"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 1329,
+      "at": "2026-11-30T11:23:12.481Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 39,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "fec0c11953ebe5ec9b466cc534961e10",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:15.860423"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 297,
+      "at": "2026-11-30T11:23:15.837Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 41,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "4d1878cb2baf1b33634d7a5c0b983f59",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:18.176269"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 321,
+      "at": "2026-11-30T11:23:18.159Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 44,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "552888909fc7d7a330ab82d082157180",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:20.524591"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 307,
+      "at": "2026-11-30T11:23:20.503Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 46,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "441b629e494bd4b304ffb3bb20f2ccae",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:22.854233"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 240,
+      "at": "2026-11-30T11:23:22.836Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 48,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "d4eb17f3982f7bb9e4471c6d6d839236",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:25.108028"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 285,
+      "at": "2026-11-30T11:23:25.089Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 50,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "44758b920d7c6ab41f716f5489a3ac09",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:27.409035"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 300,
+      "at": "2026-11-30T11:23:27.387Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 53,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "6cc6f8aa5bc766bb1720b5048c4c8771",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:29.730229"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 303,
+      "at": "2026-11-30T11:23:29.712Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 55,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "cfc73bc408ec8d8b349778090a98bbff",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:32.046900"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 549,
+      "at": "2026-11-30T11:23:32.028Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 58,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "e60f22bf94eae98464118424a53b4f60",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:34.632143"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 510,
+      "at": "2026-11-30T11:23:34.608Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 60,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "64faa052e8435286eb8f24f34e6b66f8",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:37.148395"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 306,
+      "at": "2026-11-30T11:23:37.129Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 63,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "ba8040e229449e716e10685f7033e89b",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:39.472564"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 284,
+      "at": "2026-11-30T11:23:39.454Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 65,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "cd0043739fbff8bba0c982183ef98556",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:41.769825"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 308,
+      "at": "2026-11-30T11:23:41.751Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 67,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "5fbf8897ce06788558734060c0b32376",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:44.112823"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 328,
+      "at": "2026-11-30T11:23:44.091Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 70,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "231e8c65b6c252021644734ff322467d",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:46.452967"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 310,
+      "at": "2026-11-30T11:23:46.434Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 72,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "e69ab32235eaf8cce1d5d537edc9a5a0",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:48.799289"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 309,
+      "at": "2026-11-30T11:23:48.772Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 74,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "744887763ca1cf85c08af86a34587d72",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:51.131107"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 300,
+      "at": "2026-11-30T11:23:51.113Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 77,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "6bc028954a69f5d10db3d2181f0425f2",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:53.445732"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 414,
+      "at": "2026-11-30T11:23:53.427Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 79,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "01abce319ab9c0e145abb98e4b607e89",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:55.882884"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 276,
+      "at": "2026-11-30T11:23:55.864Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 81,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:24:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "5a555e343788060e9a7797743c58d0b0",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:23:58.182743"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 291,
+      "at": "2026-11-30T11:23:58.164Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 85,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:25:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "23fdc706acb54b5e3a3b25d729780ea4",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:24:00.487277"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 1432,
+      "at": "2026-11-30T11:24:00.469Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 87,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:25:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "0c26d2fa853b81e61a589c11f23776ce",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:24:03.932262"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 326,
+      "at": "2026-11-30T11:24:03.914Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 89,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:25:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "54f1c25a5afb861d922f156365bed4da",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:24:06.277109"
+        },
+        "status": "processing",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 336,
+      "at": "2026-11-30T11:24:06.259Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/booking/finish/status/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "data_3ds": null,
+          "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+          "percent": 100,
+          "prepayment": null
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/booking/finish/status",
+            "is_active": true,
+            "is_limited": false,
+            "remaining": 30,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:25:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "28ed5dbaf6ee2c328efc62c95265ee2b",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:24:08.636909"
+        },
+        "status": "ok",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 558,
+      "at": "2026-11-30T11:24:08.618Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/info/",
+      "request": {
+        "ordering": {
+          "ordering_type": "desc",
+          "ordering_by": "created_at"
+        },
+        "pagination": {
+          "page_size": 1,
+          "page_number": 1
+        },
+        "search": {
+          "partner_order_ids": [
+            "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          ]
+        },
+        "language": "en"
+      },
+      "response": {
+        "data": {
+          "current_page_number": 1,
+          "total_orders": 14,
+          "total_pages": 14,
+          "found_orders": 0,
+          "found_pages": 0,
+          "orders": []
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/info",
+            "is_active": true,
+            "is_limited": true,
+            "remaining": 29,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:25:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "ordering": {
+              "ordering_type": "desc",
+              "ordering_by": "created_at"
+            },
+            "pagination": {
+              "page_size": 1,
+              "page_number": 1
+            },
+            "search": {
+              "partner_order_ids": [
+                "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+              ]
+            },
+            "language": "en"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "f680bce33a95a7f70ae5a21da27e453a",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:24:09.238308"
+        },
+        "status": "ok",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 609,
+      "at": "2026-11-30T11:24:09.217Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/info/",
+      "request": {
+        "ordering": {
+          "ordering_type": "desc",
+          "ordering_by": "created_at"
+        },
+        "pagination": {
+          "page_size": 1,
+          "page_number": 1
+        },
+        "search": {
+          "partner_order_ids": [
+            "80d29c09-38de-4bbc-ad9e-7e6c14bd5263"
+          ]
+        },
+        "language": "en"
+      },
+      "response": {
+        "data": {
+          "current_page_number": 1,
+          "total_orders": 15,
+          "total_pages": 15,
+          "found_orders": 1,
+          "found_pages": 1,
+          "orders": [
+            {
+              "agreement_number": "B2B-36734",
+              "amount_payable": {
+                "amount": "0.00",
+                "currency_code": "USD"
+              },
+              "amount_payable_vat": {
+                "amount": "0.00",
+                "currency_code": "USD"
+              },
+              "amount_refunded": {
+                "amount": "358.00",
+                "currency_code": "USD"
+              },
+              "amount_sell": {
+                "amount": "358.00",
+                "currency_code": "USD"
+              },
+              "amount_sell_b2b2c": {
+                "amount": "0.00",
+                "currency_code": "USD"
+              },
+              "api_auth_key_id": 1163,
+              "cancelled_at": "2026-11-30T11:22:34",
+              "checkin_at": "2027-01-04",
+              "checkout_at": "2027-01-06",
+              "contract_slug": "241876.b2b.f924",
+              "created_at": "2026-11-30T11:20:47",
+              "hotel_data": {
+                "id": "conrad_los_angeles",
+                "hid": 10004834,
+                "order_id": null
+              },
+              "is_cancellable": false,
+              "modified_at": "2026-11-30T11:22:21",
+              "nights": 2,
+              "order_id": 100119261,
+              "order_type": "hotel",
+              "roomnights": 2,
+              "rooms_data": [
+                {
+                  "bedding_name": [
+                    "nobedding"
+                  ],
+                  "guest_data": {
+                    "adults_number": 2,
+                    "children_number": 0,
+                    "guests": [
+                      {
+                        "first_name": "John",
+                        "first_name_original": null,
+                        "last_name": "Smith",
+                        "last_name_original": null,
+                        "is_child": false,
+                        "age": null,
+                        "id": 1
+                      },
+                      {
+                        "first_name": "Mary",
+                        "first_name_original": null,
+                        "last_name": "Smith",
+                        "last_name_original": null,
+                        "is_child": false,
+                        "age": null,
+                        "id": 2
+                      }
+                    ]
+                  },
+                  "meal_name": "breakfast",
+                  "has_breakfast": false,
+                  "no_child_meal": false,
+                  "room_idx": 0,
+                  "room_name": "Standard Double room (full double bed)"
+                }
+              ],
+              "source": "b2b-api",
+              "status": "cancelled",
+              "supplier_data": {
+                "confirmation_id": null,
+                "name": null,
+                "order_id": "63974c15-7d64-463c-9f24-ff6fe99549d7"
+              },
+              "taxes": [],
+              "total_vat": {
+                "amount": "0.00",
+                "currency_code": "USD",
+                "included": false
+              },
+              "is_package": false,
+              "partner_data": {
+                "order_comment": null,
+                "order_id": "80d29c09-38de-4bbc-ad9e-7e6c14bd5263"
+              },
+              "amount_payable_with_upsells": {
+                "amount": "0.00",
+                "currency_code": "USD"
+              },
+              "cancellation_info": {
+                "free_cancellation_before": "2027-01-03T00:00:00",
+                "policies": [
+                  {
+                    "end_at": "2027-01-03T00:00:00",
+                    "penalty": {
+                      "amount": "0.00",
+                      "currency_code": "USD",
+                      "amount_info": null
+                    },
+                    "start_at": null
+                  },
+                  {
+                    "end_at": null,
+                    "penalty": {
+                      "amount": "358.00",
+                      "currency_code": "USD",
+                      "amount_info": null
+                    },
+                    "start_at": "2027-01-03T00:00:00"
+                  }
+                ]
+              },
+              "invoice_id": "36734-00009",
+              "is_checked": false,
+              "meta_data": {
+                "voucher_order_comment": null
+              },
+              "payment_data": {
+                "payment_type": "deposit",
+                "invoice_id": 43626,
+                "invoice_id_v2": "36734-00009",
+                "paid_at": null,
+                "payment_by": null,
+                "payment_due": "2026-12-30",
+                "payment_pending": "2026-12-25"
+              },
+              "upsells": [],
+              "has_tickets": false,
+              "user_data": {
+                "email": "noreply@holidaywaka.com",
+                "arrival_datetime": null,
+                "user_comment": null
+              },
+              "amount_sell_b2b2c_commission": null
+            }
+          ]
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/info",
+            "is_active": true,
+            "is_limited": true,
+            "remaining": 28,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:25:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "ordering": {
+              "ordering_type": "desc",
+              "ordering_by": "created_at"
+            },
+            "pagination": {
+              "page_size": 1,
+              "page_number": 1
+            },
+            "search": {
+              "partner_order_ids": [
+                "80d29c09-38de-4bbc-ad9e-7e6c14bd5263"
+              ]
+            },
+            "language": "en"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "5697709b1a737fcd82c309a825bc9e39",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:24:18.515672"
+        },
+        "status": "ok",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 884,
+      "at": "2026-11-30T11:24:18.229Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/info/",
+      "request": {
+        "ordering": {
+          "ordering_type": "desc",
+          "ordering_by": "created_at"
+        },
+        "pagination": {
+          "page_size": 1,
+          "page_number": 1
+        },
+        "search": {
+          "partner_order_ids": [
+            "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          ]
+        },
+        "language": "en"
+      },
+      "response": {
+        "data": {
+          "current_page_number": 1,
+          "total_orders": 15,
+          "total_pages": 15,
+          "found_orders": 1,
+          "found_pages": 1,
+          "orders": [
+            {
+              "agreement_number": "B2B-36734",
+              "amount_payable": {
+                "amount": "275.00",
+                "currency_code": "USD"
+              },
+              "amount_payable_vat": {
+                "amount": "0.00",
+                "currency_code": "USD"
+              },
+              "amount_refunded": {
+                "amount": "0.00",
+                "currency_code": "USD"
+              },
+              "amount_sell": {
+                "amount": "275.00",
+                "currency_code": "USD"
+              },
+              "amount_sell_b2b2c": {
+                "amount": "275.00",
+                "currency_code": "USD"
+              },
+              "api_auth_key_id": 1163,
+              "cancelled_at": null,
+              "checkin_at": "2027-01-04",
+              "checkout_at": "2027-01-06",
+              "contract_slug": "241876.b2b.f924",
+              "created_at": "2026-11-30T11:22:36",
+              "hotel_data": {
+                "id": "rosa_bell_motel_los_angeles",
+                "hid": 8819557,
+                "order_id": null
+              },
+              "is_cancellable": true,
+              "modified_at": "2026-11-30T11:24:11",
+              "nights": 2,
+              "order_id": 100119265,
+              "order_type": "hotel",
+              "roomnights": 2,
+              "rooms_data": [
+                {
+                  "bedding_name": [
+                    "nobedding"
+                  ],
+                  "guest_data": {
+                    "adults_number": 2,
+                    "children_number": 0,
+                    "guests": [
+                      {
+                        "first_name": "John",
+                        "first_name_original": null,
+                        "last_name": "Smith",
+                        "last_name_original": null,
+                        "is_child": false,
+                        "age": null,
+                        "id": 1
+                      },
+                      {
+                        "first_name": "Mary",
+                        "first_name_original": null,
+                        "last_name": "Smith",
+                        "last_name_original": null,
+                        "is_child": false,
+                        "age": null,
+                        "id": 2
+                      }
+                    ]
+                  },
+                  "meal_name": "breakfast",
+                  "has_breakfast": false,
+                  "no_child_meal": false,
+                  "room_idx": 0,
+                  "room_name": "Standard Double room"
+                }
+              ],
+              "source": "b2b-api",
+              "status": "completed",
+              "supplier_data": {
+                "confirmation_id": null,
+                "name": null,
+                "order_id": "f80e8fa7-4455-4e72-a6c9-cf6bc907c5fd"
+              },
+              "taxes": [],
+              "total_vat": {
+                "amount": "0.00",
+                "currency_code": "USD",
+                "included": false
+              },
+              "is_package": false,
+              "partner_data": {
+                "order_comment": null,
+                "order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+              },
+              "amount_payable_with_upsells": {
+                "amount": "275.00",
+                "currency_code": "USD"
+              },
+              "cancellation_info": {
+                "free_cancellation_before": "2027-01-03T00:00:00",
+                "policies": [
+                  {
+                    "end_at": "2027-01-03T00:00:00",
+                    "penalty": {
+                      "amount": "0.00",
+                      "currency_code": "USD",
+                      "amount_info": null
+                    },
+                    "start_at": null
+                  },
+                  {
+                    "end_at": null,
+                    "penalty": {
+                      "amount": "275.00",
+                      "currency_code": "USD",
+                      "amount_info": null
+                    },
+                    "start_at": "2027-01-03T00:00:00"
+                  }
+                ]
+              },
+              "invoice_id": "36734-00010",
+              "is_checked": false,
+              "meta_data": {
+                "voucher_order_comment": null
+              },
+              "payment_data": {
+                "payment_type": "deposit",
+                "invoice_id": 43628,
+                "invoice_id_v2": "36734-00010",
+                "paid_at": null,
+                "payment_by": null,
+                "payment_due": "2026-12-30",
+                "payment_pending": "2026-12-25"
+              },
+              "upsells": [],
+              "has_tickets": false,
+              "user_data": {
+                "email": "noreply@holidaywaka.com",
+                "arrival_datetime": null,
+                "user_comment": null
+              },
+              "amount_sell_b2b2c_commission": null
+            }
+          ]
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/info",
+            "is_active": true,
+            "is_limited": true,
+            "remaining": 27,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:25:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "ordering": {
+              "ordering_type": "desc",
+              "ordering_by": "created_at"
+            },
+            "pagination": {
+              "page_size": 1,
+              "page_number": 1
+            },
+            "search": {
+              "partner_order_ids": [
+                "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+              ]
+            },
+            "language": "en"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "d68dadc5629e4de10bb43b25c04c9913",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:24:25.098218"
+        },
+        "status": "ok",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 670,
+      "at": "2026-11-30T11:24:24.833Z"
+    },
+    {
+      "method": "POST",
+      "endpoint": "b2b/v3/hotel/order/cancel/",
+      "request": {
+        "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+      },
+      "response": {
+        "data": {
+          "amount_payable": {
+            "amount": "0.00",
+            "currency_code": "USD",
+            "amount_info": null
+          },
+          "amount_refunded": {
+            "amount": "275.00",
+            "currency_code": "USD",
+            "amount_info": null
+          },
+          "amount_sell": {
+            "amount": "275.00",
+            "currency_code": "USD",
+            "amount_info": null
+          }
+        },
+        "debug": {
+          "api_endpoint": {
+            "endpoint": "api/b2b/v3/hotel/order/cancel",
+            "is_active": true,
+            "is_limited": true,
+            "remaining": 29,
+            "requests_number": 30,
+            "reset": "2026-11-30T11:25:00",
+            "seconds_number": 60
+          },
+          "request": {
+            "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+          },
+          "method": "POST",
+          "real_ip": "154.113.86.136",
+          "request_id": "82adb28d6e3119d97c6c92de3b76cb39",
+          "key_id": 1163,
+          "api_key_id": 1163,
+          "utcnow": "2026-11-30T11:24:25.539638"
+        },
+        "status": "ok",
+        "error": null
+      },
+      "httpStatus": 200,
+      "durationMs": 1317,
+      "at": "2026-11-30T11:24:25.519Z"
+    }
+  ],
+  "outcome": {
+    "status": "confirmed",
+    "etg_status": "ok",
+    "partner_order_id": "dcd1cfd2-6efe-4fb8-a056-621339a81675",
+    "partner_order_ids": [
+      "dcd1cfd2-6efe-4fb8-a056-621339a81675"
+    ],
+    "etg_order_id": 100119265,
+    "price_changed": true,
+    "booking_reference": "HW-F3MKYICT",
+    "guests_sent": [
+      {
+        "guests": [
+          {
+            "first_name": "John",
+            "last_name": "Smith",
+            "is_child": false
+          },
+          {
+            "first_name": "Mary",
+            "last_name": "Smith",
+            "is_child": false
+          }
+        ]
+      }
+    ],
+    "cancel_error": null,
+    "cancellation": {
+      "reason": "Certification test clean-up",
+      "penalty": 0,
+      "refund": 275,
+      "currency": "USD",
+      "amount_sell": {
+        "amount": 275,
+        "currency": "USD"
+      }
+    }
+  },
+  "expected": {
+    "status": "confirmed",
+    "priceChanged": true
+  },
+  "informational": false,
+  "passed": true,
+  "finished_at": "2026-11-30T11:24:26.850Z"
+}

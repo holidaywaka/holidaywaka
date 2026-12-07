@@ -100,7 +100,10 @@ export default function HotelCheckout() {
     const totalGuests = data.guests.reduce((sum, room) => sum + room.adults + room.children.length, 0)
     const hotelTaxes = payment.taxes.filter((tax) => !tax.included_by_supplier)
     const freeUntil = payment.free_cancellation_before && dayjs(payment.free_cancellation_before).isAfter(dayjs()) ? payment.free_cancellation_before : null
-    const payable = voucher ? voucher.payable : data.amount
+    // The payment fee (1.5%, capped) is already in data.amount; vouchers discount the room price only
+    const fee = data.payment_fee?.amount ?? 0
+    const roomAmount = data.room_amount ?? data.amount
+    const payable = (voucher ? voucher.payable : roomAmount) + fee
     const backToHotel = hotelPageLink(data.hid, { checkin: data.checkin, checkout: data.checkout, residency: data.residency, guests: data.guests })
 
     function setGuest(roomIndex: number, kind: 'adults' | 'children', index: number, field: keyof GuestName, value: string) {
@@ -269,7 +272,7 @@ export default function HotelCheckout() {
                     </section>
 
                     <section className="bg-white rounded-xl border border-slate-200/70 p-4 md:p-5 space-y-4" data-error={Boolean(errors.payment) || undefined}>
-                        <VoucherInput service="HOTEL" amount={data.amount} currency={data.currency} value={voucher} onChange={setVoucher} />
+                        <VoucherInput service="HOTEL" amount={roomAmount} currency={data.currency} value={voucher} onChange={setVoucher} />
                         <PaymentOptions sendData={setPaymentMethod} />
                         {errors.payment && <div className="text-xs text-red-600">{errors.payment}</div>}
                     </section>
@@ -301,8 +304,9 @@ export default function HotelCheckout() {
                     </div>
 
                     <div className="bg-white rounded-xl border border-slate-200/70 p-4 text-sm space-y-2">
-                        <div className="flex justify-between"><span className="text-zinc-600">Room for {plural(nights, 'night')}</span><span className="tabular-nums">{formatMoney(data.amount, data.currency)}</span></div>
+                        <div className="flex justify-between"><span className="text-zinc-600">Room for {plural(nights, 'night')}</span><span className="tabular-nums">{formatMoney(roomAmount, data.currency)}</span></div>
                         {voucher && <div className="flex justify-between text-green-700"><span>Voucher {voucher.code}</span><span className="tabular-nums">- {formatMoney(voucher.discount, voucher.currency)}</span></div>}
+                        {fee > 0 && <div className="flex justify-between"><span className="text-zinc-600">Payment fee ({data.payment_fee?.percent}%)</span><span className="tabular-nums">{formatMoney(fee, data.currency)}</span></div>}
                         <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold"><span>Total to pay now</span><span className="tabular-nums">{formatMoney(payable, data.currency)}</span></div>
                         {data.price_changed && <div className="text-xs text-amber-700">The price changed when we confirmed availability; this is the updated total.</div>}
                         {hotelTaxes.length > 0 && (

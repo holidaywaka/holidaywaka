@@ -49,22 +49,18 @@ const paymentMethodLabel = (type) => type === ServerTransactionPaymentType.unifi
 const compactRows = (rows) => rows.filter((row) => row && row.value !== undefined && row.value !== null && row.value !== "" && row.value !== "-")
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`
 
-/** Customer-facing amounts: what was charged, plus discount when a voucher was used */
+/** Customer-facing amounts: what was charged, plus discount when a voucher was used and the payment fee (hotels, transfers) */
 function chargeTotals(transaction) {
     const charge = transaction.charge && !Array.isArray(transaction.charge) ? transaction.charge : {}
     const currency = charge.currency || "NGN"
     const total = Number(charge.amount ?? transaction.amount) || 0
     const discount = Number(transaction.discount) || 0
-    return {
-        currency,
-        total,
-        rows: discount > 0
-            ? [
-                { label: "Subtotal", value: formatMoney(total + discount, currency) },
-                { label: `Voucher${transaction.voucherCode ? ` (${transaction.voucherCode})` : ""}`, value: `- ${formatMoney(discount, currency)}` },
-            ]
-            : [],
-    }
+    const fee = Number(charge.fee_amount) || 0
+    const rows = []
+    if (discount > 0 || fee > 0) rows.push({ label: "Subtotal", value: formatMoney(total - fee + discount, currency) })
+    if (discount > 0) rows.push({ label: `Voucher${transaction.voucherCode ? ` (${transaction.voucherCode})` : ""}`, value: `- ${formatMoney(discount, currency)}` })
+    if (fee > 0) rows.push({ label: `Payment fee (${Number(charge.fee_percent) || 0}%)`, value: formatMoney(fee, currency) })
+    return { currency, total, rows }
 }
 
 // ------------------------------------------------------------------ per-service details

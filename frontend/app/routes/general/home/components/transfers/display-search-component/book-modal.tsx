@@ -38,6 +38,9 @@ export default function BookAirportTransfer(props: componentProps) {
     const getCurrency = Currencies.find(ele => ele.abbreviation === props.data?.charge?.currency)?.symbol
     const currency = convert(getCurrency || '')
     const navigate = useNavigate()
+    // charge.amount already includes the payment fee (1.5%, capped); shown as its own line
+    const total = Number(props.data?.charge?.amount) || 0
+    const fee = Number(props.data?.charge?.fee_amount) || 0
     const form = useForm({
         mode: "uncontrolled",
         initialValues: {
@@ -448,9 +451,13 @@ export default function BookAirportTransfer(props: componentProps) {
                                     {transferType && <div className="flex justify-between gap-3"><dt className="text-zinc-500">Trip</dt><dd className="font-semibold text-right capitalize">{transferType}</dd></div>}
                                     <div className="flex justify-between gap-3"><dt className="text-zinc-500">Passengers</dt><dd className="font-semibold text-right">{Number(form.values.adults_amount) + Number(form.values.children_amount)}</dd></div>
                                 </dl>
-                                <div className="flex items-center justify-between border-t border-dashed border-slate-200 mt-4 pt-4">
+                                {fee > 0 && <div className="border-t border-dashed border-slate-200 mt-4 pt-3 text-sm space-y-1">
+                                    <div className="flex items-center justify-between"><span className="text-zinc-500">Transfer</span><span className="font-semibold">{currency}{(total - fee).toLocaleString()}</span></div>
+                                    <div className="flex items-center justify-between"><span className="text-zinc-500">Payment fee ({props.data?.charge?.fee_percent}%)</span><span className="font-semibold">{currency}{fee.toLocaleString()}</span></div>
+                                </div>}
+                                <div className={`flex items-center justify-between border-t border-dashed border-slate-200 pt-4 ${fee > 0 ? 'mt-3' : 'mt-4'}`}>
                                     <span className="font-semibold">Total</span>
-                                    <span className="font-extrabold text-2xl text-primary">{currency}{Number(props.data?.charge?.amount)?.toLocaleString()}</span>
+                                    <span className="font-extrabold text-2xl text-primary">{currency}{total.toLocaleString()}</span>
                                 </div>
                             </div>
                             <div className={`bg-white border p-5 rounded-2xl ${form.errors.paymen_method ? 'border-red-300' : 'border-slate-200'}`}>

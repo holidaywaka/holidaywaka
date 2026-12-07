@@ -44,12 +44,13 @@ export const createVisaEnquiry = async (req, res) => {
         const conversionRate = Number(isNg.getRate?.value || 1);
 
         // Prices are stored in NGN; non-Nigerian visitors pay the USD equivalent
-        const totalNaira = priced ? (markup?.id ? displayMarkupPercent(priced.amount, markup.discountValue, markup.vat) : priced.amount) : 0
+        const totalNaira = priced ? (markup?.id ? displayMarkupPercent(priced.amount, markup.discountValue) : priced.amount) : 0
         const chargeCurrency = isNg.status ? 'NGN' : isNg.currency
         const chargeAmount = roundUpAmount(chargeCurrency === 'NGN' ? totalNaira : totalNaira / conversionRate)
 
         const voucher = !isEnquiry && req.body.voucher_code ? await findUsableVoucher(req.body.voucher_code, TransactionTypes.visa) : null
         const discount = voucher ? voucherDiscount(voucher, chargeAmount, chargeCurrency, conversionRate) : 0
+        // Visas carry no VAT or payment fee
         const payable = Math.max(0, chargeAmount - discount)
 
         let values, payment;
@@ -75,7 +76,7 @@ export const createVisaEnquiry = async (req, res) => {
                         rate: conversionRate,
                         amount: payable,
                         markup_value: markup?.id ? markup.discountValue : 0,
-                        vat: markup?.id ? markup.vat : 0,
+                        vat: 0,
                     }
                 }, { transaction: t });
 

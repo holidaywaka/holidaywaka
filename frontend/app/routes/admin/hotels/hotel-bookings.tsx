@@ -339,7 +339,7 @@ function BookingDetail({ id }: { id: string }) {
                 <Row label="Last ETG status">{data.etg_status}</Row>
                 <Row label="Hotel confirmation no.">{data.hotel_confirmation_number ?? 'Pending'}</Row>
                 <Row label="Supplier price">{data.contract_amount !== null ? formatMoney(data.contract_amount, data.contract_currency ?? 'USD') : formatMoney(data.net_amount, data.net_currency)}</Row>
-                <Row label="Markup / VAT">{data.markup ? `${data.markup.value}${data.markup.type === 'FIXED' ? ' USD' : '%'} / ${data.markup.vat}%` : 'None'}</Row>
+                <Row label="Markup">{data.markup ? `${data.markup.value}${data.markup.type === 'FIXED' ? ' USD' : '%'}${data.markup.vat ? ` (+ ${data.markup.vat}% VAT, older booking)` : ''}` : 'None'}</Row>
                 {data.order_info?.status && <Row label="ETG order status">{String(data.order_info.status)}</Row>}
                 {data.cancellation && <>
                     <Row label="Cancellation fee (supplier)">{formatMoney(data.cancellation.penalty, data.cancellation.currency)}</Row>

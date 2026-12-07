@@ -70,6 +70,7 @@ export function priceTravelers(trip, travelers = []) {
 
 /**
  * Full price breakdown in NGN and in the viewer's currency, with an optional voucher.
+ * Packages carry no VAT or payment fee: the price is the package price plus our markup.
  * @returns {{ travelers, subtotal, markup, total, currency, rate, chargeAmount, discount, payable, voucher }}
  */
 export async function quotePackage({ trip, travelers, currency, voucherCode }) {
@@ -82,7 +83,7 @@ export async function quotePackage({ trip, travelers, currency, voucherCode }) {
 
     const priced = priceTravelers(trip, travelers)
     const subtotal = priced.reduce((sum, traveler) => sum + traveler.baseAmount, 0)
-    const total = markup?.id ? displayMarkupPercent(subtotal, markup.discountValue, markup.vat) : subtotal
+    const total = markup?.id ? displayMarkupPercent(subtotal, markup.discountValue) : subtotal
 
     const chargeCurrency = isNg.status ? "NGN" : isNg.currency
     const toCharge = (naira) => roundUpAmount(chargeCurrency === "NGN" ? naira : naira / ngnPerUsd)
@@ -94,7 +95,7 @@ export async function quotePackage({ trip, travelers, currency, voucherCode }) {
     return {
         travelers: priced,
         subtotal,
-        markup: markup?.id ? { value: Number(markup.discountValue) || 0, vat: Number(markup.vat) || 0 } : { value: 0, vat: 0 },
+        markup: { value: markup?.id ? Number(markup.discountValue) || 0 : 0 },
         total,
         currency: chargeCurrency,
         rate: ngnPerUsd,

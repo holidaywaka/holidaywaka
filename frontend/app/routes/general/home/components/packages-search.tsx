@@ -150,7 +150,7 @@ export default function PackagesSearch() {
     }), [data?.tripTypes])
 
     const monthOptions = React.useMemo<Option[]>(() => (data?.startDates ?? []).map((month) => ({
-        value: month, label: titleCase(month), detail: 'Departures this month', icon: <FiCalendar className="size-4" />,
+        value: month, label: titleCase(month), detail: 'Packages available this month', icon: <FiCalendar className="size-4" />,
     })), [data?.startDates])
 
     function submit(event: React.FormEvent) {
@@ -172,7 +172,7 @@ export default function PackagesSearch() {
                 <OptionPicker id="package-type" label="Trip style" icon={<FiUsers className="size-5" />} heading="Trip styles"
                     anyOption={{ value: '', label: 'Private or group', detail: 'Show both kinds of trip', icon: <FiUsers className="size-4" /> }}
                     options={styleOptions} value={tripType} onChange={setTripType} loading={isLoading} />
-                <OptionPicker id="package-month" label="Travel month" icon={<FiCalendar className="size-5" />} heading="Departure months"
+                <OptionPicker id="package-month" label="Travel month" icon={<FiCalendar className="size-5" />} heading="Travel months"
                     anyOption={{ value: '', label: 'Any month', detail: 'Whenever suits you', icon: <FiCalendar className="size-4" /> }}
                     options={monthOptions} value={startMonth} onChange={setStartMonth} loading={isLoading} />
             </div>

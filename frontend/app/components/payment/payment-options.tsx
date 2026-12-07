@@ -17,7 +17,7 @@ export default function PaymentOptions(props: props) {
     const PaymentOptionList = [
         {
             title: `Direct Bank Transfer`,
-            content: `Pay by bank transfer with zero electronic fee charged`,
+            content: `Pay directly into our bank account`,
             tag: PAYMENT_METHODS.direct_bank_transfer,
             icon: Bank,
             img: null,

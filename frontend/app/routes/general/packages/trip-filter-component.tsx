@@ -65,7 +65,7 @@ export default function FilterComponent() {
                 />
             )}
 
-            <OptionGroup title="Starting in" param="startMonth" options={data?.startDates ?? []} value={searchParams.get('startMonth')} onChange={setFilters} columns />
+            <OptionGroup title="Travelling in" param="startMonth" options={data?.startDates ?? []} value={searchParams.get('startMonth')} onChange={setFilters} columns />
             <OptionGroup title="Ending in" param="endMonth" options={data?.endDates ?? []} value={searchParams.get('endMonth')} onChange={setFilters} columns />
         </div>
     )

@@ -27,7 +27,6 @@ export function meta() {
 const Headers = [
     "Tag",
     "Markup",
-    "VAT",
     "status",
     "Date Created",
 ]
@@ -98,6 +97,10 @@ export default function FlightBookings() {
                     header="Total Markup"
                     total={data?.total || 0}
                 />
+                <div className="mb-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-zinc-600">
+                    <span className="font-semibold text-zinc-900">Payment fee: 1.5%, capped at ₦1,600</span> (the dollar equivalent for dollar prices).
+                    It applies to hotels and airport transfers only, is part of the price customers see from search onwards whatever the payment method, and is added on top of the markup. Packages and visas carry no fee or VAT.
+                </div>
                 <div className="">
                     <TableContainer
                         totalCount={data?.total ?? 0}
@@ -123,7 +126,6 @@ export default function FlightBookings() {
                             >
                                 <Td> {item.tag}</Td>
                                 <Td> {displayDiscount(item.discountValue, (item?.discountType ?? 'FIXED'))}</Td>
-                                <Td>{item.vat}%</Td>
                                 <Td className='flex items-start'> <GetStatus status={item.status || ''} /> </Td>
                                 <Td className="p-3 text-right"> {humanDateTimeFormat(item.createdAt || '')} </Td>
                             </Tr>

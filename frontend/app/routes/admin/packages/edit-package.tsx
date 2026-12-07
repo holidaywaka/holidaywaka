@@ -15,7 +15,7 @@ export default function EditPackagePage() {
     const { id } = useParams()
 
     const { data: response, isLoading } = useFetchResponse<TripProps>({
-        endpoint: `${NewApis.trips.single}/${id}/NGN`
+        endpoint: `${NewApis.trips.admin_single}/${id}`
     })
 
     const data: TripFormProps = {

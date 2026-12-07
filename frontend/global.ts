@@ -247,7 +247,13 @@ export interface transferOfferPriceprops {
   alternative_price?: number
   charge?: {
     currency: string
+    /** Total, payment fee included */
     amount: number | null
+    /** Price before the payment fee */
+    base_amount?: number | null
+    fee_percent?: number
+    fee_amount?: number
+    fee_cap?: number | null
     delivery_costs: number | null
     price_per_hour: number | null
   }
@@ -623,7 +629,13 @@ export interface transferOrder {
   trips?: iwayOrderProps[]
   charge?: {
     currency: string
+    /** Total, payment fee included */
     amount: number | null
+    /** Price before the payment fee */
+    base_amount?: number | null
+    fee_percent?: number
+    fee_amount?: number
+    fee_cap?: number | null
     delivery_costs: number | null
     price_per_hour: number | null
   }

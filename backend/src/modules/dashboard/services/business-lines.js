@@ -19,14 +19,20 @@ export const lineForTxType = (txType) => BUSINESS_LINES.find((line) => line.txTy
 export const PAID_STATUSES = [ServerTransactionStatusOptions.paid]
 export const AWAITING_STATUSES = [ServerTransactionStatusOptions.pending, ServerTransactionStatusOptions.submitted, ServerTransactionStatusOptions.part_paid]
 
-/** What the customer was charged, in NGN (USD charges converted with the rate stored on the transaction) */
-export function chargeInNaira(tx) {
-    const charge = tx.charge && !Array.isArray(tx.charge) ? tx.charge : {}
-    const amount = Number(charge.amount ?? tx.amount) || 0
+const chargeOf = (tx) => (tx.charge && !Array.isArray(tx.charge) ? tx.charge : {})
+
+/** An amount in the transaction's charge currency, in NGN (USD converted with the rate stored on the transaction) */
+function toNaira(charge, amount) {
     const currency = String(charge.currency ?? "NGN").toUpperCase()
     if (currency === "NGN" || currency === "NG") return amount
     const rate = Number(charge.rate)
     return rate > 0 ? amount * rate : amount
+}
+
+/** What the customer was charged, in NGN */
+export function chargeInNaira(tx) {
+    const charge = chargeOf(tx)
+    return toNaira(charge, Number(charge.amount ?? tx.amount) || 0)
 }
 
 /** Active markup per business line, used when a transaction did not record its own */
@@ -34,24 +40,33 @@ export async function currentMarkups() {
     const markups = await db.Markups.findAll({ where: { status: MainStatusOptions.true }, raw: true })
     return Object.fromEntries(BUSINESS_LINES.map((line) => {
         const markup = markups.find((item) => item.tag === line.markupTag)
-        return [line.key, markup ? { value: Number(markup.discountValue) || 0, vat: Number(markup.vat) || 0 } : { value: 0, vat: 0 }]
+        // VAT is no longer part of the markup, so estimates use the margin alone
+        return [line.key, { value: markup ? Number(markup.discountValue) || 0 : 0 }]
     }))
 }
 
 /**
  * Splits a charged amount into our margin (markup) and VAT.
- * Prices are built as base * (1 + (markup + vat) / 100), so both shares are recovered from the total.
+ *   Current orders: total = base * (1 + markup / 100) + fee_amount, where fee_amount is the payment fee on
+ *   hotels and transfers (1.5% capped at NGN 1,600; not our margin and not VAT). Packages and visas have none.
+ *   Older orders: total = base * (1 + (markup + vat) / 100), where charge.vat was a percentage.
  */
 export function splitCharge(tx, naira, markups) {
-    const charge = tx.charge && !Array.isArray(tx.charge) ? tx.charge : {}
+    const charge = chargeOf(tx)
     const recorded = charge.markup_value !== undefined && charge.markup_value !== null
     const line = lineForTxType(tx.txType)
     const markup = recorded ? Number(charge.markup_value) || 0 : markups[line?.key]?.value ?? 0
-    const vat = recorded ? Number(charge.vat) || 0 : markups[line?.key]?.vat ?? 0
-    const divisor = 100 + markup + vat
+
+    if (charge.fee_amount !== undefined && charge.fee_amount !== null) {
+        const fee = Math.min(naira, toNaira(charge, Number(charge.fee_amount) || 0))
+        return { margin: ((naira - fee) * markup) / (100 + markup), vat: 0, estimated: !recorded }
+    }
+
+    const vatPercent = recorded ? Number(charge.vat) || 0 : 0
+    const divisor = 100 + markup + vatPercent
     return {
         margin: (naira * markup) / divisor,
-        vat: (naira * vat) / divisor,
+        vat: (naira * vatPercent) / divisor,
         estimated: !recorded,
     }
 }

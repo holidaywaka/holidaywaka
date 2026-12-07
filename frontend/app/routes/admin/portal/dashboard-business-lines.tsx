@@ -62,7 +62,7 @@ function BusinessLineCard({ line, rangeLabel }: { line: BusinessLineMetrics; ran
 
                 <div className="mt-auto pt-2 text-xs text-zinc-500 flex flex-wrap justify-between gap-1">
                     <span>{formatCount(line.requests)} {LineRequestLabels[line.key]} · {rangeLabel.toLowerCase()}</span>
-                    <span>Markup {formatPercent(line.current_markup.value)} + VAT {formatPercent(line.current_markup.vat)}</span>
+                    <span>Markup {formatPercent(line.current_markup.value)}</span>
                 </div>
                 {isHotels && line.paid_bookings.value === 0 && hasActivity && (
                     <div className="text-xs text-zinc-500 bg-slate-50 rounded-md p-2">Hotel revenue starts once online hotel booking goes live; prebooks show demand.</div>

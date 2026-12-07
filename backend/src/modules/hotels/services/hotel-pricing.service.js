@@ -1,11 +1,14 @@
 import db from "../repository/hotels.repository.js"
 import logger from "../../../middleware/logger.js"
+import { paymentFee } from "../../payments/services/payment-fee.js"
 import { MainStatusOptions, MarkupOptions, roundDecimal, roundUpAmount, safeParse } from "../../../config/utilities.js"
 
 /**
  * Turns ETG net prices (always requested in USD) into the selling prices shown to a viewer:
- *   1. apply the admin-managed HOTEL markup and VAT (Markups table)
+ *   1. apply the admin-managed HOTEL markup (Markups table)
  *   2. convert to NGN with the active exchange rate (Rates table) - only for viewers in Nigeria
+ *   3. add the payment fee (1.5%, capped at NGN 1,600 or its USD equivalent; modules/payments/services/payment-fee.js),
+ *      so every price the guest sees already includes it
  *
  * Amounts paid directly at the hotel (local taxes, deposits, no-show fees) are the
  * hotel's charges in its own currency and are deliberately left untouched.
@@ -24,7 +27,8 @@ export function isNigerianViewer(viewerCountry) {
 export async function getHotelPricing(viewerCountry) {
     const isNigeria = isNigerianViewer(viewerCountry)
     const [rate, markup] = await Promise.all([
-        isNigeria ? db.Rates.findOne({ where: { status: MainStatusOptions.true } }) : null,
+        // Also for USD viewers: the payment fee cap is NGN 1,600 converted at this rate
+        db.Rates.findOne({ where: { status: MainStatusOptions.true } }),
         db.Markups.findOne({ where: { tag: MarkupOptions.hotel, status: MainStatusOptions.true } }),
     ])
 
@@ -39,24 +43,32 @@ export async function getHotelPricing(viewerCountry) {
     return {
         currency: convert ? "NGN" : SUPPLIER_CURRENCY,
         exchangeRate: convert ? ngnPerUsd : 1,
+        ngnPerUsd: ngnPerUsd > 0 ? ngnPerUsd : 0,
         markup: markup
-            ? { type: markup.discountType, value: Number(markup.discountValue) || 0, vat: Number(markup.vat) || 0 }
+            ? { type: markup.discountType, value: Number(markup.discountValue) || 0 }
             : null,
     }
 }
 
-/** Selling price for a net supplier amount (USD). FIXED markups are a flat USD amount per stay. */
-export function sellingAmount(netAmount, pricing) {
+/**
+ * Selling price for a net supplier amount (USD), split into the room price and the payment fee.
+ * FIXED markups are a flat USD amount per stay. Returns null for a missing amount.
+ */
+export function sellingBreakdown(netAmount, pricing) {
     if (netAmount === null || netAmount === undefined || !Number.isFinite(netAmount)) return null
     const markup = pricing.markup
     let amount = netAmount
     if (markup) {
         const markupAmount = markup.type === "FIXED" ? markup.value : (netAmount * markup.value) / 100
-        // VAT is charged on the net amount, consistent with displayMarkupPercent used by the other services
-        amount = netAmount + markupAmount + (netAmount * markup.vat) / 100
+        amount = netAmount + markupAmount
     }
-    return roundUpAmount(amount * pricing.exchangeRate)
+    const room = roundUpAmount(amount * pricing.exchangeRate)
+    const fee = paymentFee({ amount: room, currency: pricing.currency, ngnPerUsd: pricing.ngnPerUsd })
+    return { room, fee, total: room + fee.amount }
 }
+
+/** What the guest pays for a net supplier amount: room price plus payment fee */
+export const sellingAmount = (netAmount, pricing) => sellingBreakdown(netAmount, pricing)?.total ?? null
 
 // Amounts derived from the total (nightly breakdown, cancellation fees) keep the same proportion
 const scaleWith = (value, netTotal, sellingTotal) => {
@@ -71,9 +83,13 @@ function pricePayment(payment, pricing) {
         return payment
     }
     const net = payment.show_amount
-    const selling = sellingAmount(net, pricing)
+    const breakdown = sellingBreakdown(net, pricing)
+    const selling = breakdown?.total ?? null
     return {
         ...payment,
+        // Shown on checkout as "Room" + "Payment fee"; amount/show_amount are the total
+        room_amount: breakdown?.room ?? null,
+        payment_fee: breakdown ? { percent: breakdown.fee.percent, cap: breakdown.fee.cap, amount: breakdown.fee.amount } : null,
         // The contract (net) amount is internal and never exposed to viewers
         amount: selling,
         currency: pricing.currency,
@@ -94,7 +110,8 @@ export function priceRate(rate, pricing) {
         ...rate,
         payment,
         payment_types: rate.payment_types.map((item) => pricePayment(item, pricing)),
-        daily_prices: rate.daily_prices.map((value) => scaleWith(value, rate.payment?.show_amount, payment?.show_amount)),
+        // Nightly prices are room prices: the payment fee is charged once per booking
+        daily_prices: rate.daily_prices.map((value) => scaleWith(value, rate.payment?.show_amount, payment?.room_amount)),
     }
 }
 

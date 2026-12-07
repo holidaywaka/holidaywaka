@@ -254,10 +254,13 @@ export const ServerTransactionMainStatus = {
   close: "CLOSED"
 }
 
-export const displayMarkupPercent = (amount, value, vat) => {
-  const totalPercentage = value + vat;
-  const sum = amount + ((amount * totalPercentage) / 100);
-  return sum
+/**
+ * Price with our markup (margin) applied. VAT is no longer added here; hotels and transfers add a separate
+ * payment fee on top (see modules/payments/services/payment-fee.js).
+ */
+export const displayMarkupPercent = (amount, value) => {
+  const percent = Number(value) || 0
+  return amount + ((amount * percent) / 100)
 }
 
 export const convertSecondsToHours = (value) => {

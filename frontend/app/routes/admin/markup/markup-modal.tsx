@@ -46,15 +46,13 @@ export default function MarkupModal(props: componentProps) {
         initialValues: {
             tag: props.data?.tag ?? '',
             discountValue: props.data?.discountValue ?? '',
-            vat: props.data?.vat ?? '',
             discountType: DiscountTypeOptions[0],
             status: props.data?.status ?? StatsOptions[0],
         },
         validate: {
             tag: value => !value ? 'Tag is required' : null,
-            // 0 is a valid markup / VAT
+            // 0 is a valid markup
             discountValue: value => value === '' || value === null || isNaN(Number(value)) ? 'Discount value is required' : null,
-            vat: value => value === '' || value === null || isNaN(Number(value)) ? 'Value added tax is required' : null,
             status: value => !value ? 'Status is required' : null,
         }
     })
@@ -160,11 +158,7 @@ export default function MarkupModal(props: componentProps) {
                         formtype="select"
                         options={props.services}
                     />}
-                    <NewForminput
-                        {...form.getInputProps("vat")}
-                        error={form.errors.vat?.toString() || ''}
-                        content="VAT (%)"
-                    />
+                    <div className="text-xs text-zinc-500 mb-3">Hotels and transfers also carry a 1.5% payment fee (capped at ₦1,600), added on top of this markup.</div>
                     <NewForminput
                         {...form.getInputProps("status")}
                         error={form.errors.status?.toString() || ''}

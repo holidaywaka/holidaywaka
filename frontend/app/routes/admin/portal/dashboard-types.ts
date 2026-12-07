@@ -26,7 +26,7 @@ export type BusinessLineMetrics = {
     requests: number;
     revenue_share: number;
     margin_share: number;
-    current_markup: { value: number; vat: number };
+    current_markup: { value: number };
 }
 
 export type DashboardResponse = {

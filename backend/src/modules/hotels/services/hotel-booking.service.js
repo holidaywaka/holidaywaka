@@ -6,6 +6,7 @@ import logger from "../../../middleware/logger.js"
 import ratehawkConfig, { RT_TIMEOUTS, RatehawkError, rtConfigs } from "./ratwhawk.config.js"
 import { HotelBookingStatus } from "../../../database/models/hotelBookingModel.js"
 import { createPayment } from "../../payments/services/createPayment.js"
+import { feeChargeFields } from "../../payments/services/payment-fee.js"
 import { upPaymentPageUrl } from "../../payments/services/upConfig.js"
 import {
     generateReference,
@@ -255,7 +256,11 @@ export async function createHotelCheckout({ prebookId, contact, rooms, comment, 
     const amount = Number(prebook.amount)
     const currency = prebook.currency
     const voucher = voucherCode ? await findUsableVoucher(voucherCode, TransactionTypes.hotel) : null
-    const discount = voucher ? voucherDiscount(voucher, amount, currency, ngnPerUsd) : 0
+    // prebook.amount already includes the payment fee (1.5%, capped at NGN 1,600), whatever the payment method.
+    // Vouchers discount the room price only, never the fee.
+    const fee = prebook.rate?.payment?.payment_fee ?? { percent: 0, cap: null, amount: 0 }
+    const roomAmount = Math.max(0, amount - (Number(fee.amount) || 0))
+    const discount = voucher ? Math.min(voucherDiscount(voucher, roomAmount, currency, ngnPerUsd), roomAmount) : 0
     const payable = Math.max(0, amount - discount)
     const isUnifiedPayment = paymentMethod === ServerTransactionPaymentType.unified_payment_transfer
     const markup = prebook.markup ?? {}
@@ -287,6 +292,7 @@ export async function createHotelCheckout({ prebookId, contact, rooms, comment, 
             phone: contact.phone.trim(),
             comment: comment?.trim() || null,
             userIp,
+            // Total the guest pays, payment fee included (the transaction's charge has the breakdown)
             amount: payable,
             discount,
             currency,
@@ -315,7 +321,8 @@ export async function createHotelCheckout({ prebookId, contact, rooms, comment, 
                 // NGN per USD, so USD charges can be valued in NGN for reporting
                 rate: currency === "NGN" ? Number(prebook.exchangeRate) : ngnPerUsd || 1,
                 markup_value: Number(markup.value) || 0,
-                vat: Number(markup.vat) || 0,
+                vat: 0,
+                ...feeChargeFields(fee),
             },
         }, { transaction: t })
 

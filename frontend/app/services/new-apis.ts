@@ -124,6 +124,8 @@ export const NewApis = {
         trips: "trips",
         admin_all: "trips/all",
         single: "trips/single",
+        // Admin: any package, including inactive / ended ones
+        admin_single: "trips/admin/single",
         enquiry: "trips/enquiry",
         destinations: "trips/destinations/all",
         create: "trips/create",

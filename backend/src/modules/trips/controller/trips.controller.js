@@ -17,6 +17,7 @@ import { applyManualPaymentStatus } from '../../payments/services/payment-events
 import { MailKinds, sendTransactionMail } from '../../notifications/services/transaction-mail.js'
 import { reserveVoucher } from '../../vouchers/services/voucher.service.js'
 import { assertVisaLeadTime, earliestTravelDate, quotePackage } from '../services/package-pricing.js'
+import { activeMonths, isActiveInMonth, isPackageExpired } from '../services/package-availability.js'
 // https://dev.holidaywaka.com/verify-payment?trxId=24571565&status=APPROVED&approved=True
 
 /** Saves the package details only (JSON). Images go to UploadTripImages with the returned id, so a slow or
@@ -111,6 +112,13 @@ export const UpdateTripInfo = async (req, res) => {
         const item = await db.Trips.findOne({ where: { id: req.params.id } })
         if (!item) return JsonResponse(res, 404, { message: 'Trip not found' })
 
+        // An ended package can't be switched back on (the expiry scheduler would turn it off again): move its end date first
+        const nextStatus = req.body?.status || item.status
+        const nextEndDate = req.body?.endDate || item.endDate
+        if (nextStatus === MainStatusOptions.true && isPackageExpired({ endDate: nextEndDate })) {
+            return JsonResponse(res, 400, { message: 'This package has ended. Set an end date in the future to make it active again.' })
+        }
+
         // Images are not touched here: new ones are added through UploadTripImages (background job) and
         // removed only through DeleteTripMedia. Writing the list here could undo an upload finishing meanwhile
         await item.update({
@@ -177,7 +185,9 @@ export const DeleteTripMedia = async (req, res) => {
  * Public package listing. Destinations and prices are JSON columns and the catalogue is small,
  * so filters run in memory over the active trips; only the unfiltered first page is cached.
  * Query: search, tripType, country, city, minPrice, maxPrice (NGN, lowest price per person),
- * startMonth/endMonth (month names; startDate/endDate accepted for older links), p, page_size.
+ * startMonth (a month name: packages active in that month, i.e. anywhere between their start and end),
+ * endMonth (packages ending in that month); startDate/endDate are accepted for older links. p, page_size.
+ * Packages whose end date has passed are never listed, even before the expiry scheduler deactivates them.
  */
 export const GetAllTrips = async (req, res) => {
     try {
@@ -201,12 +211,14 @@ export const GetAllTrips = async (req, res) => {
         const lowestPrice = (trip) => Math.min(...(trip.prices ?? []).map((item) => Number(item.price)).filter((value) => Number.isFinite(value)))
 
         const filtered = trips.filter((trip) => {
+            if (isPackageExpired(trip)) return false
             const destinations = trip.destinations ?? []
             if (term && ![trip.title, trip.summary, trip.description, ...destinations.flatMap((item) => [item.country, item.city])].some((value) => String(value ?? '').toLowerCase().includes(term))) return false
             if (tripType && !same(trip.tripType, tripType)) return false
             if (country && !destinations.some((item) => same(item.country, country))) return false
             if (city && !destinations.some((item) => same(item.city, city))) return false
-            if (startMonth && !same(dayjs(trip.startDate).format('MMMM'), startMonth)) return false
+            // A package from August to December matches November too
+            if (startMonth && !isActiveInMonth(trip, startMonth)) return false
             if (endMonth && !same(dayjs(trip.endDate).format('MMMM'), endMonth)) return false
             const lowest = lowestPrice(trip)
             if (minPrice !== null && Number.isFinite(minPrice) && !(lowest >= minPrice)) return false
@@ -287,15 +299,18 @@ export const GetAllPackagesDestinations = async (req, res) => {
         if (isCached) {
             return JsonResponse(res, 200, isCached)
         }
-        const response = await db.Trips.findAll({
+        const response = (await db.Trips.findAll({
             where: { status: MainStatusOptions.true },
             attributes: ['destinations', 'prices', 'startDate', 'endDate', 'tripType']
-        })
+        })).filter((trip) => !isPackageExpired(trip))
 
         const unique = (values) => [...new Set(values.map((value) => String(value ?? '').trim()).filter(Boolean))]
         const monthOrder = (month) => dayjs(`2000 ${month} 1`, 'YYYY MMMM D').month()
         const months = (values) => unique(values.filter((value) => value && dayjs(value).isValid()).map((value) => dayjs(value).format('MMMM')))
             .sort((a, b) => monthOrder(a) - monthOrder(b))
+        const currentMonth = dayjs().month()
+        const travelMonths = (trips) => unique(trips.flatMap((trip) => activeMonths(trip)))
+            .sort((a, b) => ((monthOrder(a) - currentMonth + 12) % 12) - ((monthOrder(b) - currentMonth + 12) % 12))
         const lowestPrices = response
             .map((trip) => Math.min(...(trip.prices ?? []).map((item) => Number(item.price)).filter((value) => Number.isFinite(value))))
             .filter((value) => Number.isFinite(value))
@@ -306,7 +321,8 @@ export const GetAllPackagesDestinations = async (req, res) => {
             // Lowest per-person price of each trip, in NGN (what the price filter compares)
             minPrice: lowestPrices.length ? Math.min(...lowestPrices) : 0,
             maxPrice: lowestPrices.length ? Math.max(...lowestPrices) : 0,
-            startDates: months(response.map((trip) => trip.startDate)),
+            // Every month a package can still be travelled in (start to end), from this month onwards
+            startDates: travelMonths(response),
             endDates: months(response.map((trip) => trip.endDate)),
             tripTypes: unique(response.map((trip) => trip.tripType)),
         }
@@ -345,7 +361,8 @@ export const DeleteTrip = async (req, res) => {
     }
 };
 
-async function singleTripDetails(req) {
+/** Package details. Public views only see active packages that have not ended; admins see any package */
+async function singleTripDetails(req, { admin = false } = {}) {
     try {
 
         const { id } = req.params
@@ -362,6 +379,9 @@ async function singleTripDetails(req) {
         ])
 
         if (!item) throw new CustomError(404, 'Trip not found')
+        if (!admin && (item.status !== MainStatusOptions.true || isPackageExpired(item))) {
+            throw new CustomError(404, 'This package is no longer available')
+        }
 
 
         const code = req.query.code ?? 'NGN'
@@ -390,13 +410,23 @@ async function singleTripDetails(req) {
         }
         return { status: 200, message: details }
     } catch (error) {
-        return { status: 500, message: error.message }
+        return { status: error.statusCode ?? 500, message: { message: error.message } }
     }
 }
 
 export const GetSingleTrip = async (req, res) => {
     try {
         const details = await singleTripDetails(req)
+        return JsonResponse(res, details.status, details.message)
+    } catch (error) {
+        ServerError(res, error)
+    }
+}
+
+/** Admin: any package, active or not (the edit page) */
+export const AdminGetSingleTrip = async (req, res) => {
+    try {
+        const details = await singleTripDetails(req, { admin: true })
         return JsonResponse(res, details.status, details.message)
     } catch (error) {
         ServerError(res, error)
@@ -430,7 +460,7 @@ export const UpdateTripStatus = async (req, res) => {
 export const QuoteTrip = async (req, res) => {
     try {
         const trip = await db.Trips.findOne({ where: { id: req.body.tripId, status: MainStatusOptions.true } })
-        if (!trip) throw new CustomError(404, 'Package not found')
+        if (!trip || isPackageExpired(trip)) throw new CustomError(404, 'This package is no longer available')
         const quote = await quotePackage({ trip, travelers: req.body.travelers ?? [], currency: req.body.currency, voucherCode: req.body.voucher_code })
         return JsonResponse(res, 200, {
             travelers: quote.travelers.map(({ tag, priceType, baseAmount }) => ({ tag, priceType, baseAmount })),
@@ -454,7 +484,7 @@ export const SaveTripEnquiries = async (req, res) => {
         const { message, travelers, currency, payment_method, voucher_code } = req.body
 
         const trip = await db.Trips.findOne({ where: { id: req.body.tripId, status: MainStatusOptions.true } })
-        if (!trip) throw new CustomError(404, 'Package not found')
+        if (!trip || isPackageExpired(trip)) throw new CustomError(404, 'This package is no longer available')
 
         // Group departures travel on the published start date
         const travelDate = trip.tripType === 'GROUP' ? dayjs(trip.startDate).format('YYYY-MM-DD') : req.body.travelDate
@@ -491,7 +521,7 @@ export const SaveTripEnquiries = async (req, res) => {
                     rate: quote.rate,
                     amount: quote.payable,
                     markup_value: quote.markup.value,
-                    vat: quote.markup.vat,
+                    vat: 0,
                 }
             }, { transaction: t })
 

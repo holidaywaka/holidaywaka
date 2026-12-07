@@ -82,7 +82,11 @@ export type hotelPrebookProps = {
     book_hash: string;
     price_changed: boolean;
     original_amount: number | null;
+    /** Total, payment fee included */
     amount: number;
+    /** Room price before the payment fee (null on older prebooks) */
+    room_amount?: number | null;
+    payment_fee?: { percent: number; cap: number | null; amount: number } | null;
     currency: string;
     checkin: string;
     checkout: string;
@@ -178,7 +182,7 @@ export type hotelAdminBookingProps = hotelBookingProps & {
     contract_amount: number | null;
     contract_currency: string | null;
     exchange_rate: number;
-    markup: { type: string; value: number; vat: number } | null;
+    markup: { type: string; value: number; vat?: number } | null;
     etg_payment_type: string | null;
     order_info: Record<string, any> | null;
     events: hotelBookingEvent[];

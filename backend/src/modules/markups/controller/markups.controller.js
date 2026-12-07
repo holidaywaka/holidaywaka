@@ -8,7 +8,9 @@ export const CreateMarkup = async (req, res) => {
     try {
         const item = await db.Markups.findOne({ where: { tag: req.body.tag } })
         if (item) return JsonResponse(res, 400, { message: 'Markup already exists' })
-        await db.Markups.create({ ...req.body })
+        // VAT is not a markup setting; hotels and transfers carry a separate payment fee (payment-fee.js)
+        const { tag, currency, discountType, discountValue, status } = req.body
+        await db.Markups.create({ tag, currency, discountType, discountValue, status, vat: 0 })
 
         return JsonResponse(res, 201, { message: 'Markup created successfully' })
     } catch (error) {
@@ -21,12 +23,11 @@ export const UpdateMarkup = async (req, res) => {
         const item = await db.Markups.findOne({ where: { id: req.params.id } })
         if (!item) return JsonResponse(res, 404, { message: 'Markup not found' })
 
-        // `??` so admins can set a value or VAT back to 0
+        // `??` so admins can set a value back to 0. VAT is not set per markup.
         await item.update({
             status: req.body?.status ?? item.status,
             discountValue: req.body?.discountValue ?? item.discountValue,
             discountType: req.body?.discountType ?? item.discountType,
-            vat: req.body?.vat ?? item.vat,
         })
 
         return JsonResponse(res, 200, { message: 'Markup updated successfully' })
@@ -61,7 +62,6 @@ export const GetAllMarkups = async (req, res) => {
                     { status: { [Op.like]: `%${search}%` } },
                     { discountType: { [Op.like]: `%${search}%` } },
                     ...(isNumber ? [{ discountValue: Number(search) }] : []),
-                    ...(isNumber ? [{ vat: Number(search) }] : []),
                 ]
             }
         }

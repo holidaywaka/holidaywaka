@@ -9,6 +9,7 @@ import { ServerError, JsonResponse, MarkupOptions, displayMarkupPercent, Transac
 import dayjs from "dayjs"
 import db from "../repository/transfers.repository.js"
 import { createPayment } from "../../payments/services/createPayment.js"
+import { feeChargeFields, paymentFee } from "../../payments/services/payment-fee.js"
 import { MailKinds, sendTransactionMail } from "../../notifications/services/transaction-mail.js"
 
 dotenv.config()
@@ -108,13 +109,18 @@ export const TransferOfferPricing = async (req, res) => {
 
         const formatted = formatOfferPricingTransferResponse(response.result)
         const results = formatted.map(ele => {
-            const payable = response2 ? displayMarkupPercent(ele.alternative_price, response2.discountValue, 0) : ele.alternative_price
+            const payable = response2 ? displayMarkupPercent(ele.alternative_price, response2.discountValue) : ele.alternative_price
+            // The payment fee is part of the price from the start (1.5%, capped at NGN 1,600)
+            const baseAmount = roundUpAmount(isNg.getRate.value ? payable * Number(isNg.getRate.value) : payable)
+            const fee = paymentFee({ amount: baseAmount, currency: isNg.currency, ngnPerUsd: isNg.getRate.value })
             return {
                 payable: payable,
                 charge: {
                     currency: isNg.currency,
                     rate: isNg.getRate.value,
-                    amount: roundUpAmount(isNg.getRate.value ? payable * Number(isNg.getRate.value) : payable)
+                    base_amount: baseAmount,
+                    amount: baseAmount + fee.amount,
+                    ...feeChargeFields(fee),
                 },
                 ...ele,
                 additional_services: ele.additional_services.map(val => {
@@ -161,13 +167,18 @@ export const ChauffeurServicePrice = async (req, res) => {
         const formatted = formatOfferPricingChauffeurResponse(response.result)
 
         const results = formatted?.map(ele => {
-            const payable = response2 ? displayMarkupPercent(ele.alternative_price, response2.discountValue, 0) : ele.alternative_price
+            const payable = response2 ? displayMarkupPercent(ele.alternative_price, response2.discountValue) : ele.alternative_price
+            // The payment fee is part of the price from the start (1.5%, capped at NGN 1,600)
+            const baseAmount = roundUpAmount(isNg.getRate.value ? payable * Number(isNg.getRate.value) : payable)
+            const fee = paymentFee({ amount: baseAmount, currency: isNg.currency, ngnPerUsd: isNg.getRate.value })
             return {
                 payable: payable,
                 charge: {
                     currency: isNg.currency,
                     rate: isNg.getRate.value,
-                    amount: roundUpAmount(isNg.getRate.value ? payable * Number(isNg.getRate.value) : payable),
+                    base_amount: baseAmount,
+                    amount: baseAmount + fee.amount,
+                    ...feeChargeFields(fee),
                     price_per_hour: roundUpAmount(isNg.getRate.value ? ele.price_per_hour * Number(isNg.getRate.value) : ele.price_per_hour),
                     delivery_costs: roundUpAmount(isNg.getRate.value ? ele.delivery_costs * Number(isNg.getRate.value) : ele.delivery_costs),
                 },
@@ -222,11 +233,15 @@ export const CreateTripOrder = async (req, res) => {
         const transferOrder = response.result[0]
         const order_id = transferOrder.order_id;
         let payment;
+        // Only the two known methods are stored
+        const paymentType = payment_method === ServerTransactionPaymentType.unified_payment_transfer
+            ? ServerTransactionPaymentType.unified_payment_transfer
+            : ServerTransactionPaymentType.direct_bank_transfer
 
 
         // create transaction minimal at the same time call the get single order from iway also get markup
         const [transaction, orderResponse, transfer, markup, rateResponse] = await Promise.all([
-            db.Transactions.create({ txType: req.body.pickup_type, txid: generateReference(), paymentType: payment_method ? payment_method : ServerTransactionPaymentType.direct_bank_transfer, }),
+            db.Transactions.create({ txType: req.body.pickup_type, txid: generateReference(), paymentType }),
             IwayGet(iwayApi.orders_trips, `&order_id=${order_id}`),
             db.Transfers.create({ order_id: transferOrder.order_id, pickup_type: req.body.pickup_type }),
             db.Markups.findOne({ where: { tag: MarkupOptions.airport, status: MainStatusOptions.true } }),
@@ -240,36 +255,40 @@ export const CreateTripOrder = async (req, res) => {
         const getPrice = order.reduce((acc, curr) => acc + Number(curr.price), 0)
 
 
+        // Markup is our margin; the payment fee (1.5%, capped at NGN 1,600) is part of the price whatever the payment method
+        const amount = markup?.id ? displayMarkupPercent(getPrice, markup?.discountValue) : getPrice
+        const ngnPerUsd = Number(isNg.getRate?.value) || 0
+        const serviceAmount = roundUpAmount(isNg.status ? amount * ngnPerUsd : amount)
+        const fee = paymentFee({ amount: serviceAmount, currency: isNg.currency, ngnPerUsd })
+        const charge = {
+            currency: isNg.currency,
+            base_amount: serviceAmount,
+            amount: serviceAmount + fee.amount,
+            rate: isNg?.getRate.value || 0,
+            markup_value: markup?.id ? markup.discountValue : 0,
+            vat: 0,
+            ...feeChargeFields(fee),
+        }
+        // `amount` is in the supplier currency (USD); the fee is converted back to it
+        const feeInSupplierCurrency = isNg.status && ngnPerUsd > 0 ? fee.amount / ngnPerUsd : fee.amount
+
         // update the transaction fully and update a transfer model at the same time
-        const amount = markup?.id ? displayMarkupPercent(getPrice, markup?.discountValue, markup?.vat) : getPrice
         await Promise.all([
             transaction.update({
                 transferId: transfer.id,
-                amount: amount,
-                charge: {
-                    currency: isNg.currency,
-                    amount: roundUpAmount(isNg.status ? amount * Number(isNg.getRate.value) : amount),
-                    rate: isNg?.getRate.value || 0,
-                    markup_value: markup?.id ? markup.discountValue : 0,
-                    vat: markup?.id ? markup.vat : 0,
-                },
+                amount: amount + feeInSupplierCurrency,
+                charge,
             }),
             transfer.update({
                 markup: `${markup?.discountValue || 0}%`,
                 payable: amount,
-                charge: {
-                    currency: isNg.currency,
-                    amount: roundUpAmount(isNg.status ? amount * Number(isNg.getRate.value) : amount),
-                    rate: isNg?.getRate.value || 0,
-                    markup_value: markup?.id ? markup.discountValue : 0,
-                    vat: markup?.id ? markup.vat : 0,
-                },
+                charge,
                 trips: order,
             })
         ])
         // send mail to complete payment to user, and notify admin on new order alert
 
-        const isUnifiedPayment = payment_method === ServerTransactionPaymentType.unified_payment_transfer;
+        const isUnifiedPayment = paymentType === ServerTransactionPaymentType.unified_payment_transfer;
 
         if (isUnifiedPayment) {
             payment = await createPayment({

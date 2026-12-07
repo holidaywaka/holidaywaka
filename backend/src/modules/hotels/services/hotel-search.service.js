@@ -513,6 +513,9 @@ function serializePrebook(prebook) {
         hid: Number(prebook.hid),
         hotel_name: prebook.hotelName,
         book_hash: prebook.bookHash,
+        // amount includes the payment fee; checkout shows it as its own line
+        room_amount: prebook.rate?.payment?.room_amount ?? null,
+        payment_fee: prebook.rate?.payment?.payment_fee ?? null,
         price_changed: prebook.priceChanged,
         original_amount: prebook.originalAmount === null ? null : Number(prebook.originalAmount),
         amount: Number(prebook.amount),

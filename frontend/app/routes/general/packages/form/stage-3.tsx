@@ -28,7 +28,7 @@ export default function StageThree(props: props) {
     const travelers = (props.fields?.form?.travelers ?? []).map(({ tag, priceType, priceAmount }) => ({ tag, priceType, priceAmount }))
     const currency = props.fields?.package?.currency ?? 'NGN'
 
-    // The server prices the order (markup, VAT, currency); this is exactly what will be charged
+    // The server prices the order (markup, currency); packages carry no VAT or payment fee
     const quote = useQuery<quoteProps>({
         queryKey: ['package-quote', props.fields?.package?.id, JSON.stringify(travelers), currency, voucher?.code],
         queryFn: () => createResponse({
@@ -50,7 +50,7 @@ export default function StageThree(props: props) {
                 {quote.data && (
                     <div className="text-sm space-y-1.5">
                         <div className="flex justify-between"><span className="text-zinc-600">Package price</span><span className="tabular-nums">{money(quote.data.subtotal, quote.data.currency)}</span></div>
-                        {quote.data.fees > 0 && <div className="flex justify-between"><span className="text-zinc-600">Service fee and VAT</span><span className="tabular-nums">{money(quote.data.fees, quote.data.currency)}</span></div>}
+                        {quote.data.fees > 0 && <div className="flex justify-between"><span className="text-zinc-600">Service fee</span><span className="tabular-nums">{money(quote.data.fees, quote.data.currency)}</span></div>}
                         {quote.data.discount > 0 && <div className="flex justify-between text-green-700"><span>Voucher {voucher?.code}</span><span className="tabular-nums">- {money(quote.data.discount, quote.data.currency)}</span></div>}
                         <div className="flex justify-between border-t border-dashed border-gray-300 pt-2 text-base font-bold"><span>Total to pay</span><span className="tabular-nums">{money(quote.data.payable, quote.data.currency)}</span></div>
                     </div>

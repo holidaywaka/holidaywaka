@@ -1,0 +1,13 @@
+[    5144ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5199/node_modules/.vite/deps/react-dom_client.js?v=9d928e99:22165
+[    5309ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://server.farmsac.com/api/chat/init:1
+[    5332ms] [WARNING] [Padorix] This widget is not enabled for this website @ http://padorix-main-widget.onrender.com/main-B_mB5fy-.js:1226
+[    6584ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:8002/api/visa/visa-country/all' from origin 'http://localhost:5199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5199/:1
+[    6602ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8002/api/visa/visa-country/all:1
+[    9049ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:8002/api/trips?page_size=6&page=1' from origin 'http://localhost:5199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5199/:1
+[    9117ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8002/api/trips?page_size=6&page=1:1
+[    9117ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:8002/api/blogs' from origin 'http://localhost:5199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5199/:1
+[    9125ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8002/api/blogs:1
+[    9125ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:8002/api/socials' from origin 'http://localhost:5199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5199/:1
+[    9134ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8002/api/socials:1
+[    9134ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:8002/api/docs' from origin 'http://localhost:5199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5199/:1
+[    9143ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8002/api/docs:1

@@ -1,0 +1,8 @@
+[   46693ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5199/node_modules/.vite/deps/react-dom_client.js?v=9d928e99:22165
+[   47547ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://server.farmsac.com/api/chat/init:1
+[   47548ms] [WARNING] [Padorix] This widget is not enabled for this website @ http://padorix-main-widget.onrender.com/main-B_mB5fy-.js:1226
+[   47908ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8002/api/visa/visa-country/all:1
+[   50769ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8002/api/trips?page_size=6&page=1:1
+[   50775ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8002/api/blogs:1
+[   50785ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8002/api/socials:1
+[   50789ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8002/api/docs:1

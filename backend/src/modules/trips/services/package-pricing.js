@@ -36,15 +36,17 @@ export function earliestTravelDate(trip, from = dayjs()) {
     return addBusinessDays(from, Number(trip.visaProcessingDays)).add(1, "day")
 }
 
-export function assertVisaLeadTime(trip, travelDate) {
-    const earliest = earliestTravelDate(trip)
-    if (!earliest) return
+/**
+ * Private trips: travel must be after today, and far enough ahead for the visa when one is needed.
+ * Group packages stay bookable, even after departure, until their end date (the caller rejects expired packages).
+ */
+export function assertVisaLeadTime(trip, travelDate, now = dayjs()) {
+    if (trip.tripType === TRIP_TYPES.group) return
     const date = dayjs(travelDate)
-    if (!date.isValid() || date.isBefore(earliest, "day")) {
-        const days = Number(trip.visaProcessingDays)
-        throw new CustomError(400, trip.tripType === TRIP_TYPES.group
-            ? `This departure is too soon: the visa takes ${days} working days to process, so the earliest possible travel date is ${earliest.format("D MMM YYYY")}.`
-            : `The visa for this package takes ${days} working days to process. Please choose a travel date on or after ${earliest.format("D MMM YYYY")}.`)
+    if (!date.isValid() || !date.isAfter(now, "day")) throw new CustomError(400, "Please choose a travel date after today.")
+    const earliest = earliestTravelDate(trip, now)
+    if (earliest && date.isBefore(earliest, "day")) {
+        throw new CustomError(400, `The visa for this package takes ${Number(trip.visaProcessingDays)} working days to process. Please choose a travel date on or after ${earliest.format("D MMM YYYY")}.`)
     }
 }
 

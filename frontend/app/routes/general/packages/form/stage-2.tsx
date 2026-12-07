@@ -29,8 +29,11 @@ export default function StageTwo(props: props) {
     const earliest = minTravelDate(props.singleData)
     const visaDays = Number(props.singleData?.visaProcessingDays ?? 0)
     const needsVisa = Boolean(props.singleData?.visaRequired) && visaDays > 0
-    // A group departs on its start date; it is closed when that is sooner than the visa can be ready
-    const groupTooSoon = props.singleData?.tripType === TripTypeOptions.group && needsVisa && Boolean(getStartDate) && dayjs(getStartDate).isBefore(earliest, 'day')
+    // Group packages stay bookable, even after departure, until their end date (expired ones aren't shown)
+    const isGroup = props.singleData?.tripType === TripTypeOptions.group
+    const visaNote = isGroup
+        ? `A visa is required for this package. It takes about ${visaDays} working days to process.`
+        : `A visa is required for this package. It takes about ${visaDays} working days to process, so the earliest travel date is ${earliest.format('ddd, D MMM YYYY')}.`
     const form = useForm({
         mode: "uncontrolled",
         initialValues: {
@@ -40,7 +43,7 @@ export default function StageTwo(props: props) {
         validate: {
             travelDate: value => !value
                 ? 'Expected travel date is required'
-                : (props.singleData?.tripType !== TripTypeOptions.group && dayjs(value).isBefore(earliest, 'day'))
+                : (!isGroup && dayjs(value).isBefore(earliest, 'day'))
                     ? `The earliest travel date for this package is ${earliest.format('D MMM YYYY')}`
                     : null,
         },
@@ -69,13 +72,9 @@ export default function StageTwo(props: props) {
             <ViewTripSummary info={props.fields} />
             <form className='bg-white border border-slate-200 p-4 md:rounded-lg' onSubmit={form.onSubmit(HandleSubmission)}>
                 {needsVisa && (
-                    <div className={`mb-4 rounded-lg border p-3 text-sm ${groupTooSoon ? 'border-red-200 bg-red-50 text-red-800' : 'border-amber-200 bg-amber-50 text-amber-900'}`}>
-                        {groupTooSoon
-                            ? `This departure leaves on ${dayjs(getStartDate).format('D MMM YYYY')}, but the visa takes ${visaDays} working days to process, so it can no longer be booked. Please choose another package or contact us.`
-                            : `A visa is required for this package. It takes about ${visaDays} working days to process, so the earliest travel date is ${earliest.format('ddd, D MMM YYYY')}.`}
-                    </div>
+                    <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{visaNote}</div>
                 )}
-                {props.singleData?.tripType !== TripTypeOptions.group && <NewForminput
+                {!isGroup && <NewForminput
                     content="Travel Date"
                     formtype="date"
                     valueText={form.values.travelDate}
@@ -91,12 +90,11 @@ export default function StageTwo(props: props) {
                     error={form.errors.message?.toString() || ''}
                 />
                 <div className="mt-10 grid grid-cols-1 md:grid-cols-7 items-center gap-2">
-                    <div className="md:col-span-2 order-2 md:order-1"><button onClick={props.back} className="w-full cursor-pointer hover:bg-background transition-all py-3 rounded-lg">Back</button></div>
+                    <div className="md:col-span-2 order-2 md:order-1"><button type="button" onClick={props.back} className="w-full cursor-pointer hover:bg-background transition-all py-3 rounded-lg">Back</button></div>
                     <div className="md:col-span-5 order-1 md:order-2">
                         <Formbutton
                             title="Next"
                             loading={form.submitting}
-                            disabled={groupTooSoon}
                         />
                     </div>
                 </div>

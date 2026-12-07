@@ -120,6 +120,7 @@ export default function VisaProcess() {
                     {screen === 3 && <VisaThirdScreen
                         data={fields}
                         sendData={ThirdAction}
+                        loading={loading}
                     />}
                 </Box>
             </div>

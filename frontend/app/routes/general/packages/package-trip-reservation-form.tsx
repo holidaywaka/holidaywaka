@@ -101,6 +101,7 @@ export default function PackageReservationForm(props: componentProps) {
             <StageThree
                 fields={fields}
                 sendData={thirdAction}
+                loading={loading}
             />
         </Box>
     )

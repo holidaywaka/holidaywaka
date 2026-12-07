@@ -19,6 +19,7 @@ type quoteProps = {
 type props = {
     fields: tripInfoProps | undefined;
     sendData: (value: string, voucherCode?: string) => void;
+    loading?: boolean;
 }
 
 const money = (amount: number, currency: string) => `${currency} ${Number(amount || 0).toLocaleString('en-US', { maximumFractionDigits: 2 })}`
@@ -67,7 +68,8 @@ export default function StageThree(props: props) {
             </div>
             <div className='bg-white border border-slate-200 p-4 md:rounded-lg'>
                 <PaymentOptions
-                    sendData={(method) => props.sendData(method, voucher?.code)}
+                    onConfirm={(method) => props.sendData(method, voucher?.code)}
+                    confirming={props.loading}
                 />
             </div>
         </div>

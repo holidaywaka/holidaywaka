@@ -12,6 +12,7 @@ import ContactForm from './ContactForm';
 import Linked from './Linked';
 
 const focusRing = 'outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2'
+const focusRingDark = 'outline-none focus-visible:ring-2 focus-visible:ring-secondary'
 const iconButton = `size-10 inline-flex items-center justify-center rounded-full text-primary hover:bg-primary/[0.07] transition-colors cursor-pointer ${focusRing}`
 
 // Icon + one-line description per section, used by the slide-in menu
@@ -24,8 +25,10 @@ const LINK_META: Record<string, { Icon: React.ComponentType<{ className?: string
     '/get-in-touch': { Icon: FiMessageCircle, detail: 'Talk to our travel team' },
 }
 
+type NavLink = { title: string; url: string }
+
 /** Desktop nav: a soft pill glides to whichever link is hovered or focused; the current page gets a sand underline */
-function DesktopNav({ links, isActive }: { links: { title: string; url: string }[]; isActive: (url: string) => boolean }) {
+function DesktopNav({ links, isActive }: { links: NavLink[]; isActive: (url: string) => boolean }) {
     const navRef = useRef<HTMLElement>(null)
     const [pill, setPill] = useState<{ left: number; width: number; visible: boolean }>({ left: 0, width: 0, visible: false })
 
@@ -45,13 +48,15 @@ function DesktopNav({ links, isActive }: { links: { title: string; url: string }
                 style={{ left: pill.left, width: pill.width }} />
             {links.map((item) => {
                 const active = isActive(item.url)
+                const Icon = LINK_META[item.url]?.Icon
                 return (
                     <Linked key={item.url} to={item.url}
                         onMouseEnter={(event) => moveTo(event.currentTarget)}
                         onFocus={(event) => moveTo(event.currentTarget)}
                         onBlur={hide}
                         aria-current={active ? 'page' : undefined}
-                        className={`relative z-10 inline-flex items-center h-10 px-3 xl:px-4 rounded-full text-[0.92rem] xl:text-[0.95rem] font-semibold whitespace-nowrap transition-colors duration-200 ${focusRing} ${active ? 'text-primary' : 'text-primary hover:bg-primary hover:text-secondary'}`}>
+                        className={`group relative z-10 inline-flex items-center gap-1.5 h-10 px-3 xl:px-4 rounded-full text-[0.92rem] xl:text-[0.95rem] font-semibold whitespace-nowrap transition-colors duration-200 ${focusRing} ${active ? 'text-primary' : 'text-primary hover:bg-primary hover:text-secondary'}`}>
+                        {Icon && <Icon aria-hidden className={`size-[1.1em] shrink-0 transition-colors ${active ? 'text-secondary' : 'text-primary/60 group-hover:text-secondary'}`} />}
                         {item.title}
                         <span aria-hidden className={`absolute left-3 right-3 xl:left-4 xl:right-4 bottom-0.5 h-0.5 rounded-full bg-secondary origin-center transition-transform duration-300 ${active ? 'scale-x-100' : 'scale-x-0'}`} />
                     </Linked>
@@ -61,14 +66,22 @@ function DesktopNav({ links, isActive }: { links: { title: string; url: string }
     )
 }
 
+/** Which currency this visitor pays in: naira in Nigeria, US dollars everywhere else */
+function currencyNote(geo: { country?: string; country_code?: string } | undefined) {
+    if (!geo?.country_code) return null
+    const naira = geo.country_code.toUpperCase() === 'NG'
+    return `Prices in ${naira ? 'naira (₦)' : 'US dollars ($)'} for ${geo.country ?? 'your country'}`
+}
+
 /** Slide-in panel for screens narrower than the desktop nav */
-function MenuPanel({ open, onClose, links, isActive, showManage, onContact }: {
+function MenuPanel({ open, onClose, links, isActive, showManage, onContact, note }: {
     open: boolean
     onClose: () => void
-    links: { title: string; url: string }[]
+    links: NavLink[]
     isActive: (url: string) => boolean
     showManage: boolean
     onContact: () => void
+    note: string | null
 }) {
     const panelRef = useRef<HTMLDivElement>(null)
 
@@ -133,6 +146,7 @@ function MenuPanel({ open, onClose, links, isActive, showManage, onContact }: {
                 </nav>
 
                 <div className="p-4 border-t border-primary/10 grid gap-2">
+                    {note && <p className="text-center text-xs text-zinc-500 pb-1">{note}</p>}
                     <Linked to="/login" onClick={onClose} className={`h-11 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-white hover:bg-primary/90 transition-colors ${focusRing}`}>
                         <FiUser /> Sign in
                     </Linked>
@@ -157,9 +171,11 @@ export default function Header() {
     // Hotels are not launched on the live site yet; dev shows them for testing
     const links = HeaderLinks.filter((item) => item.show || (item.url === '/hotels' && !isProd))
     const isActive = (url: string) => pathname === url || pathname.startsWith(`${url}/`)
+    const note = currencyNote(geoLocation)
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 8)
+        // Separate thresholds: folding the strip shifts the page, which must not flip the state back
+        const onScroll = () => setScrolled((was) => (was ? window.scrollY > 8 : window.scrollY > 80))
         onScroll()
         window.addEventListener('scroll', onScroll, { passive: true })
         return () => window.removeEventListener('scroll', onScroll)
@@ -174,43 +190,58 @@ export default function Header() {
                 <ContactForm onSuccess={closeContact} />
             </Modal>
 
-            <header className={`sticky top-0 z-50 bg-white/90 backdrop-blur-md backdrop-saturate-150 transition-[box-shadow,border-color] duration-300 border-b ${scrolled ? 'border-transparent shadow-[0_10px_30px_-14px_rgba(0,39,34,0.28)]' : 'border-primary/10 shadow-none'}`}>
-                <div className="w-[94%] max-w-7xl mx-auto h-16 lg:h-18 flex items-center gap-3 xl:gap-6">
-                    <Linked to="/" className={`shrink-0 rounded-md ${focusRing}`}>
-                        <img src={logo} alt="HolidayWaka home" className="h-8 xl:h-9 w-auto block" />
-                    </Linked>
-
-                    <DesktopNav links={links} isActive={isActive} />
-
-                    <div className="ml-auto lg:ml-0 flex items-center gap-0.5 xl:gap-1 shrink-0">
-                        {!isProd && (
-                            // Full label on wide screens, icon only where space is tight
-                            <Linked to="/manage-booking" title="Manage booking" aria-label="Manage booking"
-                                className={`hidden lg:inline-flex items-center gap-2 h-10 px-2.5 2xl:px-3.5 rounded-full text-[0.9rem] font-semibold whitespace-nowrap transition-colors ${focusRing} ${isActive('/manage-booking') ? 'text-primary bg-primary/[0.07]' : 'text-zinc-600 hover:text-primary hover:bg-primary/[0.07]'}`}>
-                                <FiClipboard size={17} /> <span className="hidden 2xl:inline">Manage booking</span>
-                            </Linked>
-                        )}
-                        <button type="button" onClick={openContact} aria-label="Contact us" title="Contact us" className={iconButton}>
-                            <FiMail size={19} />
-                        </button>
-                        {geoLocation?.flag && (
-                            <span className="hidden xl:inline-flex size-10 items-center justify-center" title={geoLocation?.country ? `Prices shown for ${geoLocation.country}` : undefined}>
-                                <img src={geoLocation.flag} alt={geoLocation?.country ?? 'Your country'} className="size-5 rounded-full object-cover ring-1 ring-primary/10" />
+            <header className={`sticky top-0 z-50 transition-shadow duration-300 ${scrolled ? 'shadow-[0_10px_30px_-14px_rgba(0,39,34,0.28)]' : ''}`}>
+                {/* Travel strip: the visitor's currency and quick help. Folds away once the page scrolls */}
+                <div className={`hidden sm:grid bg-primary text-champagne transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${scrolled ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'}`}>
+                    <div className="overflow-hidden" inert={scrolled}>
+                        <div className="w-[94%] max-w-7xl mx-auto h-9 flex items-center gap-4 text-[0.8rem]">
+                            <span className="flex items-center gap-2 min-w-0 text-champagne/80">
+                                {geoLocation?.flag && <img src={geoLocation.flag} alt="" className="size-4 rounded-full object-cover ring-1 ring-champagne/30" />}
+                                <span className="truncate">{note}</span>
                             </span>
-                        )}
-                        <span aria-hidden className="hidden sm:block w-px h-6 bg-primary/10 mx-1.5" />
-                        <Linked to="/login" className={`hidden sm:inline-flex items-center gap-2 h-10 px-4 rounded-full border border-primary/20 text-[0.9rem] font-semibold text-primary whitespace-nowrap hover:bg-primary hover:text-white hover:border-primary transition-colors ${focusRing}`}>
-                            <FiUser size={16} /> Sign in
+                            <span className="ml-auto flex items-center gap-1 shrink-0">
+                                {!isProd && (
+                                    <Linked to="/manage-booking" aria-current={isActive('/manage-booking') ? 'page' : undefined}
+                                        className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full font-semibold transition-colors hover:bg-champagne/10 hover:text-secondary ${focusRingDark} ${isActive('/manage-booking') ? 'text-secondary' : ''}`}>
+                                        <FiClipboard size={14} aria-hidden /> Manage booking
+                                    </Linked>
+                                )}
+                                <button type="button" onClick={openContact}
+                                    className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full font-semibold transition-colors hover:bg-champagne/10 hover:text-secondary cursor-pointer ${focusRingDark}`}>
+                                    <FiMail size={14} aria-hidden /> Contact us
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div className={`bg-white/90 backdrop-blur-md backdrop-saturate-150 border-b transition-colors duration-300 ${scrolled ? 'border-transparent' : 'border-primary/10'}`}>
+                    <div className={`w-[94%] max-w-7xl mx-auto flex items-center gap-3 xl:gap-6 transition-[height] duration-300 motion-reduce:transition-none ${scrolled ? 'h-16' : 'h-16 lg:h-18'}`}>
+                        <Linked to="/" className={`shrink-0 rounded-md ${focusRing}`}>
+                            <img src={logo} alt="HolidayWaka home" className="h-8 xl:h-9 w-auto block" />
                         </Linked>
-                        <button type="button" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label="Open menu"
-                            className={`lg:hidden ${iconButton}`}>
-                            <FiMenu size={22} />
-                        </button>
+
+                        <DesktopNav links={links} isActive={isActive} />
+
+                        <div className="ml-auto lg:ml-0 flex items-center gap-1 shrink-0">
+                            {/* The strip is hidden on phones and once scrolled; contact stays one tap away */}
+                            <button type="button" onClick={openContact} aria-label="Contact us" title="Contact us"
+                                className={`${iconButton} ${scrolled ? '' : 'sm:hidden'}`}>
+                                <FiMail size={19} />
+                            </button>
+                            <Linked to="/login" className={`hidden sm:inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-[0.9rem] font-semibold text-champagne whitespace-nowrap hover:bg-primary/90 transition-colors ${focusRing}`}>
+                                <FiUser size={16} aria-hidden /> Sign in
+                            </Linked>
+                            <button type="button" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label="Open menu"
+                                className={`lg:hidden ${iconButton}`}>
+                                <FiMenu size={22} />
+                            </button>
+                        </div>
                     </div>
                 </div>
             </header>
 
-            <MenuPanel open={menuOpen} onClose={closeMenu} links={links} isActive={isActive} showManage={!isProd} onContact={openContact} />
+            <MenuPanel open={menuOpen} onClose={closeMenu} links={links} isActive={isActive} showManage={!isProd} onContact={openContact} note={note} />
         </>
     )
 }

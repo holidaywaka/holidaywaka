@@ -1,0 +1,363 @@
+- generic [ref=e2]:
+  - generic [ref=e6]:
+    - generic [ref=e8]:
+      - link [ref=e9] [cursor=pointer]:
+        - /url: /
+        - img "Nepal Energies logo" [ref=e10]
+      - generic [ref=e11]:
+        - link "home" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - link "our services" [ref=e13] [cursor=pointer]:
+          - /url: /#services
+        - button "products" [ref=e14] [cursor=pointer]
+        - link "affiliates" [ref=e17] [cursor=pointer]:
+          - /url: /#affiliates
+        - generic [ref=e18]: more
+        - button "Open cart" [ref=e22] [cursor=pointer]
+    - generic [ref=e28]:
+      - heading "Cleaner, Affordable & Reliable Energy" [level=1] [ref=e29]
+      - generic [ref=e30]: Driving economic growth, and accelerating access to cleaner affordable, and reliable Energy.
+    - generic [ref=e31]:
+      - link "WHAT WE OFFER" [ref=e32] [cursor=pointer]:
+        - /url: /#services
+      - link "LEARN MORE" [ref=e33] [cursor=pointer]:
+        - /url: /#contact-us
+    - generic [ref=e34]:
+      - button "WHISTLE BLOWER" [ref=e36] [cursor=pointer]
+      - button "SUGGESTION BOX" [ref=e38] [cursor=pointer]
+  - generic [ref=e40]:
+    - img "Nepal Energies icon" [ref=e42]
+    - generic [ref=e43]: Services We Provide
+    - heading "Accelerating Africa's transition to reliable and sustainable energy." [level=2] [ref=e44]
+  - generic [ref=e46]:
+    - generic [ref=e47]:
+      - img "TRADE" [ref=e49]
+      - generic [ref=e50]:
+        - heading "TRADE" [level=3] [ref=e51]
+        - generic [ref=e52]: We ensure the availability of premium products and services for customers majorly by importation and compliments trade by locally sourcing products to maintain customer satisfaction at all times.
+        - button "LEARN MORE" [ref=e53] [cursor=pointer]
+    - generic [ref=e54]:
+      - img "SUPPLY & DISTRIBUTION" [ref=e56]
+      - generic [ref=e57]:
+        - heading "SUPPLY & DISTRIBUTION" [level=3] [ref=e58]
+        - generic [ref=e59]: With our well-rounded distribution channels, we make timely supplies of AGO, DPK, PMS, Jet A1, LPFO, Base Oil, and LPG to any offshore location as well as on land sites. Sorties logistics is a subsidiary of Nepal Energies that ensures that logistics needs are covered.
+        - button "LEARN MORE" [ref=e60] [cursor=pointer]
+    - generic [ref=e61]:
+      - img "STORAGE FACILITY" [ref=e63]
+      - generic [ref=e64]:
+        - heading "STORAGE FACILITY" [level=3] [ref=e65]
+        - generic [ref=e66]: With over 60 million liters capacity storage units both in Delta and Lagos states, our state-of-the-art management and security systems, we safely and timely store and discharge our products without any problems.
+        - button "LEARN MORE" [ref=e67] [cursor=pointer]
+  - generic [ref=e69]:
+    - generic [ref=e70]:
+      - generic [ref=e71]: Our Lubricants
+      - heading "Lubricants that keep you moving" [level=2] [ref=e72]
+    - generic [ref=e73]:
+      - article [ref=e75]:
+        - link "1L" [ref=e76] [cursor=pointer]:
+          - /url: /products/dynamic-xp-pro-20w50-1l
+        - generic [ref=e82]:
+          - generic [ref=e83]: Petrol Engine Oil
+          - link "Dynamic XP Pro 20W-50" [ref=e85] [cursor=pointer]:
+            - /url: /products/dynamic-xp-pro-20w50-1l
+          - generic [ref=e86]:
+            - generic [ref=e87]: SAE 20W-50
+            - generic [ref=e88]: API SL/CF
+          - generic [ref=e89]:
+            - generic [ref=e90]:
+              - generic [ref=e91]: ₦4,700
+              - generic [ref=e92]: per 1L
+            - button "Add Dynamic XP Pro 20W-50 to cart" [ref=e93] [cursor=pointer]:
+              - generic [ref=e95]: Add
+      - article [ref=e97]:
+        - link "4L" [ref=e98] [cursor=pointer]:
+          - /url: /products/dynamic-xp-pro-20w50-4l
+        - generic [ref=e104]:
+          - generic [ref=e105]: Petrol Engine Oil
+          - link "Dynamic XP Pro 20W-50" [ref=e107] [cursor=pointer]:
+            - /url: /products/dynamic-xp-pro-20w50-4l
+          - generic [ref=e108]:
+            - generic [ref=e109]: SAE 20W-50
+            - generic [ref=e110]: API SL/CF
+          - generic [ref=e111]:
+            - generic [ref=e112]:
+              - generic [ref=e113]: ₦16,800
+              - generic [ref=e114]: per 4L
+            - button "Add Dynamic XP Pro 20W-50 to cart" [ref=e115] [cursor=pointer]:
+              - generic [ref=e117]: Add
+      - article [ref=e119]:
+        - link "1L" [ref=e120] [cursor=pointer]:
+          - /url: /products/dynamic-hp-super-40-1l
+        - generic [ref=e126]:
+          - generic [ref=e127]: Petrol/Diesel Engine Oil
+          - link "Dynamic HP Super 40" [ref=e129] [cursor=pointer]:
+            - /url: /products/dynamic-hp-super-40-1l
+          - generic [ref=e130]:
+            - generic [ref=e131]: SAE 40
+            - generic [ref=e132]: API SF/CF
+          - generic [ref=e133]:
+            - generic [ref=e134]:
+              - generic [ref=e135]: ₦4,200
+              - generic [ref=e136]: per 1L
+            - button "Add Dynamic HP Super 40 to cart" [ref=e137] [cursor=pointer]:
+              - generic [ref=e139]: Add
+      - article [ref=e141]:
+        - link "4L" [ref=e142] [cursor=pointer]:
+          - /url: /products/dynamic-hp-super-40-4l
+        - generic [ref=e148]:
+          - generic [ref=e149]: Petrol/Diesel Engine Oil
+          - link "Dynamic HP Super 40" [ref=e151] [cursor=pointer]:
+            - /url: /products/dynamic-hp-super-40-4l
+          - generic [ref=e152]:
+            - generic [ref=e153]: SAE 40
+            - generic [ref=e154]: API SF/CF
+          - generic [ref=e155]:
+            - generic [ref=e156]:
+              - generic [ref=e157]: ₦16,300
+              - generic [ref=e158]: per 4L
+            - button "Add Dynamic HP Super 40 to cart" [ref=e159] [cursor=pointer]:
+              - generic [ref=e161]: Add
+    - link "EXPLORE MORE" [ref=e163] [cursor=pointer]:
+      - /url: /products/lubricants
+  - generic [ref=e166]:
+    - generic [ref=e168]:
+      - img "Nepal Energies operations" [ref=e169]
+      - generic [ref=e170]: Our Mission is to increase Africa's access to cleaner, affordable and reliable energy that drives economic growth.
+    - generic [ref=e173]:
+      - generic [ref=e174]: About Us
+      - heading "Driving The Future of Access to Energy" [level=2] [ref=e175]
+      - generic [ref=e176]: Since its inception in 2004, Nepal Energies has navigated the business of trading, supply, and production support in the down and mid-sub-sectors of the petroleum industry.
+      - generic [ref=e177]: Renowned for importation, warehousing, and distribution of massive volumes of petroleum products in Nigeria; armed with a sizeable fleet of motorised tanker trucks and strategic positioning of our retail outlets, we have excelled in the effective distribution of petroleum products to meet the ever-rising demand of the Nigerian market.
+      - generic [ref=e178]:
+        - generic [ref=e179]:
+          - img "Reliable Energy Across Africa" [ref=e181]
+          - generic [ref=e182]: Reliable Energy Across Africa
+        - generic [ref=e183]:
+          - img "Affordable Solutions" [ref=e185]
+          - generic [ref=e186]: Affordable Solutions
+        - generic [ref=e187]:
+          - img "Cleaner Energy" [ref=e189]
+          - generic [ref=e190]: Cleaner Energy
+  - generic [ref=e193]:
+    - generic [ref=e194]:
+      - generic [ref=e195]: affiliates
+      - heading "Our growing network of companies delivering energy, petroleum, and related solutions across Africa." [level=2] [ref=e196]
+    - region [ref=e198]:
+      - status [ref=e199]
+      - generic [ref=e201]:
+        - group "Carousel slide" [ref=e202]:
+          - generic [ref=e203]:
+            - img "Nepal zambia" [ref=e205]
+            - generic [ref=e206]: Nepal Energies (Zambia) Limited
+            - generic [ref=e207]:
+              - 'link "Phone No.: +260 76 067 0516 & … (WhatsApp inclusive)" [ref=e208] [cursor=pointer]':
+                - /url: tel:+260 76 067 0516 & … (WhatsApp inclusive)
+                - generic [ref=e209]:
+                  - generic [ref=e210]: "Phone No.:"
+                  - text: +260 76 067 0516 & … (WhatsApp inclusive)
+              - 'link "Email: zambia@nepalgroupng.com" [ref=e211] [cursor=pointer]':
+                - /url: mailTo:zambia@nepalgroupng.com
+                - generic [ref=e212]:
+                  - generic [ref=e213]: "Email:"
+                  - text: zambia@nepalgroupng.com
+              - generic [ref=e215]:
+                - generic [ref=e216]: "Office Address:"
+                - text: Stand 10573, Chandwe Musonda Road, Villa Elizabeth, Lusaka, Zambia
+            - generic [ref=e217]: Nepal Energies Zambia is an Affiliate Company of Nepal Energies Ltd (Nigeria) that carries out the business of petroleum products trading, supply, distribution and sales in Zambia. The company was registered in July 2021 as Nepal Oil and Gas Services Limited and changed its name in April 2025 to Nepal Energies Limited (in line with the global name change for the group), representing the broader vision to encapsulate our renewable and alternate energy vision. In Zambia, we have a total staff strength of 12 employees with 85% local staff. We currently own a fleet of 4 tanker trucks (40,000 litres each), with plans to incorporate 50 CNG trucks in the near future, boosting our logistics capacity and end user fulfilment. We also have plans to go Retail and own storage facilities in strategic locations across Zambia in the near future. Our product sources include local purchase and imports from Mozambique, Zimbabwe and Tanzania.
+        - group "Carousel slide" [ref=e219]:
+          - generic [ref=e220]:
+            - img "Nepal southafrica" [ref=e222]
+            - generic [ref=e223]: Nepal Energies Pty Limited
+            - generic [ref=e224]:
+              - 'link "Phone No.: +27 83 595 6435 (WhatsApp inclusive)" [ref=e225] [cursor=pointer]':
+                - /url: tel:+27 83 595 6435 (WhatsApp inclusive)
+                - generic [ref=e226]:
+                  - generic [ref=e227]: "Phone No.:"
+                  - text: +27 83 595 6435 (WhatsApp inclusive)
+              - 'link "Email: southafrica@nepalgroupng.com" [ref=e228] [cursor=pointer]':
+                - /url: mailTo:southafrica@nepalgroupng.com
+                - generic [ref=e229]:
+                  - generic [ref=e230]: "Email:"
+                  - text: southafrica@nepalgroupng.com
+              - generic [ref=e232]:
+                - generic [ref=e233]: "Office Address:"
+                - text: FutureSpace Offices, Block C, Nicol Main Office Park, Bryanston, Johannesburg 2191, South Africa
+            - generic [ref=e234]: Nepal Energies South Africa is an Affiliate Company of Nepal Energies Ltd (Nigeria) that carries out the business of petroleum products trading, supply, distribution and sales in South Africa. The company was registered in March 2024. We operate in partnership with local companies, some BE companies, to deliver products to clients in South Africa. Our trade and supply transactions vary widely – trucks, rail and marine vessel deliveries. We source our products from Nigeria, Mozambique, the Middle East and India. We currently own a tank farm in Kimberley (in partnership with a BE company) which has road and rail access. We also have plans to incorporate CNG trucks in the near future, boosting our logistics capacity and end user fulfilment.
+        - group "Carousel slide" [ref=e236]:
+          - generic [ref=e237]:
+            - img "Nepal mozambique" [ref=e239]
+            - generic [ref=e240]: Nepal Energies, LDA
+            - generic [ref=e241]:
+              - 'link "Phone No.: +258 84 615 1609" [ref=e242] [cursor=pointer]':
+                - /url: tel:+258 84 615 1609
+                - generic [ref=e243]:
+                  - generic [ref=e244]: "Phone No.:"
+                  - text: +258 84 615 1609
+              - 'link "Email: mozambique@nepalgroupng.com" [ref=e245] [cursor=pointer]':
+                - /url: mailTo:mozambique@nepalgroupng.com
+                - generic [ref=e246]:
+                  - generic [ref=e247]: "Email:"
+                  - text: mozambique@nepalgroupng.com
+              - generic [ref=e249]:
+                - generic [ref=e250]: "Office Address:"
+                - text: Av. Zedequias Manganhela Nr91, 1Andar., Maputo, Mozambique
+            - generic [ref=e251]: Nepal Energies Mozambique is an Affiliate Company of Nepal Energies Ltd (Nigeria) that carries out the business of petroleum products trading, supply, distribution and sales in South Africa. The company was registered in …. We operate in partnership with local companies to purchase products (primarily petrol and diesel) from IMOPETRO and deliver to clients within Mozambique. Mozambique also acts as an import gateway for Nepal to the Southern African region, through the port in Matola. Our marine imports for the region typically go through Matola. We source our products from Nigeria, Mozambique, the Middle East and India. We also have plans to incorporate CNG trucks in the near future, boosting our logistics capacity and end user fulfilment.
+    - generic [ref=e253]:
+      - button "Previous affiliate" [disabled] [ref=e254]
+      - button "Next affiliate" [disabled] [ref=e257]
+  - generic [ref=e261]:
+    - generic [ref=e262]:
+      - generic [ref=e263]: OUR CSR Projects
+      - heading "Latest Projects, Solutions And Energy Supplies" [level=2] [ref=e264]
+    - generic [ref=e265]:
+      - generic [ref=e268]:
+        - generic [ref=e269]: School for All Initiative (SAI)
+        - generic [ref=e270]: In 2017, there were safety issues in the Oghareki community due to the number of tank farms and oil reserves so the need for a police academy…
+      - generic [ref=e276]:
+        - generic [ref=e277]: Dream Alive Initiative (DAI)
+        - generic [ref=e278]: In the bid to help achieve the sustainable development goal…
+      - generic [ref=e284]:
+        - generic [ref=e285]: Fighting COVID-19 Pandemic
+        - generic [ref=e286]: With the strike of the COVID-19 pandemic, the need for organizations to step in and fill the shoes of curbing the spread of the disease became very paramount. Nepal took the initiative to collaborate with…
+  - generic [ref=e291]:
+    - generic [ref=e292]: Power Your Business With Premium Diesel
+    - heading "Call us to place an order" [level=2] [ref=e293]
+    - link "+234 913 333 3341" [ref=e295] [cursor=pointer]:
+      - /url: tel:+2349133333341
+    - img "Premium diesel supply" [ref=e301]
+  - generic [ref=e304]:
+    - generic [ref=e305]:
+      - generic [ref=e306]: Company Statistics
+      - heading "Accelerate Africa’s Transition To Reliable And Sustainable Energy" [level=2] [ref=e307]
+      - generic [ref=e308]: The corporate image of the company is anchored on five major values with the acronym “STARR”
+      - generic [ref=e309]:
+        - generic [ref=e310]: "SERVICE:"
+        - text: We are always there to ensure quality service delivery and to serve you better.
+      - generic [ref=e311]:
+        - generic [ref=e312]: "TRANSPARENCY:"
+        - text: We are very open and sincere in our business relationships with our customers.
+      - generic [ref=e313]:
+        - generic [ref=e314]: "ACCOUNTABILITY:"
+        - text: We have probity and accountability as our watchword.
+      - generic [ref=e315]:
+        - generic [ref=e316]: "RESPONSIBILITY:"
+        - text: We assume corporate responsibility for all our actions and inactions.
+      - generic [ref=e317]:
+        - generic [ref=e318]: "RESPONSIVENESS:"
+        - text: We respond to your energy needs with swiftness of an eagle giving you the energy to SOAR.
+      - button "LEARN MORE" [ref=e320] [cursor=pointer]
+    - generic [ref=e321]:
+      - generic [ref=e323]:
+        - generic [ref=e325]: 50%
+        - generic [ref=e326]: FEMALE LED
+      - generic [ref=e328]:
+        - generic [ref=e330]: 69M
+        - generic [ref=e331]: LITRES IN JET-A1 SUPPLIED TO AIRLINES
+      - generic [ref=e333]:
+        - generic [ref=e335]: 800K
+        - generic [ref=e336]: LITRES IN DAILY PRODUCTS SUPPLY
+      - generic [ref=e338]:
+        - generic [ref=e340]: 7.5M
+        - generic [ref=e341]: MAN HOURS OF ACCIDENT FREE OPERATIONS
+      - generic [ref=e343]:
+        - generic [ref=e345]: 2.5B
+        - generic [ref=e346]: LITRES OF PRODUCT TRADED
+      - generic [ref=e348]:
+        - generic [ref=e350]: 60M
+        - generic [ref=e351]: LITRES IN STORAGE CAPACITY
+      - generic [ref=e353]:
+        - generic [ref=e355]: 100K+
+        - generic [ref=e356]: CUSTOMERS NATIONWIDE
+  - generic [ref=e358]:
+    - generic [ref=e359]: Team Members
+    - heading "Meet Our Management Team" [level=2] [ref=e360]
+    - generic [ref=e361]:
+      - generic [ref=e363]:
+        - img "Barr. Ngozi Ekeoma, Group Managing Director" [ref=e365]
+        - generic [ref=e366]: Barr. Ngozi Ekeoma
+        - generic [ref=e367]: Group Managing Director
+        - generic [ref=e368]:
+          - generic [ref=e369] [cursor=pointer]
+          - generic [ref=e372] [cursor=pointer]
+          - generic [ref=e375] [cursor=pointer]
+      - generic [ref=e379]:
+        - img "Nnamdi Obiagwu, Global Director, Business Developer and Strategy" [ref=e381]
+        - generic [ref=e382]: Nnamdi Obiagwu
+        - generic [ref=e383]: Global Director, Business Developer and Strategy
+        - generic [ref=e384]:
+          - generic [ref=e385] [cursor=pointer]
+          - generic [ref=e388] [cursor=pointer]
+          - generic [ref=e391] [cursor=pointer]
+      - generic [ref=e395]:
+        - img "Alex Ekeoma, Chief Operating Officer" [ref=e397]
+        - generic [ref=e398]: Alex Ekeoma
+        - generic [ref=e399]: Chief Operating Officer
+        - generic [ref=e400]:
+          - generic [ref=e401] [cursor=pointer]
+          - generic [ref=e404] [cursor=pointer]
+          - generic [ref=e407] [cursor=pointer]
+      - generic [ref=e411]:
+        - img "Chigozie Okafor, Chief Financial Officer" [ref=e413]
+        - generic [ref=e414]: Chigozie Okafor
+        - generic [ref=e415]: Chief Financial Officer
+        - generic [ref=e416]:
+          - generic [ref=e417] [cursor=pointer]
+          - generic [ref=e420] [cursor=pointer]
+          - generic [ref=e423] [cursor=pointer]
+      - generic [ref=e427]:
+        - img "Umanta Ude Umanta, Company Secretary/Legal Adviser" [ref=e429]
+        - generic [ref=e430]: Umanta Ude Umanta
+        - generic [ref=e431]: Company Secretary/Legal Adviser
+        - generic [ref=e432]:
+          - generic [ref=e433] [cursor=pointer]
+          - generic [ref=e436] [cursor=pointer]
+          - generic [ref=e439] [cursor=pointer]
+      - generic [ref=e443]:
+        - img "Ezinne Nwazulu, Director" [ref=e445]
+        - generic [ref=e446]: Ezinne Nwazulu
+        - generic [ref=e447]: Director
+        - generic [ref=e448]:
+          - generic [ref=e449] [cursor=pointer]
+          - generic [ref=e452] [cursor=pointer]
+          - generic [ref=e455] [cursor=pointer]
+  - generic [ref=e458]:
+    - generic [ref=e459]:
+      - generic [ref=e460]: Send a message
+      - heading "Get in Touch With us Today!" [level=2] [ref=e461]
+    - generic [ref=e462]:
+      - generic [ref=e465]:
+        - generic [ref=e466]:
+          - generic [ref=e467]: About Us
+          - generic [ref=e468]: Since its inception in 2004, Nepal Energies has navigated the business of trading, supply, and production support in the down and mid-sub-sectors of the petroleum industry.
+          - generic [ref=e469]:
+            - generic [ref=e470] [cursor=pointer]
+            - generic [ref=e473] [cursor=pointer]
+            - generic [ref=e476] [cursor=pointer]
+        - generic [ref=e480]:
+          - generic [ref=e481]:
+            - generic [ref=e482]: Useful Links
+            - generic [ref=e483]:
+              - link "Home" [ref=e484] [cursor=pointer]:
+                - /url: /
+              - link "About Us" [ref=e485] [cursor=pointer]:
+                - /url: /
+              - link "Services" [ref=e486] [cursor=pointer]:
+                - /url: /
+              - link "Projects" [ref=e487] [cursor=pointer]:
+                - /url: /
+              - link "News" [ref=e488] [cursor=pointer]:
+                - /url: /
+          - generic [ref=e489]:
+            - generic [ref=e490]: Our Services
+            - generic [ref=e491]:
+              - generic [ref=e492]: Solar Power System
+              - generic [ref=e493]: Wind Power System
+              - generic [ref=e494]: After Sales Service
+              - generic [ref=e495]: Residential Solar
+              - generic [ref=e496]: Energy Equipments
+          - generic [ref=e497]:
+            - generic [ref=e498]: Contact Info
+            - generic [ref=e499]: Plot 2B Oyinkan Abayomi, (Queens Drive) Ikoyi, Lagos State, Nigeria.
+            - generic [ref=e500]: info@nepalgroupng.com
+            - generic [ref=e501]: +234 913 333 3341
+      - generic [ref=e502]: Copyright © 2024 Nepal Energies. All rights reserved.

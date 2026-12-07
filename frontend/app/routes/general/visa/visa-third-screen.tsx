@@ -8,6 +8,7 @@ import type { fieldProps } from '~/routes/general/visa/types'
 type props = {
     data: fieldProps | undefined;
     sendData: (value: string, voucherCode?: string) => void;
+    loading?: boolean;
 }
 export default function VisaThirdScreen(props: props) {
     const isAppointment = props.data?.paymentType === "appointment"
@@ -36,7 +37,8 @@ export default function VisaThirdScreen(props: props) {
             <VoucherInput service="VISA" amount={amountDue} currency="NGN" value={voucher} onChange={setVoucher} />
             {voucher && <div className="text-xs text-zinc-500">The discount is applied to your final total at checkout.</div>}
             <PaymentOptions
-                sendData={(method) => props.sendData(method, voucher?.code)}
+                onConfirm={(method) => props.sendData(method, voucher?.code)}
+                confirming={props.loading}
             />
         </div>
     )

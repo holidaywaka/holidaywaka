@@ -9,7 +9,7 @@ import { ServerError, JsonResponse, MarkupOptions, displayMarkupPercent, Transac
 import dayjs from "dayjs"
 import db from "../repository/transfers.repository.js"
 import { createPayment } from "../../payments/services/createPayment.js"
-import { feeChargeFields, paymentFee } from "../../payments/services/payment-fee.js"
+import { activeRate, transferCharge } from "../services/transfer-pricing.js"
 import { MailKinds, sendTransactionMail } from "../../notifications/services/transaction-mail.js"
 
 dotenv.config()
@@ -106,30 +106,27 @@ export const TransferOfferPricing = async (req, res) => {
         if (response?.result !== null && response.result?.length < 1) return JsonResponse(res, 200, [])
 
         const isNg = IsNaira(req, response3, currency)
+        // USD prices; Nigerian visitors see NGN. The payment fee (1.5%, capped at NGN 1,600) is in the price from the start
+        const pricing = transferCharge({ isNigerian: isNg.status, ngnPerUsd: activeRate(isNg) })
 
         const formatted = formatOfferPricingTransferResponse(response.result)
         const results = formatted.map(ele => {
             const payable = response2 ? displayMarkupPercent(ele.alternative_price, response2.discountValue) : ele.alternative_price
-            // The payment fee is part of the price from the start (1.5%, capped at NGN 1,600)
-            const baseAmount = roundUpAmount(isNg.getRate.value ? payable * Number(isNg.getRate.value) : payable)
-            const fee = paymentFee({ amount: baseAmount, currency: isNg.currency, ngnPerUsd: isNg.getRate.value })
             return {
                 payable: payable,
                 charge: {
-                    currency: isNg.currency,
-                    rate: isNg.getRate.value,
-                    base_amount: baseAmount,
-                    amount: baseAmount + fee.amount,
-                    ...feeChargeFields(fee),
+                    currency: pricing.currency,
+                    rate: pricing.rate,
+                    ...pricing.price(payable).fields,
                 },
                 ...ele,
                 additional_services: ele.additional_services.map(val => {
                     return {
                         ...val,
                         charge: {
-                            currency: isNg.currency,
-                            rate: isNg.getRate.value,
-                            price: roundUpAmount(isNg.getRate.value ? val.price * Number(isNg.getRate.value) : val.price),
+                            currency: pricing.currency,
+                            rate: pricing.rate,
+                            price: pricing.convert(val.price),
                         }
                     }
                 })
@@ -152,7 +149,7 @@ export const ChauffeurServicePrice = async (req, res) => {
 
         const { start_lat, start_lon, place_id, currency } = req.body
         const [response, response2, response3] = await Promise.all([
-            IwayGet(iwayApi.price_rent, `currency=NGN&start_place_point=${start_lat},${start_lon}&place_id=${place_id}&platform=7`),
+            IwayGet(iwayApi.price_rent, `currency=USD&start_place_point=${start_lat},${start_lon}&place_id=${place_id}&platform=7`),
             db.Markups.findOne({ where: { tag: MarkupOptions.airport, status: MainStatusOptions.true } }),
             db.Rates.findOne({ where: { status: MainStatusOptions.true } })
         ])
@@ -163,33 +160,30 @@ export const ChauffeurServicePrice = async (req, res) => {
 
 
         const isNg = IsNaira(req, response3, currency)
+        // USD prices; Nigerian visitors see NGN. The payment fee (1.5%, capped at NGN 1,600) is in the price from the start
+        const pricing = transferCharge({ isNigerian: isNg.status, ngnPerUsd: activeRate(isNg) })
 
         const formatted = formatOfferPricingChauffeurResponse(response.result)
 
         const results = formatted?.map(ele => {
             const payable = response2 ? displayMarkupPercent(ele.alternative_price, response2.discountValue) : ele.alternative_price
-            // The payment fee is part of the price from the start (1.5%, capped at NGN 1,600)
-            const baseAmount = roundUpAmount(isNg.getRate.value ? payable * Number(isNg.getRate.value) : payable)
-            const fee = paymentFee({ amount: baseAmount, currency: isNg.currency, ngnPerUsd: isNg.getRate.value })
             return {
                 payable: payable,
                 charge: {
-                    currency: isNg.currency,
-                    rate: isNg.getRate.value,
-                    base_amount: baseAmount,
-                    amount: baseAmount + fee.amount,
-                    ...feeChargeFields(fee),
-                    price_per_hour: roundUpAmount(isNg.getRate.value ? ele.price_per_hour * Number(isNg.getRate.value) : ele.price_per_hour),
-                    delivery_costs: roundUpAmount(isNg.getRate.value ? ele.delivery_costs * Number(isNg.getRate.value) : ele.delivery_costs),
+                    currency: pricing.currency,
+                    rate: pricing.rate,
+                    ...pricing.price(payable).fields,
+                    price_per_hour: pricing.convert(ele.price_per_hour),
+                    delivery_costs: pricing.convert(ele.delivery_costs),
                 },
                 ...ele,
                 additional_services: ele.additional_services?.map(val => {
                     return {
                         ...val,
                         charge: {
-                            currency: isNg.currency,
-                            rate: isNg.getRate.value,
-                            price: roundUpAmount(isNg.getRate.value ? val.price * Number(isNg.getRate.value) : val.price),
+                            currency: pricing.currency,
+                            rate: pricing.rate,
+                            price: pricing.convert(val.price),
                         }
                     }
                 })
@@ -257,20 +251,18 @@ export const CreateTripOrder = async (req, res) => {
 
         // Markup is our margin; the payment fee (1.5%, capped at NGN 1,600) is part of the price whatever the payment method
         const amount = markup?.id ? displayMarkupPercent(getPrice, markup?.discountValue) : getPrice
-        const ngnPerUsd = Number(isNg.getRate?.value) || 0
-        const serviceAmount = roundUpAmount(isNg.status ? amount * ngnPerUsd : amount)
-        const fee = paymentFee({ amount: serviceAmount, currency: isNg.currency, ngnPerUsd })
+        // Same pricing as the search results, so the visitor is charged what they were shown
+        const pricing = transferCharge({ isNigerian: isNg.status, ngnPerUsd: activeRate(isNg) })
+        const priced = pricing.price(amount)
         const charge = {
-            currency: isNg.currency,
-            base_amount: serviceAmount,
-            amount: serviceAmount + fee.amount,
-            rate: isNg?.getRate.value || 0,
+            currency: pricing.currency,
+            rate: pricing.rate,
+            ...priced.fields,
             markup_value: markup?.id ? markup.discountValue : 0,
             vat: 0,
-            ...feeChargeFields(fee),
         }
         // `amount` is in the supplier currency (USD); the fee is converted back to it
-        const feeInSupplierCurrency = isNg.status && ngnPerUsd > 0 ? fee.amount / ngnPerUsd : fee.amount
+        const feeInSupplierCurrency = pricing.toSupplierCurrency(priced.fee.amount)
 
         // update the transaction fully and update a transfer model at the same time
         await Promise.all([

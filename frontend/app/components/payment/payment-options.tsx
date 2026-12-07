@@ -4,14 +4,27 @@ import { FiCheck, FiLock } from 'react-icons/fi';
 import { PAYMENT_METHODS } from '~/components/payment/enums';
 
 type props = {
-    sendData: (value: string) => void;
+    /** Called on every selection; pages with their own submit button use this */
+    sendData?: (value: string) => void;
+    /**
+     * When given, choosing a method only selects it and a button below starts the reservation,
+     * so a wrong choice can be changed before anything is submitted
+     */
+    onConfirm?: (value: string) => void;
+    confirming?: boolean;
+}
+
+// The button names what happens next for the chosen method
+const CONFIRM_LABELS: Record<string, string> = {
+    [PAYMENT_METHODS.direct_bank_transfer]: 'Reserve and pay by bank transfer',
+    [PAYMENT_METHODS.unified_payment_transfer]: 'Reserve and pay with Unified Payment',
 }
 export default function PaymentOptions(props: props) {
     const [active, setActive] = React.useState('')
 
     function handleSelection(value: string) {
         setActive(value);
-        props.sendData(value);
+        props.sendData?.(value);
     }
 
     const PaymentOptionList = [
@@ -64,6 +77,18 @@ export default function PaymentOptions(props: props) {
                     </button>
                 })}
             </div>
+
+            {props.onConfirm && (
+                <div className="mt-4">
+                    <button
+                        type="button"
+                        disabled={!active || props.confirming}
+                        onClick={() => active && props.onConfirm?.(active)}
+                        className="w-full py-3.5 px-5 rounded-lg bg-primary text-white text-sm font-semibold transition-colors hover:bg-primary/90 cursor-pointer disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-500 outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+                        {props.confirming ? 'Reserving...' : active ? CONFIRM_LABELS[active] ?? 'Continue' : 'Choose a payment method to continue'}
+                    </button>
+                </div>
+            )}
         </div>
     )
 }

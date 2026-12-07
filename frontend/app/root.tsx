@@ -55,6 +55,23 @@ export const links: Route.LinksFunction = () => [
   { rel: "shortcut icon", href: iconImage, type: "image/x-icon" }
 ];
 
+// One SPA build serves both domains, so the chat widget is chosen at runtime by hostname:
+// holidaywaka.com (and www) gets the production widget, dev.holidaywaka.com the dev one, anything else none.
+const WIDGET_LOADER = `(function () {
+  var widgets = {
+    "holidaywaka.com": { src: "//widget.padorix.com/widget.iife.js", id: "ff3e9e1f-f29e-4c6d-818a-5618fa79c6ef" },
+    "www.holidaywaka.com": { src: "//widget.padorix.com/widget.iife.js", id: "ff3e9e1f-f29e-4c6d-818a-5618fa79c6ef" },
+    "dev.holidaywaka.com": { src: "//padorix-main-widget.onrender.com/widget.iife.js", id: "e8fed703-de47-4168-9762-2b190b209c51" }
+  };
+  var w = widgets[window.location.hostname];
+  if (!w) return;
+  var s = document.createElement("script");
+  s.src = w.src;
+  s.setAttribute("data-id", w.id);
+  s.setAttribute("data-display", "floating");
+  document.head.appendChild(s);
+})();`;
+
 const queryClient = new QueryClient();
 
 const theme = createTheme({
@@ -81,7 +98,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <ColorSchemeScript />
           <Meta />
           <Links />
-          <script src="//padorix-main-widget.onrender.com/widget.iife.js" data-id="e8fed703-de47-4168-9762-2b190b209c51" data-display="floating"></script>
+          <script dangerouslySetInnerHTML={{ __html: WIDGET_LOADER }} />
         </head>
         <body className="scrolls body">
           <QueryClientProvider client={queryClient}>

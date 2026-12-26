@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router'
 import Formbutton from '~/components/general/Formbutton'
 import { useIsNavigating } from '~/components/general/NavigationProgress'
 import { modalStyle } from '~/components/utils'
-import { formatMoney, HotelPaymentLabels, humanizeSlug, mealLabel, plural, staySummaryText } from '~/routes/general/hotel-search/hotel-utils'
+import { formatDeadline, formatMoney, HotelPaymentLabels, humanizeSlug, mealLabel, plural, staySummaryText } from '~/routes/general/hotel-search/hotel-utils'
 import type { HotelCancellationPolicy, HotelFilterReference, HotelRate } from '~/routes/general/hotel-search/types'
 import type { hotelPrebookProps, hotelProps } from '~/routes/general/hotel-page/types'
 
@@ -21,7 +21,7 @@ type props = {
     onRefreshRates: () => void;
 }
 
-const formatDate = (value: string | null) => value ? dayjs(value).format('MMM D, YYYY h:mm A') : null;
+const formatDate = (value: string | null) => value ? formatDeadline(value) : null;
 
 function policyText(policy: HotelCancellationPolicy, currency: string) {
     const penalty = policy.amount_show ? `cancellation fee ${formatMoney(policy.amount_show, currency)}` : 'free cancellation';
@@ -116,7 +116,6 @@ export default function HotelPrebookModal(props: props) {
                                 : payment.cancellation_policies.map((policy, index) => (
                                     <div key={index} className="text-zinc-600">{policyText(policy, payment.show_currency)}</div>
                                 ))}
-                            <div className="text-xs text-zinc-400">Times shown in your local time zone</div>
                         </div>
 
                         {(payAtHotelTaxes.length > 0 || rate.deposit || (rate.no_show?.amount ?? 0) > 0) && <div>

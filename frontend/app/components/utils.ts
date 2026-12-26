@@ -93,6 +93,12 @@ export const EXCLUDED_PAGES = [
     '/hotels',
     '/hotel-page',
     '/hotel-search',
+    // Booking and payment steps: never interrupt a guest who is paying or checking a booking
+    '/hotel-checkout',
+    '/hotel-booking',
+    '/manage-booking',
+    '/verify-payment',
+    '/docs',
 ]
 
 export const PickupOptions = {

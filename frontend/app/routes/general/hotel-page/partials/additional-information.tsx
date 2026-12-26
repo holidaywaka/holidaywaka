@@ -54,8 +54,11 @@ function priceText(entry: PolicyEntry) {
     const price = Number(entry.price);
     if (!isSpecified(entry.price) || !Number.isFinite(price)) return null;
     if (price === 0) return 'Free';
-    const unit = entry.price_unit ?? entry.pricing_method;
-    return `${price.toLocaleString()} ${entry.currency ?? ''} ${isSpecified(unit) ? valueText(unit) : ''}`.replace(/\s+/g, ' ').trim();
+    // ETG: pricing_method "percent" means price is a percentage, e.g. a deposit of "20" = 20%, never 20 in a currency
+    const isPercent = entry.pricing_method === 'percent';
+    const unit = entry.price_unit ?? (isPercent ? null : entry.pricing_method);
+    const amount = isPercent ? `${price.toLocaleString()}%` : `${price.toLocaleString()} ${entry.currency ?? ''}`;
+    return `${amount} ${isSpecified(unit) ? valueText(unit) : ''}`.replace(/\s+/g, ' ').trim();
 }
 
 /** ETG entry -> label/value rows, e.g. { territory_type: "on_site", price: "30", ... } -> Location: On-site, Price: 30 GBP per room per night */

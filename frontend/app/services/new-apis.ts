@@ -228,6 +228,8 @@ export const NewApis = {
         admin_unapprove: (id: string) => `hotels/admin/bookings/${id}/unapprove`,
         track_booking: "hotels/bookings/track",
         booking_complaint: "hotels/bookings/track/complaint",
+        test_payment: "hotels/bookings/track/test-payment",
+        test_cancel: "hotels/bookings/track/test-cancel",
         admin_sync: "hotels/admin/sync",
     }
 }

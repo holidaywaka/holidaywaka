@@ -81,11 +81,49 @@ export function staySummaryText(stay: Pick<HotelStay, "checkin" | "checkout" | "
     return `${plural(stay.guests.length, "room")} for ${plural(guestsCount(stay.guests), "guest")} | ${plural(nights, "night")}`;
 }
 
-/** Free cancellation deadlines are UTC; shown in the visitor's local time */
+/** "UTC+1", "UTC-4", "UTC+5:30", "UTC+0" for the visitor's offset at that moment */
+function utcOffsetLabel(date: dayjs.Dayjs) {
+    const minutes = date.utcOffset();
+    if (minutes === 0) return "UTC+0";
+    const abs = Math.abs(minutes);
+    const hours = Math.floor(abs / 60);
+    const rest = abs % 60;
+    return `UTC${minutes > 0 ? "+" : "-"}${hours}${rest ? `:${String(rest).padStart(2, "0")}` : ""}`;
+}
+
+/** Zone abbreviation, e.g. WAT, CET, EST. Built from the long name when the browser only knows "GMT+1" */
+function zoneAbbreviation(date: Date) {
+    try {
+        const part = (style: "short" | "long") => new Intl.DateTimeFormat("en-US", { timeZoneName: style }).formatToParts(date).find((item) => item.type === "timeZoneName")?.value ?? "";
+        const short = part("short");
+        if (short && !/^(GMT|UTC)/.test(short)) return short;
+        const long = part("long");
+        if (!long || /^(GMT|UTC)|Universal/.test(long)) return null;
+        // "West Africa Standard Time" -> WAT, "Central European Summer Time" -> CEST
+        return long.split(/\s+/).filter((word) => word !== "Standard").map((word) => word[0]).join("").toUpperCase();
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Cancellation deadlines (ETG UTC) in the visitor's local time, always with the zone, at every step:
+ * "13 Feb 2027, 01:00 (WAT, UTC+1)"
+ */
+export function formatDeadline(value: string | null | undefined) {
+    if (!value) return "";
+    const date = dayjs(value);
+    if (!date.isValid()) return "";
+    const offset = utcOffsetLabel(date);
+    const zone = zoneAbbreviation(date.toDate());
+    return `${date.format("D MMM YYYY, HH:mm")} (${zone && zone !== offset ? `${zone}, ` : ""}${offset})`;
+}
+
+/** Free cancellation deadlines are UTC; shown in the visitor's local time with the zone */
 export function freeCancellationText(payment: Pick<HotelRatePayment, "free_cancellation_before">) {
     const before = payment.free_cancellation_before;
     if (!before || dayjs(before).isBefore(dayjs())) return null;
-    return `Free cancellation before ${dayjs(before).format("MMM D, YYYY h:mm A")}`;
+    return `Free cancellation until ${formatDeadline(before)}`;
 }
 
 // ------------------------------------------------------------------ URL <-> stay

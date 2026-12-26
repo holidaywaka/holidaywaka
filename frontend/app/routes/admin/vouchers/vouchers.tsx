@@ -8,6 +8,7 @@ import NavLinks from '~/components/admin/NavLinks'
 import { drawerStyle, modalStyle } from '~/components/utils'
 import { getAlert } from '~/services/get-alert'
 import { createResponse, NewApis } from '~/services/new-apis'
+import { confirmAction } from '~/components/general/confirm-dialog'
 
 export function meta() {
     return [{ title: 'Vouchers' }]
@@ -113,7 +114,7 @@ export default function Vouchers() {
                                                 <button type="button" onClick={() => setLogsFor(voucher)} className="h-8 px-2 rounded-md border border-slate-300 text-xs cursor-pointer">Usage</button>
                                                 <button type="button" onClick={() => setEditing(voucher)} className="h-8 px-2 rounded-md border border-slate-300 text-xs cursor-pointer">Edit</button>
                                                 <button type="button" onClick={() => toggle.mutate(voucher)} className="h-8 px-2 rounded-md border border-slate-300 text-xs cursor-pointer">{voucher.status === 'true' ? 'Deactivate' : 'Activate'}</button>
-                                                <button type="button" onClick={() => { if (window.confirm(`Delete voucher ${voucher.code}? Past orders keep their discount.`)) remove.mutate(voucher.id) }} className="h-8 px-2 rounded-md border border-red-200 text-red-700 text-xs cursor-pointer">Delete</button>
+                                                <button type="button" onClick={async () => { if (await confirmAction({ title: `Delete voucher ${voucher.code}?`, message: 'Past orders keep their discount.', confirmLabel: 'Delete', tone: 'danger' })) remove.mutate(voucher.id) }} className="h-8 px-2 rounded-md border border-red-200 text-red-700 text-xs cursor-pointer">Delete</button>
                                             </div>
                                         </td>
                                     </tr>

@@ -6,6 +6,7 @@ import { BsX } from "react-icons/bs"
 import { useState } from "react"
 import { getAlert } from "~/services/get-alert"
 import Formbutton from "~/components/general/Formbutton"
+import { confirmAction } from '~/components/general/confirm-dialog'
 
 type ComponentProps = {
     images: imageProps[]
@@ -53,9 +54,9 @@ export default function FileUploader({ images, setImages, error, title, removeIm
     }
 
 
-    function clearAllAction() {
+    async function clearAllAction() {
         // Saved images are deleted from the server immediately, not on submit
-        if (images.some(ele => ele.img?.startsWith("http")) && !window.confirm("Delete all saved images now? This cannot be undone.")) return
+        if (images.some(ele => ele.img?.startsWith("http")) && !(await confirmAction({ title: 'Delete all images?', message: 'Saved images are deleted now. This cannot be undone.', confirmLabel: 'Delete all', tone: 'danger' }))) return
         setImages([])
         // send to backend only images with http attached
         const values: string[] = []
@@ -65,8 +66,8 @@ export default function FileUploader({ images, setImages, error, title, removeIm
         removeAllImages(values)
     }
 
-    function HandleRemoval(values: string) {
-        if (values?.startsWith("http") && !window.confirm("Delete this saved image now? This cannot be undone.")) return
+    async function HandleRemoval(values: string) {
+        if (values?.startsWith("http") && !(await confirmAction({ title: 'Delete this image?', message: 'The saved image is deleted now. This cannot be undone.', confirmLabel: 'Delete', tone: 'danger' }))) return
         if (values?.startsWith("blob:")) URL.revokeObjectURL(values)
         setImages(images.filter(ele => ele.img !== values))
         if (values?.startsWith("http")) return removeImage(values)

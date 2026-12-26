@@ -86,7 +86,7 @@ export type hotelPrebookProps = {
     amount: number;
     /** Room price before the payment fee (null on older prebooks) */
     room_amount?: number | null;
-    payment_fee?: { percent: number; cap: number | null; amount: number } | null;
+    payment_fee?: { percent: number; cap: number | null; cap_ngn?: number; amount: number } | null;
     currency: string;
     checkin: string;
     checkout: string;
@@ -118,6 +118,8 @@ export type hotelBookingTransaction = {
     currency: string;
     payment_url: string | null;
     upload_url: string | null;
+    /** Admin only: the bank-transfer slip the guest uploaded */
+    proof_url?: string | null;
 }
 
 export type hotelBookingCancellation = {
@@ -162,6 +164,8 @@ export type hotelBookingProps = {
     confirmed_at: string | null;
     cancelled_at: string | null;
     created_at: string;
+    /** ETG sandbox only: guest can confirm a test payment and cancel */
+    test_mode?: boolean;
     transaction: hotelBookingTransaction | null;
 }
 

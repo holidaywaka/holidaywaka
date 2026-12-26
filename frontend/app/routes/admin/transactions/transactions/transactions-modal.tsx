@@ -11,6 +11,7 @@ import type { TransactionProps } from "global";
 import GetStatus from "~/components/admin/GetStatus";
 import Marker from "~/components/pageComponent/Marker";
 import { humanDateTimeFormat } from "~/components/utils";
+import PaymentSlip from '~/components/admin/payment-slip'
 
 
 // export default function TransactionsModal({ single }: props) {
@@ -83,7 +84,7 @@ export default function TransactionsModal(props: props) {
                             ? <div className="size-fit ml-auto"> <GetStatus status={getValue || ''} /> </div>
                             : getValue?.split("_")?.join(" ")
 
-                    const excludes = (!item?.toLowerCase()?.endsWith('id')) && !['charge', 'updatedat', 'gatewayresponse'].includes(item?.toLowerCase()) && (getValue !== "null")
+                    const excludes = (!item?.toLowerCase()?.endsWith('id')) && !['charge', 'updatedat', 'gatewayresponse', 'image'].includes(item?.toLowerCase()) && (getValue !== "null")
                     if (excludes) return (
                         <div key={idx} className="grid grid-cols-8 wrap-break-word">
                             <div className="col-span-3 capitalize text-gray-500">{item?.split("_")?.join(" ")}</div>
@@ -91,6 +92,7 @@ export default function TransactionsModal(props: props) {
                         </div>
                     )
                 })}
+                {props.data?.paymentType === 'DIRECT_BANK_TRANSFER' && <PaymentSlip url={props.data?.image} />}
                 <Marker title="Charge" />
                 {Object.keys(props.data.charge || {}).map((item, idx) => {
                     const rawValue = Object.values(props.data.charge || {})[idx]

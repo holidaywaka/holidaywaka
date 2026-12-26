@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import Skeleton from 'react-loading-skeleton'
 import { createResponse, NewApis } from '~/services/new-apis'
@@ -12,6 +12,7 @@ export function meta() {
 
 export default function HotelBookingPage() {
     const { id = '' } = useParams()
+    const queryClient = useQueryClient()
 
     const { data, isLoading, isError, error } = useQuery<hotelBookingProps>({
         queryKey: ['hotel-booking', id],
@@ -33,7 +34,7 @@ export default function HotelBookingPage() {
 
     return (
         <div className="w-[95%] max-w-4xl mx-auto py-6 space-y-4">
-            <HotelBookingDetails data={data} />
+            <HotelBookingDetails data={data} onChange={(booking) => queryClient.setQueryData(['hotel-booking', id], booking)} />
             <div className="text-sm text-zinc-600 text-center">
                 Problem with this booking? <Link to={`/manage-booking?reference=${encodeURIComponent(data.reference)}`} className="font-semibold text-primary underline underline-offset-2">Contact us about it</Link>
             </div>

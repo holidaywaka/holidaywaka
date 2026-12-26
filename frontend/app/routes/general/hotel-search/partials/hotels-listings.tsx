@@ -43,37 +43,36 @@ export default function HotelListings(props: props) {
                             <span>{hotel.address}</span>
                         </div>}
                     </div>
-                    <div className="flex flex-col items-end gap-1.5 ml-auto">
-                        {facilities.length > 0 && <div className="flex items-center gap-2 text-zinc-700">
-                            {facilities.map((value) => {
-                                const Icon = serpFilterIcons[value];
-                                return <span key={value} title={amenityLabel(value)} aria-label={amenityLabel(value)}><Icon className="size-4.5" /></span>
-                            })}
-                            {hotel.serp_filters.length > facilities.length && <span className="text-xs text-zinc-500">+{hotel.serp_filters.length - facilities.length}</span>}
-                        </div>}
-                        <div className="text-xs text-zinc-500">{plural(hotel.rates_count, 'room option')}</div>
-                    </div>
+                    {facilities.length > 0 && <div className="flex items-center gap-2 text-zinc-500 ml-auto pt-0.5">
+                        {facilities.map((value) => {
+                            const Icon = serpFilterIcons[value];
+                            return <span key={value} title={amenityLabel(value)} aria-label={amenityLabel(value)}><Icon className="size-4.5" /></span>
+                        })}
+                        {hotel.serp_filters.length > facilities.length && <span className="text-xs">+{hotel.serp_filters.length - facilities.length}</span>}
+                    </div>}
                 </div>
 
                 {cheapest && (
-                    <div className="mt-auto rounded-lg bg-slate-50 p-3 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] gap-x-5 gap-y-3 items-start">
+                    <div className="mt-auto rounded-lg bg-slate-50 p-3 space-y-3">
                         <div className="min-w-0">
-                            <div className="text-[11px] uppercase tracking-wide text-zinc-500">Cheapest room</div>
-                            <div className="font-semibold text-zinc-900 leading-snug">{cheapest.room_name ?? 'Room'}</div>
+                            <div className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">Cheapest room</div>
+                            <div className="font-semibold text-zinc-900 leading-snug line-clamp-2" title={cheapest.room_name ?? undefined}>{cheapest.room_name ?? 'Room'}</div>
                         </div>
-                        <RateConditions rate={cheapest} />
-                        <div className="sm:text-right sm:row-start-1 sm:col-start-2 lg:col-start-3">
-                            <div className="text-[11px] text-zinc-500">from</div>
-                            <div className="text-2xl font-bold text-zinc-900 tabular-nums leading-tight">{formatMoney(hotel.min_price, hotel.currency)}</div>
-                            <div className="text-xs text-zinc-600">for {plural(nights, 'night')} for {plural(guests, 'guest')}</div>
-                            {nights > 1 && <div className="text-xs text-zinc-500 tabular-nums">{formatMoney(hotel.min_price / nights, hotel.currency)} / night</div>}
+                        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+                            <RateConditions rate={cheapest} />
+                            <div className="ml-auto text-right">
+                                <div className="text-[11px] text-zinc-500">from</div>
+                                <div className="text-2xl font-bold text-zinc-900 tabular-nums leading-tight whitespace-nowrap">{formatMoney(hotel.min_price, hotel.currency)}</div>
+                                <div className="text-xs text-zinc-600 whitespace-nowrap">{plural(nights, 'night')}, {plural(guests, 'guest')}{nights > 1 && <span className="text-zinc-500 tabular-nums"> · {formatMoney(hotel.min_price / nights, hotel.currency)} / night</span>}</div>
+                            </div>
                         </div>
                     </div>
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-xs text-zinc-500">
-                        {hotel.has_free_cancellation && !freeCancellationText(cheapest?.payment ?? { free_cancellation_before: null }) && 'Other room options offer free cancellation'}
+                    <div className="text-xs text-zinc-500 space-y-0.5">
+                        <div className="font-medium text-zinc-700">{plural(hotel.rates_count, 'room option')}</div>
+                        {hotel.has_free_cancellation && !freeCancellationText(cheapest?.payment ?? { free_cancellation_before: null }) && <div>Other room options offer free cancellation</div>}
                     </div>
                     <Linked to={link} className={`inline-flex items-center justify-center gap-2 h-11 px-6 rounded-lg bg-primary text-white font-semibold hover:bg-primary/90 active:scale-95 transition-all ${opening ? 'pointer-events-none opacity-80' : ''}`}>
                         {opening && <ButtonSpinner />} {opening ? 'Opening...' : 'Show rooms'}
@@ -89,13 +88,13 @@ function RateConditions({ rate }: { rate: HotelSearchHotel['rates'][number] }) {
     const freeCancellation = Boolean(freeCancellationText(rate.payment));
     const payAtHotel = rate.payment.type === 'hotel';
     const item = (good: boolean, Icon: React.ComponentType<{ className?: string }>, text: string) => (
-        <div className={`flex items-center gap-2 ${good ? 'text-green-700' : 'text-zinc-700'}`}>
+        <span className={`inline-flex items-center gap-1.5 whitespace-nowrap ${good ? 'text-green-700' : 'text-zinc-600'}`}>
             <Icon className="shrink-0 size-4" />
-            <span>{text}</span>
-        </div>
+            {text}
+        </span>
     );
     return (
-        <div className="space-y-1 text-sm">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
             {item(hasMeal, hasMeal ? MdRestaurant : MdNoMeals, hasMeal ? HotelMealLabels[rate.meal.category]?.label ?? 'Meals included' : 'No meals')}
             {item(freeCancellation, freeCancellation ? MdEventAvailable : MdEventBusy, freeCancellation ? 'Free cancellation' : 'No free cancellation')}
             {item(false, payAtHotel ? MdStorefront : MdCreditCard, payAtHotel ? 'Pay at the hotel' : 'Pay online')}

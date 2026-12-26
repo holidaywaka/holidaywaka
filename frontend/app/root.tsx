@@ -23,6 +23,7 @@ import LoadingIndicator from "./components/general/LoadingIndicator";
 import { Suspense } from "react";
 import { seo } from "./services/seo";
 import NavigationProgress from "./components/general/NavigationProgress";
+import { ConfirmHost } from '~/components/general/confirm-dialog'
 
 // Site-wide defaults: baked into the SPA's index.html (what link-preview bots read) and used by routes without their own meta
 export function meta() {
@@ -106,6 +107,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <div className="text-primary bg-background">
                 {children}
               </div>
+              <ConfirmHost />
             </MantineProvider>
           </QueryClientProvider>
           <ScrollRestoration />

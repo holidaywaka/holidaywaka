@@ -10,7 +10,7 @@ import PaymentOptions from '~/components/payment/payment-options'
 import VoucherInput, { type VoucherPreview } from '~/components/payment/voucher-input'
 import { PAYMENT_METHODS } from '~/components/payment/enums'
 import { createResponse, NewApis } from '~/services/new-apis'
-import { formatMoney, hotelPageLink, humanizeSlug, mealLabel, plural } from '~/routes/general/hotel-search/hotel-utils'
+import { formatDeadline, formatMoney, hotelPageLink, humanizeSlug, mealLabel, plural } from '~/routes/general/hotel-search/hotel-utils'
 import type { hotelPrebookProps, hotelProps } from '~/routes/general/hotel-page/types'
 import { privatePage } from '~/services/seo'
 import { ButtonSpinner } from '~/components/general/NavigationProgress'
@@ -25,6 +25,14 @@ type RoomGuests = { adults: GuestName[]; children: GuestName[] }
 const emptyName = (): GuestName => ({ first_name: '', last_name: '' })
 // Letters (any script), spaces and '-,.’ only — the supplier rejects anything else
 const NAME_PATTERN = /^[\p{L}\s'\-,.’]{1,50}$/u
+
+/** "1.5%, capped at ₦1,600 ≈ $1.00": the fee is 1.5% up to a ₦1,600 cap, the dollar cap at the day's rate */
+function feeLabel(fee: { percent: number; cap: number | null; cap_ngn?: number; amount: number } | null | undefined, currency: string) {
+    if (!fee) return ''
+    const capNgn = fee.cap_ngn ?? 1600
+    const capText = currency === 'NGN' ? formatMoney(capNgn, 'NGN') : `${formatMoney(capNgn, 'NGN')} ≈ ${formatMoney(fee.cap ?? 0, currency)}`
+    return `${fee.percent}%, capped at ${capText}`
+}
 
 function useCountdown(until?: string) {
     const [now, setNow] = React.useState(() => Date.now())
@@ -297,7 +305,7 @@ export default function HotelCheckout() {
                                 <div className={`flex items-center gap-2 ${rate.meal.category !== 'no_meal' ? 'text-green-700' : 'text-zinc-700'}`}><MdRestaurant className="shrink-0 size-4" />{mealLabel(rate.meal)}</div>
                                 <div className={`flex items-start gap-2 ${freeUntil ? 'text-green-700' : 'text-zinc-700'}`}>
                                     {freeUntil ? <MdEventAvailable className="shrink-0 mt-0.5 size-4" /> : <MdEventBusy className="shrink-0 mt-0.5 size-4" />}
-                                    <span>{freeUntil ? `Free cancellation until ${dayjs(freeUntil).format('D MMM YYYY, h:mm A')}` : 'Non-refundable: a cancellation fee applies'}</span>
+                                    <span>{freeUntil ? `Free cancellation until ${formatDeadline(freeUntil)}` : 'Non-refundable: a cancellation fee applies'}</span>
                                 </div>
                             </div>
                         </div>
@@ -306,7 +314,7 @@ export default function HotelCheckout() {
                     <div className="bg-white rounded-xl border border-slate-200/70 p-4 text-sm space-y-2">
                         <div className="flex justify-between"><span className="text-zinc-600">Room for {plural(nights, 'night')}</span><span className="tabular-nums">{formatMoney(roomAmount, data.currency)}</span></div>
                         {voucher && <div className="flex justify-between text-green-700"><span>Voucher {voucher.code}</span><span className="tabular-nums">- {formatMoney(voucher.discount, voucher.currency)}</span></div>}
-                        {fee > 0 && <div className="flex justify-between"><span className="text-zinc-600">Payment fee ({data.payment_fee?.percent}%)</span><span className="tabular-nums">{formatMoney(fee, data.currency)}</span></div>}
+                        {fee > 0 && <div className="flex justify-between"><span className="text-zinc-600">Payment fee ({feeLabel(data.payment_fee, data.currency)})</span><span className="tabular-nums">{formatMoney(fee, data.currency)}</span></div>}
                         <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold"><span>Total to pay now</span><span className="tabular-nums">{formatMoney(payable, data.currency)}</span></div>
                         {data.price_changed && <div className="text-xs text-amber-700">The price changed when we confirmed availability; this is the updated total.</div>}
                         {hotelTaxes.length > 0 && (

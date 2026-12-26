@@ -3,7 +3,7 @@ import { useForm } from '@mantine/form'
 import type { bankProps, TransactionProps } from 'global'
 import React from 'react'
 import { FaCopy } from 'react-icons/fa6'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import SingleFileUpload from '~/components/admin/SingleFileUpload'
 import Formbutton from '~/components/general/Formbutton'
 import { useIsNavigating } from '~/components/general/NavigationProgress'
@@ -59,6 +59,26 @@ export default function UploadPayment() {
         endpoint: `${NewApis.transactions.transaction}/${searchParams.get("transaction_id")}/${searchParams.get("transaction_type")}`
     })
 
+    // The booking may be priced in USD; our bank account takes naira, at the rate locked when the booking was made
+    const charge = data?.transaction?.charge
+    const rawCurrency = String(charge?.currency || 'NGN').toUpperCase()
+    const currency = rawCurrency === 'NG' ? 'NGN' : rawCurrency
+    const isNaira = currency === 'NGN'
+    const amount = Number(charge?.amount) || 0
+    const rate = Number(charge?.rate) || 0
+    // A rate of 1 is the "no exchange rate" fallback: never show a dollar figure as naira
+    const hasRate = !isNaira && rate > 1
+    const ngnAmount = isNaira ? amount : hasRate ? Math.ceil(amount * rate) : null
+    const naira = (value: number) => `${ClientNaira}${value.toLocaleString('en-US')}`
+    const bookingTotal = (() => {
+        try {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 2 }).format(amount)
+        } catch {
+            return `${currency} ${amount.toLocaleString('en-US', { maximumFractionDigits: 2 })}`
+        }
+    })()
+    const toTransfer = ngnAmount !== null ? naira(ngnAmount) : bookingTotal
+
     if (isError) return (
         <div className='min-h-screen py-10'>
             <div className="mx-auto bg-white px-5 py-10 rounded-xl max-w-3xl">
@@ -81,8 +101,22 @@ export default function UploadPayment() {
             <div className="mx-auto bg-white p-5 rounded-xl max-w-3xl">
                 <div>
                     <form onSubmit={form.onSubmit(HandleSubmission)} className="text-sm">
-                        <div className="text-primary font-bold text-3xl text-center">{ClientNaira}{Number(data?.transaction?.charge?.amount)?.toLocaleString()}</div>
-                        <div className="">Kindly make a transfer of the sum of <span className="text-blue-700 font-bold">{ClientNaira}{Number(data?.transaction?.charge?.amount)?.toLocaleString()}</span> into the designated official account </div>
+                        <div className="text-primary font-bold text-3xl text-center">{toTransfer}</div>
+                        {hasRate && (
+                            <div className="text-center text-zinc-600 mt-1">
+                                Booking total <span className="font-bold text-zinc-900">{bookingTotal} ({currency})</span> at {naira(rate)} per 1 {currency}
+                            </div>
+                        )}
+                        {!isNaira && !hasRate && (
+                            <div className="text-center text-amber-800 mt-1">This booking is priced in {currency}. Please contact us for the naira amount before you transfer.</div>
+                        )}
+                        <div className="mt-3">Kindly make a transfer of the sum of <span className="text-blue-700 font-bold">{toTransfer}</span>{ngnAmount !== null && ' (Nigerian naira)'}{hasRate && <> for your {bookingTotal} booking</>} into the designated official account </div>
+                        {data?.transaction?.hotelBookingId && (
+                            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 p-3">
+                                <span>Your room is reserved. Track it, and see when the hotel confirms it, on your booking page.</span>
+                                <Link to={`/hotel-booking/${data.transaction.hotelBookingId}`} className="font-semibold text-primary underline underline-offset-2">View your booking</Link>
+                            </div>
+                        )}
                         <div className="my-5 bg-slate-100 p-3 rounded-md">
                             <div className="border-b border-slate-300 py-2">
                                 <div className="">Account Name</div>

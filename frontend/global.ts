@@ -423,6 +423,8 @@ export interface SocialsProps {
 }
 
 export interface TransactionProps {
+  /** Set on hotel payments: the booking this transaction pays for */
+  "hotelBookingId"?: string | null
   "id"?: string
   "declineReason"?: string
   /** Exact status JSON from Unified Payment (empty array when none) */

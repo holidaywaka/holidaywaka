@@ -10,7 +10,7 @@ import HotelImage from '~/components/hotels-components/hotel-image'
 import HotelPrebookModal from '~/routes/general/hotel-page/partials/hotel-prebook-modal'
 import { createResponse, NewApis } from '~/services/new-apis'
 import { roomAmenityIcons } from '~/routes/general/hotel-search/hotel-constants'
-import { formatMoney, HotelMealLabels, HotelPaymentLabels, humanizeSlug, mealLabel, plural, stayPayload } from '~/routes/general/hotel-search/hotel-utils'
+import { formatDeadline, formatMoney, HotelMealLabels, HotelPaymentLabels, humanizeSlug, mealLabel, plural, stayPayload } from '~/routes/general/hotel-search/hotel-utils'
 import type { HotelFilterReference, HotelMealCategory, HotelRate, HotelStay } from '~/routes/general/hotel-search/types'
 import type { hotelPrebookProps, hotelProps, hotelRatesProps, hotelRoomGroupProps } from '~/routes/general/hotel-page/types'
 import { useViewerCountry } from '~/routes/general/hotel-search/use-viewer-country'
@@ -321,7 +321,7 @@ function RateRow({ rate, nights, striped, reference, onReserve, reserving }: Rat
             {cell('Cancellation', <div className={`flex items-start gap-1.5 ${free ? 'text-green-700' : 'text-zinc-700'}`}>
                 {free ? <MdEventAvailable className="shrink-0 mt-0.5" /> : <MdEventBusy className="shrink-0 mt-0.5" />}
                 <span>{free
-                    ? <>Free cancellation<span className="block text-xs text-zinc-500">until {dayjs(payment.free_cancellation_before).format('D MMM YYYY, h:mm A')}</span></>
+                    ? <>Free cancellation<span className="block text-xs text-zinc-500">until {formatDeadline(payment.free_cancellation_before)}</span></>
                     : 'No free cancellation'}</span>
             </div>)}
 

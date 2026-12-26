@@ -2,16 +2,17 @@ import React from 'react'
 import dayjs from 'dayjs'
 import { Link } from 'react-router'
 import { MdBed, MdCheckCircle, MdDownload, MdErrorOutline, MdEventAvailable, MdEventBusy, MdHourglassTop, MdRestaurant } from 'react-icons/md'
-import { downloadFile, NewApis } from '~/services/new-apis'
-import { formatMoney, plural } from '~/routes/general/hotel-search/hotel-utils'
+import { createResponse, downloadFile, NewApis } from '~/services/new-apis'
+import { formatDeadline, formatMoney, hotelPageLink, plural } from '~/routes/general/hotel-search/hotel-utils'
 import type { hotelBookingProps, hotelBookingStatus } from '~/routes/general/hotel-page/types'
+import { confirmAction } from '~/components/general/confirm-dialog'
 
 export const STATUS_VIEW: Record<hotelBookingStatus, { label: string; tone: string; icon: React.ComponentType<{ className?: string }>; text: string }> = {
     awaiting_payment: { label: 'Awaiting payment', tone: 'bg-amber-50 border-amber-200 text-amber-900', icon: MdHourglassTop, text: "Your room is reserved for checkout. We'll confirm it with the hotel as soon as your payment is received." },
     payment_declined: { label: 'Payment declined', tone: 'bg-red-50 border-red-200 text-red-900', icon: MdErrorOutline, text: 'Your payment did not go through, so the room was not booked. Please search again and choose another payment method.' },
     booking: { label: 'Confirming with the hotel', tone: 'bg-blue-50 border-blue-200 text-blue-900', icon: MdHourglassTop, text: 'Payment received. We are confirming your room with the hotel; this usually takes under a minute.' },
     confirmed: { label: 'Booking confirmed', tone: 'bg-green-50 border-green-200 text-green-900', icon: MdCheckCircle, text: 'Your booking is confirmed. Download your voucher and show it at check-in with the lead guest\'s passport.' },
-    failed: { label: 'Not confirmed', tone: 'bg-red-50 border-red-200 text-red-900', icon: MdErrorOutline, text: 'The hotel could not confirm this room. Our team has been alerted and will contact you about an alternative or a full refund.' },
+    failed: { label: 'Not confirmed', tone: 'bg-red-50 border-red-200 text-red-900', icon: MdErrorOutline, text: 'The hotel could not confirm this room, so you have not been booked. Your payment will be refunded in full. Please search again to choose another room.' },
     needs_attention: { label: 'Under review', tone: 'bg-amber-50 border-amber-200 text-amber-900', icon: MdHourglassTop, text: 'Your payment was received, but the hotel changed its price or availability. Our team is reviewing it and will contact you shortly.' },
     cancelled: { label: 'Cancelled', tone: 'bg-slate-100 border-slate-200 text-zinc-800', icon: MdEventBusy, text: 'This booking has been cancelled. Any refund due will be processed to your original payment method.' },
 }
@@ -19,9 +20,43 @@ export const STATUS_VIEW: Record<hotelBookingStatus, { label: string; tone: stri
 export const PENDING_STATUSES: hotelBookingStatus[] = ['awaiting_payment', 'booking']
 
 /** Status banner, stay, guests and payment of a hotel booking (booking page and "Manage booking") */
-export default function HotelBookingDetails({ data, headingLevel = 'h1' }: { data: hotelBookingProps; headingLevel?: 'h1' | 'h2' }) {
+type props = {
+    data: hotelBookingProps;
+    headingLevel?: 'h1' | 'h2';
+    /** Called with the updated booking after a sandbox test action */
+    onChange?: (booking: hotelBookingProps) => void;
+}
+
+/** A new search for the same stay, while the dates are still ahead */
+function searchAgainLink(data: hotelBookingProps) {
+    const checkin = dayjs(data.checkin)
+    if (!checkin.isValid() || checkin.isBefore(dayjs(), 'day')) return '/hotels'
+    return hotelPageLink(data.hid, { checkin: checkin.format('YYYY-MM-DD'), checkout: dayjs(data.checkout).format('YYYY-MM-DD'), residency: data.residency, guests: data.guests })
+}
+
+export default function HotelBookingDetails({ data, headingLevel = 'h1', onChange }: props) {
     const [downloading, setDownloading] = React.useState(false)
     const [downloadError, setDownloadError] = React.useState('')
+    const [testAction, setTestAction] = React.useState<'pay' | 'cancel' | null>(null)
+
+    /** Sandbox test mode only: the server refuses these outside the ETG sandbox */
+    async function runTest(action: 'pay' | 'cancel') {
+        if (action === 'cancel' && !(await confirmAction({ title: 'Cancel this booking?', message: 'The booking is cancelled with the hotel. Supplier cancellation penalties apply as shown.', confirmLabel: 'Cancel booking', cancelLabel: 'Keep booking', tone: 'danger' }))) return
+        setTestAction(action)
+        setDownloadError('')
+        try {
+            const booking = await createResponse({
+                endpoint: action === 'pay' ? NewApis.hotels.test_payment : NewApis.hotels.test_cancel,
+                method: 'POST',
+                data: { reference: data.reference, email: data.contact.email },
+            }) as hotelBookingProps
+            onChange?.(booking)
+        } catch (err) {
+            setDownloadError((err as Error).message)
+        } finally {
+            setTestAction(null)
+        }
+    }
 
     async function voucher() {
         setDownloading(true)
@@ -66,6 +101,19 @@ export default function HotelBookingDetails({ data, headingLevel = 'h1' }: { dat
                     {data.status === 'awaiting_payment' && transaction?.upload_url && (
                         <Link to={transaction.upload_url} className="inline-flex items-center h-11 px-5 rounded-lg bg-primary text-white font-semibold">Upload payment slip</Link>
                     )}
+                    {['failed', 'payment_declined'].includes(data.status) && (
+                        <Link to={searchAgainLink(data)} className="inline-flex items-center h-11 px-5 rounded-lg bg-primary text-white font-semibold">Search again</Link>
+                    )}
+                    {data.test_mode && data.status === 'awaiting_payment' && (
+                        <button type="button" onClick={() => runTest('pay')} disabled={testAction !== null} className="inline-flex items-center h-11 px-5 rounded-lg border-2 border-dashed border-current font-semibold cursor-pointer disabled:opacity-60">
+                            {testAction === 'pay' ? 'Confirming...' : 'Confirm test payment (sandbox)'}
+                        </button>
+                    )}
+                    {data.test_mode && data.status === 'confirmed' && (
+                        <button type="button" onClick={() => runTest('cancel')} disabled={testAction !== null} className="inline-flex items-center h-11 px-5 rounded-lg border-2 border-dashed border-current font-semibold cursor-pointer disabled:opacity-60">
+                            {testAction === 'cancel' ? 'Cancelling...' : 'Cancel booking (sandbox)'}
+                        </button>
+                    )}
                 </div>
                 {downloadError && <div className="mt-2 text-sm text-red-700">{downloadError}</div>}
             </div>
@@ -83,7 +131,7 @@ export default function HotelBookingDetails({ data, headingLevel = 'h1' }: { dat
                     {data.meal && <div className="flex items-center gap-2"><MdRestaurant className="shrink-0" />{data.meal}</div>}
                     <div className="flex items-start gap-2">
                         {data.free_cancellation_before ? <MdEventAvailable className="shrink-0 mt-0.5 text-green-700" /> : <MdEventBusy className="shrink-0 mt-0.5" />}
-                        <span>{data.free_cancellation_before ? `Free cancellation until ${dayjs(data.free_cancellation_before).format('D MMM YYYY, h:mm A')}` : 'Non-refundable'}</span>
+                        <span>{data.free_cancellation_before ? `Free cancellation until ${formatDeadline(data.free_cancellation_before)}` : 'Non-refundable'}</span>
                     </div>
                 </section>
 

@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router'
 import { FiAlertCircle, FiCheckCircle, FiMail, FiSearch, FiSend } from 'react-icons/fi'
 import { createResponse, NewApis } from '~/services/new-apis'
 import type { hotelBookingProps } from '~/routes/general/hotel-page/types'
-import HotelBookingDetails from '~/routes/general/hotel-booking/booking-details'
+import HotelBookingDetails, { PENDING_STATUSES } from '~/routes/general/hotel-booking/booking-details'
 import { privatePage } from '~/services/seo'
 
 export function meta() {
@@ -33,6 +33,22 @@ export default function ManageBookingPage() {
         mutationFn: (values: { reference: string; email: string }) => createResponse({ endpoint: NewApis.hotels.track_booking, method: 'POST', data: values }) as Promise<hotelBookingProps>,
         onSuccess: (booking, values) => setFound({ booking, ...values }),
     })
+
+    // Follow the booking while payment or the hotel confirmation is in progress (as the booking page does)
+    const pending = Boolean(found && PENDING_STATUSES.includes(found.booking.status))
+    React.useEffect(() => {
+        if (!pending || !found) return
+        const { reference: ref, email: mail } = found
+        const timer = window.setInterval(async () => {
+            try {
+                const booking = await createResponse({ endpoint: NewApis.hotels.track_booking, method: 'POST', data: { reference: ref, email: mail } }) as hotelBookingProps
+                setFound((prev) => prev && prev.reference === ref ? { ...prev, booking } : prev)
+            } catch {
+                // Keep the last known state; the next tick retries
+            }
+        }, 5000)
+        return () => window.clearInterval(timer)
+    }, [pending, found?.reference, found?.email])
 
     function submit(event: React.FormEvent) {
         event.preventDefault()
@@ -70,7 +86,7 @@ export default function ManageBookingPage() {
 
                 {found && (
                     <>
-                        <HotelBookingDetails data={found.booking} headingLevel="h2" />
+                        <HotelBookingDetails data={found.booking} headingLevel="h2" onChange={(booking) => setFound((prev) => prev && { ...prev, booking })} />
                         <ComplaintForm reference={found.reference} email={found.email} bookingReference={found.booking.reference} />
                     </>
                 )}

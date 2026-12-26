@@ -10,8 +10,10 @@ import NavLinks from '~/components/admin/NavLinks'
 import { drawerStyle } from '~/components/utils'
 import { getAlert } from '~/services/get-alert'
 import { createResponse, downloadFile, NewApis } from '~/services/new-apis'
-import { formatMoney, plural } from '~/routes/general/hotel-search/hotel-utils'
+import { formatDeadline, formatMoney, plural } from '~/routes/general/hotel-search/hotel-utils'
 import type { hotelAdminBookingProps, hotelAdminBookingsResponse, hotelBookingStatus } from '~/routes/general/hotel-page/types'
+import { confirmAction } from '~/components/general/confirm-dialog'
+import PaymentSlip from '~/components/admin/payment-slip'
 
 export function meta() {
     return [{ title: 'Hotel bookings' }]
@@ -77,12 +79,12 @@ export default function HotelBookings() {
         onSuccess: (response) => { getAlert(response?.message ?? 'Booking approved', 'success'); queryClient.invalidateQueries({ queryKey: ['admin-hotel-bookings'] }) },
         onError: (error) => getAlert((error as Error).message, 'error'),
     })
-    function approveFromList(booking: hotelAdminBookingProps) {
+    async function approveFromList(booking: hotelAdminBookingProps) {
         const unpaid = booking.payment?.status !== 'PAID'
         const question = unpaid
             ? `Approve ${booking.reference}? This confirms the guest's payment of ${formatMoney(booking.amount, booking.currency)} and books the room with the hotel.`
             : `Approve ${booking.reference}?`
-        if (window.confirm(question)) quickApprove.mutate(booking)
+        if (await confirmAction({ title: unpaid ? 'Approve and book?' : 'Approve booking?', message: question, confirmLabel: unpaid ? 'Approve & book' : 'Approve' })) quickApprove.mutate(booking)
     }
 
     return (
@@ -269,9 +271,9 @@ function BookingDetail({ id }: { id: string }) {
                 </div>
                 <div className="flex flex-wrap gap-2 mt-3">
                     {canApprove(data) && (
-                        <button type="button" disabled={busy} onClick={() => {
+                        <button type="button" disabled={busy} onClick={async () => {
                             const unpaid = transaction?.payment_status !== 'PAID'
-                            if (unpaid && !window.confirm(`Approving confirms the guest's payment of ${formatMoney(data.amount, data.currency)} and books the room with the hotel. Continue?`)) return
+                            if (unpaid && !(await confirmAction({ title: 'Approve and book?', message: `Approving confirms the guest's payment of ${formatMoney(data.amount, data.currency)} and books the room with the hotel.`, confirmLabel: 'Approve & book' }))) return
                             action.mutate({ endpoint: NewApis.hotels.admin_approve(id) })
                         }} className={`${button} bg-primary text-white`}>
                             {transaction?.payment_status !== 'PAID' ? 'Approve & book' : 'Approve'}
@@ -286,7 +288,7 @@ function BookingDetail({ id }: { id: string }) {
                     <div className="mt-3 rounded-md border border-red-200 bg-red-50 p-3 space-y-2">
                         <div className="text-red-900">
                             {data.status === 'confirmed'
-                                ? `Unapproving a confirmed booking cancels it with the hotel. ${data.free_cancellation_before && dayjs(data.free_cancellation_before).isAfter(dayjs()) ? `Free cancellation applies until ${dayjs(data.free_cancellation_before).format('D MMM YYYY, HH:mm')}.` : 'It is outside free cancellation, so the supplier will charge a fee.'} The guest is emailed; refund them manually.`
+                                ? `Unapproving a confirmed booking cancels it with the hotel. ${data.free_cancellation_before && dayjs(data.free_cancellation_before).isAfter(dayjs()) ? `Free cancellation applies until ${formatDeadline(data.free_cancellation_before)}.` : 'It is outside free cancellation, so the supplier will charge a fee.'} The guest is emailed; refund them manually.`
                                 : data.status === 'awaiting_payment' && transaction?.payment_status !== 'PAID'
                                     ? 'Unapproving declines the payment and the guest is emailed.'
                                     : "The booking stays as it is, but it can't be retried with the hotel until it is approved again."}
@@ -306,6 +308,7 @@ function BookingDetail({ id }: { id: string }) {
                 <Row label="Status">{transaction?.payment_status}</Row>
                 <Row label="Reference">{transaction?.txid}</Row>
                 {transaction?.decline_reason && <Row label="Decline reason">{transaction.decline_reason}</Row>}
+                {transaction?.payment_type === 'DIRECT_BANK_TRANSFER' && <div className="mt-3"><PaymentSlip url={transaction.proof_url} /></div>}
                 {transaction && !['PAID', 'Declined'].includes(transaction.payment_status) && (
                     <div className="mt-3 space-y-2 rounded-md bg-slate-50 p-2">
                         <div className="text-xs text-zinc-600">Confirm the bank transfer to start the booking with the hotel, or decline it.</div>
@@ -322,7 +325,7 @@ function BookingDetail({ id }: { id: string }) {
                 <Row label="Dates">{dayjs(data.checkin).format('ddd D MMM YYYY')} – {dayjs(data.checkout).format('ddd D MMM YYYY')} ({plural(data.nights, 'night')})</Row>
                 <Row label="Room">{data.room_name}</Row>
                 <Row label="Meals">{data.meal}</Row>
-                <Row label="Free cancellation">{data.free_cancellation_before ? dayjs(data.free_cancellation_before).format('D MMM YYYY, HH:mm') : 'Non-refundable'}</Row>
+                <Row label="Free cancellation">{data.free_cancellation_before ? formatDeadline(data.free_cancellation_before) : 'Non-refundable'}</Row>
                 <Row label="Residency">{data.residency?.toUpperCase()}</Row>
                 {data.rooms.map((room, index) => (
                     <Row key={index} label={`Room ${index + 1}`}>{room.guests.map((guest) => `${guest.first_name} ${guest.last_name}${guest.is_child ? ` (${guest.age})` : ''}`).join(', ')}</Row>
@@ -362,7 +365,7 @@ function BookingDetail({ id }: { id: string }) {
                 <div className="rounded-md border border-red-200 bg-red-50 p-3 space-y-2">
                     <div className="text-red-900">
                         {data.free_cancellation_before && dayjs(data.free_cancellation_before).isAfter(dayjs())
-                            ? `Free cancellation applies until ${dayjs(data.free_cancellation_before).format('D MMM YYYY, HH:mm')}.`
+                            ? `Free cancellation applies until ${formatDeadline(data.free_cancellation_before)}.`
                             : 'This booking is outside free cancellation: the supplier will charge a cancellation fee.'} The guest is emailed once cancelled; refund them manually.
                     </div>
                     <input value={cancelReason} onChange={(event) => setCancelReason(event.target.value)} placeholder="Reason (internal)" className="h-9 w-full px-2 rounded-md border border-slate-300 text-sm! outline-none bg-white" />

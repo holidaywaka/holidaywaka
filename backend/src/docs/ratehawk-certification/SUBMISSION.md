@@ -40,10 +40,12 @@ Re-run: `cd backend && node src/scripts/ratehawk-certification.js` (refuses to r
   holidaywaka.com keeps hotels hidden until production access is granted. Reviewers can search and book without an
   account and look a booking up by reference + email at `/manage-booking`, where the guest sends a change or
   cancellation request. Our team cancels from the admin panel (`/hotel/order/cancel/`).
+  With `HOTEL_TEST_MODE=true` (sandbox key only) the booking page also offers "Confirm test payment" and "Cancel
+  booking", so reviewers can finish and cancel a test booking themselves.
 - **Logs:** one JSON file per test booking in `runs/<run-id>/`. Each holds the ETG request and response for hotelpage,
   prebook, booking form, finish, every finish-status poll, order info and cancel.
 - **Workflow diagram:** section 3.
-- **IP addresses for whitelisting:** _to fill in: production server egress IP(s)._ We do not need ETG IPs whitelisted on our side.
+- **IP addresses for whitelisting:** 162.254.39.6 (production: website, booking flow, static data job), 162.0.209.6 (dev.holidaywaka.com and its static data job). We do not need ETG IPs whitelisted on our side.
   The booking-status webhook is verified by HMAC-SHA256 signature instead.
 
 ## 3. Workflow diagram
@@ -131,9 +133,16 @@ sequenceDiagram
 
 **Booking**
 - Form errors `double_booking_form`, `duplicate_reservation`, `timeout`, `unknown`, 5xx: retried with a new
-  `partner_order_id`, max 10 attempts. `contract_mismatch`, `insufficient_b2b_balance`, `rate_not_found`,
-  `reservation_is_not_allowed`, `sandbox_restriction`: booking failed.
-- Finish `ok`, `timeout`, `unknown`, 5xx: move to status checks. Other finish errors: booking failed.
+  `partner_order_id`, max 10 attempts. Every other form error is final (`rate_not_found`, `contract_mismatch`,
+  `insufficient_b2b_balance`, `reservation_is_not_allowed`, `sandbox_restriction`, ...): booking failed.
+- Finish `ok`, `timeout`, `unknown`, 5xx: move to status checks. Every other finish error is final, including
+  `booking_form_expired`, `rate_not_found` and `return_path_required`: booking failed, no retry, no new hash.
+- Booking failed = the guest sees "Not confirmed" with the reason, is refunded in full, and gets a "Search again"
+  button (same hotel and stay, while the dates are ahead).
+- Expired price hold (payment confirmed more than 60 minutes after prebook, typically a bank transfer): before the
+  booking form, a new `/search/hp/` is made and the rate is matched on room name, meal, payment type, cancellation
+  policy and hotel-paid taxes, at or below the price paid. `match_hash` is not used. A match is prebooked again; no
+  match = booking failed, refund and "Search again".
 - Finish status: polled every 3 s. `processing`, `timeout`, `unknown`, 5xx keep polling. `ok` = confirmed. `block`,
   `charge`, `3ds`, `soldout`, `provider`, `book_limit`, `not_allowed`, `booking_finish_did_not_succeed` = failed.
   One last check is made just before our 10-minute cut-off; still not final = failed and the guest is refunded.

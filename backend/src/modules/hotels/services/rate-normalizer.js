@@ -128,3 +128,35 @@ export function normalizeRate(rate) {
         legal_info: rate?.legal_info ?? null,
     }
 }
+
+const paymentOf = (rate, type) => (rate?.payment_types ?? []).find((item) => item.type === type) ?? null
+const hotelTaxes = (payment) => (payment?.taxes ?? [])
+    .filter((tax) => !tax.included_by_supplier)
+    .map((tax) => `${tax.name}|${tax.amount}|${tax.currency}`)
+    .sort()
+    .join(";")
+const policyWindows = (payment) => (payment?.cancellation_policies ?? []).map((policy) => `${policy.start_at}|${policy.end_at}`).join(";")
+
+/**
+ * The guest's rate in a new hotelpage: same room name, meal, payment type, cancellation policy and hotel-paid taxes,
+ * at or below the price paid. Never match_hash (ETG: it finds the right rate in only ~80-90% of cases).
+ *
+ * original is the stored (priced) rate, whose amounts are in the guest's currency; the price is compared on the
+ * supplier contract amount instead: contract = { amount, currency } the booking was paid for.
+ */
+export function findSameRate(rates, original, paymentType, contract = {}) {
+    const paid = paymentOf(original, paymentType) ?? original?.payment
+    if (!paid) return null
+    const candidates = rates.filter((rate) => {
+        const payment = paymentOf(rate, paymentType)
+        if (!payment || !rate.book_hash) return false
+        if (rate.room_name !== original.room_name || rate.meal?.value !== original.meal?.value) return false
+        if (payment.free_cancellation_before !== paid.free_cancellation_before || policyWindows(payment) !== policyWindows(paid)) return false
+        if (hotelTaxes(payment) !== hotelTaxes(paid)) return false
+        if (contract.currency && payment.currency !== contract.currency) return false
+        // No known contract price = nothing to compare against safely
+        return Number(contract.amount) > 0 && payment.amount <= Number(contract.amount) + 0.009
+    })
+    // Closest to what was paid
+    return [...candidates].sort((a, b) => paymentOf(b, paymentType).amount - paymentOf(a, paymentType).amount)[0] ?? null
+}

@@ -17,7 +17,7 @@ import {
     TransactionTypes,
 } from "../../../config/utilities.js"
 import { etgStayPayload, HotelServiceError, SEARCH_LANGUAGE } from "./hotel-search.service.js"
-import { normalizeRate } from "./rate-normalizer.js"
+import { findSameRate, normalizeRate } from "./rate-normalizer.js"
 import { findUsableVoucher, reserveVoucher, voucherDiscount } from "../../vouchers/services/voucher.service.js"
 import { MailKinds, sendTransactionMail } from "../../notifications/services/transaction-mail.js"
 import { markTransactionDeclined, markTransactionPaid } from "../../payments/services/payment-events.js"
@@ -44,7 +44,11 @@ const COMPLAINT_COOLDOWN_MS = 5 * 60 * 1000
 
 // Error groups from the ETG integration requirements
 const FORM_RETRYABLE = ["double_booking_form", "duplicate_reservation", "timeout", "unknown"]
+// Any other form error ends the booking: rate_not_found, booking_form_expired, contract_mismatch, ...
+// No retry, no new hash: the guest sees the failure (refund) and is offered a new search.
 const FINISH_CONTINUE = ["timeout", "unknown"]
+// Price hold of a prebook (matches PREBOOK_VALIDITY_MINUTES in hotel-search.service.js)
+const HOLD_VALIDITY_MS = 60 * 60 * 1000
 const STATUS_CONTINUE = ["timeout", "unknown"]
 const STATUS_FINAL = [
     "3ds", "block", "book_limit", "booking_finish_did_not_succeed", "charge", "decoding_json", "endpoint_exceeded_limit",
@@ -58,6 +62,8 @@ const FAILURE_MESSAGES = {
     provider: "The hotel's supplier rejected the booking",
     not_allowed: "Booking is not allowed for this contract",
     rate_not_found: "The rate is no longer available",
+    booking_form_expired: "The reservation expired before the hotel could confirm it",
+    return_path_required: "The rate needs a payment step we do not support",
     contract_mismatch: "The rate belongs to a different contract",
     hotel_not_found: "The hotel could not be found by the supplier",
     insufficient_b2b_balance: "Our supplier deposit balance is too low to confirm this booking",
@@ -130,6 +136,8 @@ export function serializeBooking(booking, { admin = false } = {}) {
         confirmed_at: booking.confirmedAt,
         cancelled_at: booking.cancelledAt,
         created_at: booking.createdAt,
+        // Sandbox only: the guest page offers "Confirm test payment" and "Cancel booking"
+        test_mode: isHotelTestMode(),
     }
     if (!admin) return base
     return {
@@ -170,9 +178,11 @@ function paymentUrl(transaction) {
     return upPaymentPageUrl(transaction.gatewayToken)
 }
 
-function serializeTransaction(transaction) {
+function serializeTransaction(transaction, { admin = false } = {}) {
     if (!transaction) return null
     return {
+        // Bank-transfer slip the guest uploaded: admins only
+        ...(admin ? { proof_url: transaction.image ?? null } : {}),
         id: transaction.id,
         txid: transaction.txid,
         tx_type: transaction.txType,
@@ -192,7 +202,7 @@ export async function getBooking(id, { admin = false } = {}) {
     const booking = await db.HotelBookings.findByPk(id)
     if (!booking) throw new HotelServiceError(404, "Booking not found", "booking_not_found")
     const transaction = await loadTransaction(booking)
-    return { ...serializeBooking(booking, { admin }), transaction: serializeTransaction(transaction) }
+    return { ...serializeBooking(booking, { admin }), transaction: serializeTransaction(transaction, { admin }) }
 }
 
 // ------------------------------------------------------------------ checkout (before payment)
@@ -403,7 +413,14 @@ async function runBookingFlow(bookingId, { partnerOrderSuffix = "", resumeAtStat
 
 /** Booking form (with ETG's retry rules) followed by booking finish. Returns false when the flow ended. */
 async function createAndFinish(booking, partnerOrderSuffix) {
-    let refreshedHash = false
+    // The price hold lapsed before payment was confirmed (typically a bank transfer): find the same rate again
+    if (await holdExpired(booking)) {
+        const refreshed = await refreshBookHash(booking)
+        if (!refreshed.ok) {
+            await failBooking(booking, "rate_not_found", refreshed.reason)
+            return false
+        }
+    }
     for (let attempt = 1; attempt <= MAX_FORM_ATTEMPTS; attempt++) {
         const partnerOrderId = `${crypto.randomUUID()}${partnerOrderSuffix ? `-${partnerOrderSuffix}` : ""}`
         await booking.update({ partnerOrderId, partnerOrderIds: [...(booking.partnerOrderIds ?? []), partnerOrderId] })
@@ -421,13 +438,6 @@ async function createAndFinish(booking, partnerOrderSuffix) {
             const code = codeOf(error)
             await addEvent(booking, "booking_form_error", { attempt, code })
             if (FORM_RETRYABLE.includes(code) || isServerError(error)) continue
-            if (code === "rate_not_found" && !refreshedHash) {
-                refreshedHash = true
-                const refreshed = await refreshBookHash(booking)
-                if (refreshed.ok) continue
-                await needsAttention(booking, refreshed.reason)
-                return false
-            }
             await failBooking(booking, code)
             return false
         }
@@ -460,14 +470,7 @@ async function createAndFinish(booking, partnerOrderSuffix) {
             await addEvent(booking, "booking_finish_error", { code })
             // The booking may still exist: go and check its status
             if (FINISH_CONTINUE.includes(code) || isServerError(error)) return true
-            if (code === "booking_form_expired") continue
-            if (code === "rate_not_found" && !refreshedHash) {
-                refreshedHash = true
-                const refreshed = await refreshBookHash(booking)
-                if (refreshed.ok) continue
-                await needsAttention(booking, refreshed.reason)
-                return false
-            }
+            // booking_form_expired, rate_not_found, return_path_required and the rest are final
             await failBooking(booking, code)
             return false
         }
@@ -557,9 +560,19 @@ async function pollStatus(booking) {
     }
 }
 
+/** The paid hash is only trusted for the prebook's price hold (or the hold of the last refresh) */
+async function holdExpired(booking) {
+    const prebook = booking.prebookId ? await db.HotelPrebooks.findByPk(booking.prebookId, { attributes: ["expiresAt"] }) : null
+    const lastRefresh = [...(booking.events ?? [])].reverse().find((item) => item.event === "book_hash_refreshed")
+    const holds = [prebook?.expiresAt, lastRefresh && new Date(new Date(lastRefresh.at).getTime() + HOLD_VALIDITY_MS)]
+        .filter(Boolean)
+        .map((value) => new Date(value).getTime())
+    return holds.length === 0 || Math.max(...holds) <= Date.now()
+}
+
 /**
- * Prebook again from a fresh hotelpage when the paid hash expired (e.g. a slow bank transfer).
- * The same rate is found by match_hash; it is only accepted at or below the price the guest paid.
+ * Prebook again from a fresh hotelpage when the price hold lapsed before the payment was confirmed
+ * (e.g. a slow bank transfer). No identical rate at or below the paid price = booking failed, guest refunded.
  */
 async function refreshBookHash(booking) {
     try {
@@ -576,10 +589,9 @@ async function refreshBookHash(booking) {
             timeout: RT_TIMEOUTS.search,
         })
         const rates = (hotelPage.data?.hotels?.[0]?.rates ?? []).map(normalizeRate)
-        const original = booking.rate ?? {}
-        const match = rates.find((rate) => original.match_hash && rate.match_hash === original.match_hash)
-            ?? rates.find((rate) => rate.room_name === original.room_name && rate.meal?.value === original.meal?.value && rate.payment?.type === original.payment?.type)
-        if (!match?.book_hash) return { ok: false, reason: "The room is no longer available at the hotel" }
+        const match = findSameRate(rates, booking.rate ?? {}, booking.etgPaymentType, { amount: booking.contractAmount, currency: booking.contractCurrency })
+        await addEvent(booking, "rate_rematch", { found: Boolean(match), rates: rates.length })
+        if (!match) return { ok: false, reason: "The same room, meal, cancellation terms and price are no longer available" }
 
         const prebook = await ratehawkConfig.post({
             endpoint: ratehawkConfig.apis.b2b_hotel_prebook,
@@ -923,6 +935,45 @@ async function findGuestBooking({ reference, email }) {
 /** Track a reservation: reference + booking email */
 export async function trackGuestBooking({ reference, email }) {
     const booking = await findGuestBooking({ reference, email })
+    return getBooking(booking.id)
+}
+
+// ------------------------------------------------------------------ sandbox test mode (ETG certification reviewers)
+
+/**
+ * Reviewers must be able to finish and cancel a test booking on their own. Only with HOTEL_TEST_MODE=true AND
+ * the ETG sandbox key, so production (live key) can never take a payment as confirmed or self-cancel this way.
+ */
+export const isHotelTestMode = () => process.env.HOTEL_TEST_MODE === "true" && String(rtConfigs.apiUrl ?? "").includes("sandbox")
+
+function requireTestMode() {
+    if (!isHotelTestMode()) throw new HotelServiceError(404, "Not found", "not_found")
+}
+
+/** Test payment: confirms the payment as the gateway would, which approves and books the hotel */
+export async function confirmTestPayment({ reference, email }) {
+    requireTestMode()
+    const booking = await findGuestBooking({ reference, email })
+    if (booking.status !== HotelBookingStatus.awaiting_payment) {
+        throw new HotelServiceError(409, `This booking is ${booking.status.replace(/_/g, " ")}, not awaiting payment`, "not_awaiting_payment")
+    }
+    const transaction = await loadTransaction(booking)
+    if (!transaction) throw new HotelServiceError(409, "This booking has no payment record", "no_transaction")
+    await addEvent(booking, "test_payment", { by: "guest (sandbox test mode)" })
+    await markTransactionPaid(transaction, { source: "sandbox test payment" })
+    // The ETG booking starts in the background: wait until it has, so the page shows "Confirming with the hotel"
+    for (let attempt = 0; attempt < 20 && booking.status === HotelBookingStatus.awaiting_payment; attempt++) {
+        await sleep(150)
+        await booking.reload()
+    }
+    return getBooking(booking.id)
+}
+
+/** Test cancellation by the guest: the same /hotel/order/cancel/ call our team makes */
+export async function cancelTestBooking({ reference, email }) {
+    requireTestMode()
+    const booking = await findGuestBooking({ reference, email })
+    await cancelHotelBooking(booking.id, { reason: "Cancelled by the guest (sandbox test mode)" })
     return getBooking(booking.id)
 }
 

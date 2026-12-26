@@ -1,6 +1,6 @@
 import db from "../repository/hotels.repository.js"
 import logger from "../../../middleware/logger.js"
-import { paymentFee } from "../../payments/services/payment-fee.js"
+import { PAYMENT_FEE_CAP_NGN, paymentFee } from "../../payments/services/payment-fee.js"
 import { MainStatusOptions, MarkupOptions, roundDecimal, roundUpAmount, safeParse } from "../../../config/utilities.js"
 
 /**
@@ -89,7 +89,8 @@ function pricePayment(payment, pricing) {
         ...payment,
         // Shown on checkout as "Room" + "Payment fee"; amount/show_amount are the total
         room_amount: breakdown?.room ?? null,
-        payment_fee: breakdown ? { percent: breakdown.fee.percent, cap: breakdown.fee.cap, amount: breakdown.fee.amount } : null,
+        // cap_ngn: the fee is capped at NGN 1,600 (cap = the same cap in the price currency), so labels can say so
+        payment_fee: breakdown ? { percent: breakdown.fee.percent, cap: breakdown.fee.cap, cap_ngn: PAYMENT_FEE_CAP_NGN, amount: breakdown.fee.amount } : null,
         // The contract (net) amount is internal and never exposed to viewers
         amount: selling,
         currency: pricing.currency,

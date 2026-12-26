@@ -5,6 +5,8 @@ import {
     adminUnapproveHotelBooking,
     hotelBookingComplaint,
     trackHotelBooking,
+    testPayHotelBooking,
+    testCancelHotelBooking,
     adminCancelHotelBooking,
     adminHotelBookings,
     adminRefreshHotelBooking,
@@ -63,6 +65,9 @@ route.post("/bookings/webhook", hotelBookingWebhook);
 // Guest self-service: find a booking by reference + email, and report a problem with it
 route.post("/bookings/track", trackBookingValidator(), trackHotelBooking);
 route.post("/bookings/track/complaint", bookingComplaintValidator(), hotelBookingComplaint);
+// Sandbox test mode only (HOTEL_TEST_MODE=true + sandbox key): ETG reviewers pay and cancel test bookings themselves
+route.post("/bookings/track/test-payment", trackBookingValidator(), testPayHotelBooking);
+route.post("/bookings/track/test-cancel", trackBookingValidator(), testCancelHotelBooking);
 route.get("/bookings/:id", bookingIdParamValidator(), singleHotelBooking);
 route.get("/bookings/:id/voucher", bookingIdParamValidator(), hotelBookingVoucher);
 

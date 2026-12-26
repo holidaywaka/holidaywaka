@@ -1,4 +1,5 @@
 import dayjs from "dayjs"
+import utc from "dayjs/plugin/utc.js"
 import db from "../repository/notifications.repository.js"
 import logger from "../../../middleware/logger.js"
 import { JOB_FILES, runJobs } from "../../../config/jobs-utils.js"
@@ -45,6 +46,9 @@ export function formatMoney(amount, currency = "NGN") {
 }
 
 const formatDate = (value, format = "ddd, D MMM YYYY") => (value ? dayjs(value).format(format) : "-")
+dayjs.extend(utc)
+// ETG deadlines are UTC: format them in UTC whatever the server time zone
+const formatUtc = (value, format) => (value ? dayjs.utc(value).format(format) : "-")
 const paymentMethodLabel = (type) => type === ServerTransactionPaymentType.unified_payment_transfer ? "Unified Payment checkout" : "Direct bank transfer"
 const compactRows = (rows) => rows.filter((row) => row && row.value !== undefined && row.value !== null && row.value !== "" && row.value !== "-")
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`
@@ -173,7 +177,7 @@ async function hotelDetails(transaction, bookingOverride) {
                     { label: "Rooms and guests", value: `${plural(guests.length, "room")}, ${plural(totalGuests, "guest")}` },
                     { label: "Room", value: booking.roomName },
                     { label: "Meals", value: booking.mealLabel },
-                    { label: "Cancellation", value: booking.freeCancellationBefore ? `Free until ${formatDate(booking.freeCancellationBefore, "D MMM YYYY, HH:mm")} (UTC)` : "Non-refundable" },
+                    { label: "Cancellation", value: booking.freeCancellationBefore ? `Free until ${formatUtc(booking.freeCancellationBefore, "D MMM YYYY, HH:mm")} (UTC+0)` : "Non-refundable" },
                     { label: "Hotel confirmation no.", value: booking.hotelConfirmationNumber },
                     { label: "Booking reference", value: booking.reference },
                 ]),
@@ -348,8 +352,10 @@ async function composeMail(transaction, kind, extra = {}) {
                 title: details.title,
                 paragraphs: [
                     "We're sorry: the hotel could not confirm this room after your payment (it may have sold out while we were confirming).",
-                    "Our team has been alerted and will contact you shortly to offer an alternative or a full refund.",
+                    "You have not been booked, and your payment will be refunded in full. Our team will contact you about the refund.",
+                    "To book again, search for a new room: the booking page has a \"Search again\" button for the same hotel and dates.",
                 ],
+                action: { label: "Search again", url: `${FRONTEND_URL}/hotel-booking/${extra.booking?.id}` },
                 sections: [...details.sections, paymentSection(transaction, [{ label: "Reason", value: extra.reason }])],
             }
         case MailKinds.hotel_attention:

@@ -23,6 +23,8 @@ import {
     createHotelCheckout,
     submitGuestComplaint,
     trackGuestBooking,
+    confirmTestPayment,
+    cancelTestBooking,
     unapproveHotelBooking,
     downloadVoucher,
     getBooking,
@@ -343,5 +345,23 @@ export const hotelBookingComplaint = async (req, res) => {
         })
     } catch (error) {
         return HotelError(res, error, 'Error sending hotel booking complaint')
+    }
+}
+
+/** Sandbox test mode only (404 otherwise): reviewer confirms a test payment */
+export const testPayHotelBooking = async (req, res) => {
+    try {
+        return JsonResponse(res, 200, await confirmTestPayment({ reference: req.body.reference, email: req.body.email }))
+    } catch (error) {
+        return HotelError(res, error, 'Error confirming the test payment')
+    }
+}
+
+/** Sandbox test mode only (404 otherwise): reviewer cancels their test booking with the hotel */
+export const testCancelHotelBooking = async (req, res) => {
+    try {
+        return JsonResponse(res, 200, await cancelTestBooking({ reference: req.body.reference, email: req.body.email }))
+    } catch (error) {
+        return HotelError(res, error, 'Error cancelling the test booking')
     }
 }
